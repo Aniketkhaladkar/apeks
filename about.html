@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us — Apeks Soltek Pvt. Ltd. | Machined Components Manufacturer</title>
+<meta name="description" content="37 years of manufacturing excellence. Apeks Soltek is India's trusted manufacturer of machined components — with state-of-the-art facilities, skilled engineers and IATF 16949 certification.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* ABOUT-SPECIFIC */
+  .story-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 72px;
+    align-items: center;
+  }
+  .story-img {
+    position: relative;
+    aspect-ratio: 3/4;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-xl);
+  }
+  .story-img img { width: 100%; height: 100%; object-fit: cover; }
+  .story-img::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(0deg, rgba(9,64,122,0.15), transparent 50%);
+  }
+  .story-badge {
+    position: absolute;
+    bottom: 24px; left: 24px;
+    background: var(--white);
+    padding: 20px 24px;
+    border-radius: 12px;
+    display: flex; align-items: center; gap: 16px;
+    box-shadow: var(--shadow-lg);
+  }
+  .story-badge .sb-num {
+    font-family: var(--font-head);
+    font-size: 40px; font-weight: 800;
+    color: var(--blue);
+    line-height: 1;
+  }
+  .story-badge .sb-text {
+    font-size: 12px; color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .about-lead {
+    font-size: 20px;
+    color: var(--text);
+    line-height: 1.6;
+    font-weight: 500;
+    margin-bottom: 24px;
+  }
+  .about-body p {
+    font-size: 16px;
+    color: var(--text-mid);
+    line-height: 1.75;
+    margin-bottom: 16px;
+  }
+
+  /* Mission / Vision / Values */
+  .mvv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+  .mvv-card {
+    padding: 40px 32px;
+    border-radius: 14px;
+    background: var(--white);
+    border: 1px solid var(--border-soft);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .mvv-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+  .mvv-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; width: 60px; height: 60px;
+    background: radial-gradient(circle at 0 0, rgba(240,165,0,0.1), transparent 70%);
+  }
+  .mvv-icon {
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--white);
+    font-size: 22px;
+    margin-bottom: 20px;
+  }
+  .mvv-card h3 {
+    font-family: var(--font-head);
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+  .mvv-card p {
+    font-size: 15px;
+    color: var(--text-mid);
+    line-height: 1.7;
+  }
+
+  /* MD Message */
+  .md-section {
+    background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue-dark) 100%);
+    color: var(--white);
+    border-radius: 20px;
+    padding: 64px 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .md-section::before {
+    content: '"';
+    position: absolute;
+    top: -40px; right: 48px;
+    font-family: 'Barlow Condensed', serif;
+    font-size: 280px;
+    color: rgba(240,165,0,0.1);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .md-section-inner {
+    position: relative; z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 48px;
+    align-items: center;
+  }
+  .md-quote {
+    font-family: var(--font-head);
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: rgba(255,255,255,0.92);
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+  .md-signature {
+    display: flex; align-items: center; gap: 16px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    margin-top: 24px;
+  }
+  .md-avatar {
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, var(--accent) 0%, #FFB733 100%);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--blue-deep);
+    font-family: var(--font-head);
+    font-size: 24px;
+    font-weight: 800;
+  }
+  .md-name {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--white);
+  }
+  .md-title {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .md-cert-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 14px;
+    padding: 28px;
+    backdrop-filter: blur(10px);
+  }
+  .md-cert-card .cert-title {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--white);
+    margin-bottom: 16px;
+  }
+  .md-cert-list { display: flex; flex-direction: column; gap: 10px; }
+  .md-cert-item {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.85);
+  }
+  .md-cert-item i { color: var(--accent); }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    padding-left: 48px;
+  }
+  .timeline::before {
+    content: ''; position: absolute;
+    left: 15px; top: 12px; bottom: 12px;
+    width: 2px;
+    background: linear-gradient(180deg, var(--blue), var(--accent));
+  }
+  .tl-item {
+    position: relative;
+    padding-bottom: 48px;
+  }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-item::before {
+    content: ''; position: absolute;
+    left: -41px; top: 8px;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 3px solid var(--accent);
+    box-shadow: 0 0 0 4px rgba(240,165,0,0.15);
+  }
+  .tl-year {
+    font-family: var(--font-head);
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--blue);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .tl-title {
+    font-family: var(--font-head);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .tl-desc {
+    font-size: 15px;
+    color: var(--text-mid);
+    line-height: 1.7;
+  }
+
+  @media (max-width: 900px) {
+    .story-grid, .md-section-inner { grid-template-columns: 1fr; gap: 40px; }
+    .md-section { padding: 40px 28px; }
+    .md-quote { font-size: 22px; }
+    .story-img { max-width: 400px; margin: 0 auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-mark">A</div>
+      <div class="logo-text">
+        <span class="logo-name">APEKS SOLTEK</span>
+        <span class="logo-tagline">Pvt. Ltd.</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="manufacturing.html">Manufacturing</a></li>
+      <li><a href="industries.html">Industries</a></li>
+      <li><a href="clients.html">Clients</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
+    </ul>
+    <div class="hamburger" aria-label="Menu"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <span class="current">About Us</span>
+    </div>
+    <h1 class="page-title">Built on <span class="accent">precision</span>,<br>powered by <span class="accent">people</span>.</h1>
+    <p class="page-subtitle">For 37+ years, Apeks Soltek Pvt. Ltd. has engineered machined components that keep India's automotive and industrial sectors moving — combining skilled craftsmanship with the latest manufacturing technology.</p>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="section">
+  <div class="container">
+    <div class="story-grid">
+      <div class="story-img reveal">
+        <img src="images/brochure-about.jpg" alt="Apeks Soltek company profile page — about us and quality policy from the company brochure">
+        <div class="story-badge">
+          <div class="sb-num">37+</div>
+          <div class="sb-text">Years of<br>Manufacturing<br>Excellence</div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="section-label">Our Story</div>
+        <h2 class="section-title">India's <span class="accent">largest</span><br>manufacturer of machined components.</h2>
+        <p class="about-lead">
+          As the largest manufacturer of machined components in India for the last 37 years, Apeks Soltek Pvt. Ltd. produces high-quality nuts, bolts and stainless-steel grade fasteners for the automotive industries.
+        </p>
+        <div class="about-body">
+          <p>Using the latest technology, time-saving methods and skilled staff, we manufacture high-quality fasteners in India. Our Industrial Fasteners offer Good Quality under the supervision of a skilled team of engineers and experts.</p>
+          <p>We operate a state-of-the-art manufacturing unit that handles CNC machining, centreless grinding, rolling, Traub machining, drilling &amp; tapping, punching, induction hardening, hardening &amp; tempering, plating, phosphating and blackodising — all in-house.</p>
+          <p>Our supervisors inspect every finished component before packaging. All testing monitors the laboratory process closely to ensure our products are of the highest quality. We deliver on time — anywhere in India.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION / VISION / VALUES -->
+<section class="section section-gray">
+  <div class="container">
+    <div class="section-label reveal">What Drives Us</div>
+    <h2 class="section-title reveal">Mission, Vision &amp; <span class="accent">Values</span></h2>
+    <p class="section-desc reveal">The principles that guide every decision — from the factory floor to the final delivery.</p>
+
+    <div class="mvv-grid">
+      <div class="mvv-card reveal">
+        <div class="mvv-icon"><i class="fa-solid fa-bullseye"></i></div>
+        <h3>Our Mission</h3>
+        <p>To deliver precision-machined components on time, with quality that meets and exceeds customer expectations — while continually improving our quality management system.</p>
+      </div>
+      <div class="mvv-card reveal" style="transition-delay:.1s">
+        <div class="mvv-icon"><i class="fa-solid fa-eye"></i></div>
+        <h3>Our Vision</h3>
+        <p>To be India's most trusted partner for OEM machined components across automotive, aerospace, chemical and oil &amp; gas — powered by skilled people and world-class processes.</p>
+      </div>
+      <div class="mvv-card reveal" style="transition-delay:.2s">
+        <div class="mvv-icon"><i class="fa-solid fa-handshake"></i></div>
+        <h3>Our Values</h3>
+        <p>Integrity, discipline and relentless improvement. We operate under IATF 16949 standards and empower our core team to identify risks and upgrade skills continuously.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MD MESSAGE / QUALITY POLICY -->
+<section class="section">
+  <div class="container">
+    <div class="md-section reveal">
+      <div class="md-section-inner">
+        <div>
+          <div class="section-label" style="color:var(--accent)">Managing Director's Message</div>
+          <p class="md-quote">
+            The Management of Apeks Soltek views quality as a primary responsibility — fundamental to the best business practice of operating under a Quality Management System along the guidelines laid down in the IATF 16949:2016 standard.
+          </p>
+          <div class="md-signature">
+            <div class="md-avatar">SS</div>
+            <div>
+              <div class="md-name">Mr. Sandeep Sawant</div>
+              <div class="md-title">Managing Director</div>
+            </div>
+          </div>
+        </div>
+        <div class="md-cert-card">
+          <div class="cert-title">Certified By</div>
+          <div class="md-cert-list">
+            <div class="md-cert-item"><i class="fa-solid fa-certificate"></i> ISO 9001:2015 — QMS</div>
+            <div class="md-cert-item"><i class="fa-solid fa-certificate"></i> IATF 16949:2016</div>
+            <div class="md-cert-item"><i class="fa-solid fa-shield-halved"></i> TÜV SÜD Audited</div>
+            <div class="md-cert-item"><i class="fa-solid fa-calendar-check"></i> Valid to 2024-01-20</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUALITY JOURNEY TIMELINE -->
+<section class="section section-gray">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1.3fr;gap:72px;align-items:start" class="timeline-wrapper">
+      <div class="reveal">
+        <div class="section-label">Our Journey</div>
+        <h2 class="section-title">Four Decades of <span class="accent">Engineering</span></h2>
+        <p style="font-size:16px;color:var(--text-mid);line-height:1.7">From a single workshop in Pune to one of India's most respected precision machining operations — serving Tata Motors, Faurecia, FIAT and more. Here's how the journey unfolded.</p>
+      </div>
+
+      <div class="timeline reveal">
+        <div class="tl-item">
+          <div class="tl-year">1988</div>
+          <div class="tl-title">Foundation</div>
+          <div class="tl-desc">Apeks Soltek Pvt. Ltd. is founded in Pune with a focus on precision machined components for India's growing automotive sector.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">2000s</div>
+          <div class="tl-title">OEM Partnerships Begin</div>
+          <div class="tl-desc">Expansion into OEM supply for Tata Motors, FIAT and leading casting manufacturers — building our reputation for on-time delivery.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">2019</div>
+          <div class="tl-title">Quality Policy Formalised</div>
+          <div class="tl-desc">Managing Director Mr. Sandeep Sawant formalises the company's written quality policy on 02/07/2019 in Pune — anchoring operations to IATF 16949 standards.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">2021</div>
+          <div class="tl-title">TÜV SÜD Certification</div>
+          <div class="tl-desc">Officially certified by TÜV SÜD for ISO 9001:2015 and IATF 16949 — a benchmark of international automotive quality.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-year">2026</div>
+          <div class="tl-title">37 Years Strong</div>
+          <div class="tl-desc">Today, Apeks Soltek is recognised as the largest manufacturer of machined components in India — serving aerospace, chemical, oil &amp; gas and automotive industries nationwide.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    @media (max-width: 900px) {
+      .timeline-wrapper { grid-template-columns: 1fr !important; gap: 40px !important; }
+    }
+  </style>
+</section>
+
+<!-- CTA BAND -->
+<section class="section">
+  <div class="container">
+    <div style="background:linear-gradient(135deg,var(--blue-deep) 0%,var(--blue-dark) 100%);padding:64px 48px;border-radius:20px;color:white;text-align:center;position:relative;overflow:hidden" class="reveal">
+      <h2 style="font-family:var(--font-head);font-size:clamp(28px,4vw,42px);font-weight:800;line-height:1.1;margin-bottom:16px">Tour our facility. See the precision.</h2>
+      <p style="font-size:16px;color:rgba(255,255,255,0.75);margin-bottom:28px;max-width:560px;margin-left:auto;margin-right:auto">Visit us in Bhosari, Pune — or explore our manufacturing capabilities online.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <a href="manufacturing.html" class="btn btn-primary">Explore Facilities <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="contact.html" class="btn btn-ghost">Schedule Visit</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>APEKS SOLTEK</h3>
+        <div class="footer-tag">Pvt. Ltd. — Since 1988</div>
+        <p>India's trusted manufacturer of precision machined components. Certified to IATF 16949 &amp; ISO 9001:2015 — serving automotive, aerospace, chemical &amp; industrial sectors.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="mailto:apekssoltek@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="manufacturing.html">Manufacturing</a></li>
+          <li><a href="industries.html">Industries</a></li>
+          <li><a href="clients.html">Our Clients</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Products</h4>
+        <ul>
+          <li><a href="products.html#fasteners">Fasteners</a></li>
+          <li><a href="products.html#studs">Studs</a></li>
+          <li><a href="products.html#plugs">Sealing Plugs</a></li>
+          <li><a href="products.html#pins">Pins &amp; Bolts</a></li>
+          <li><a href="products.html#nuts">Nuts</a></li>
+          <li><a href="products.html#misc">Washers &amp; Spacers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="contact-line"><i class="fa-solid fa-location-dot"></i><span>J-52, M.I.D.C, Bhosari, Pune - 411 026, Maharashtra, India</span></div>
+        <div class="contact-line"><i class="fa-solid fa-phone"></i><a href="tel:+918459291907">+91 8459 291 907</a></div>
+        <div class="contact-line"><i class="fa-solid fa-envelope"></i><a href="mailto:apekssoltek@gmail.com">apekssoltek@gmail.com</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Apeks Soltek Pvt. Ltd. All rights reserved. Managing Director: Mr. Sandeep Sawant.</p>
+      <div class="certifications">
+        <span>ISO 9001:2015</span><span>IATF 16949</span><span>TÜV SÜD</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="scripts.js"></script>
+</body>
+</html>

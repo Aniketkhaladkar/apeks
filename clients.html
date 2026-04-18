@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Clients &amp; Certifications — Apeks Soltek | Trusted by India's OEMs</title>
+<meta name="description" content="Trusted by Tata Motors, Faurecia, FIAT, Divgi TorqTransfer, Kiran Udyog and more. IATF 16949 &amp; ISO 9001:2015 certified by TÜV SÜD. India's precision machined components manufacturer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* Clients grid */
+  .clients-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .client-card {
+    padding: 40px 32px;
+    background: var(--white);
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+  .client-card:hover {
+    box-shadow: var(--shadow-lg);
+    border-color: var(--blue);
+    transform: translateY(-4px);
+  }
+  .client-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--blue), var(--accent));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .client-card:hover::before { transform: scaleX(1); }
+
+  .client-mark {
+    width: 180px; height: 80px;
+    margin: 0 auto 20px;
+    background: var(--white);
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    padding: 12px 16px;
+    transition: all 0.3s;
+    filter: grayscale(0.25) opacity(0.92);
+  }
+  .client-mark img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+  .client-card:hover .client-mark {
+    filter: grayscale(0) opacity(1);
+    transform: scale(1.04);
+    border-color: var(--blue);
+    box-shadow: 0 8px 20px rgba(14,95,173,0.12);
+  }
+  .client-name {
+    font-family: var(--font-head);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+  .client-sector {
+    font-size: 12px;
+    color: var(--blue);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  .client-since {
+    font-size: 12px;
+    color: var(--muted);
+    padding: 4px 12px;
+    background: var(--off-white);
+    border-radius: 20px;
+    display: inline-block;
+    font-weight: 500;
+  }
+
+  /* Certifications */
+  .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+  .cert-card {
+    background: var(--white);
+    border: 1px solid var(--border-soft);
+    border-radius: 18px;
+    padding: 48px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+  .cert-card:hover {
+    box-shadow: var(--shadow-xl);
+    transform: translateY(-4px);
+  }
+  .cert-card::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(240,165,0,0.12), transparent 70%);
+  }
+  .cert-icon {
+    width: 80px; height: 80px;
+    background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+    border-radius: 20px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--white);
+    font-size: 36px;
+    margin-bottom: 28px;
+    box-shadow: 0 12px 24px rgba(14,95,173,0.25);
+  }
+  .cert-name {
+    font-family: var(--font-head);
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+  .cert-sub {
+    font-size: 15px;
+    color: var(--text-mid);
+    line-height: 1.5;
+    margin-bottom: 24px;
+  }
+  .cert-body {
+    font-size: 14px;
+    color: var(--text-mid);
+    line-height: 1.7;
+    margin-bottom: 28px;
+  }
+  .cert-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-soft);
+  }
+  .cert-detail-row {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .cert-detail-label {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    font-weight: 600;
+  }
+  .cert-detail-value {
+    font-size: 14px;
+    color: var(--text);
+    font-weight: 600;
+  }
+  .cert-detail-value.accent { color: var(--blue); }
+
+  .cert-badge {
+    position: absolute;
+    top: 32px; right: 32px;
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 14px;
+    background: rgba(240,165,0,0.12);
+    border: 1px solid rgba(240,165,0,0.3);
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent-hover);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* Featured image block */
+  .clients-feature {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 48px;
+    align-items: center;
+    margin-bottom: 72px;
+  }
+  .clients-feature-img {
+    aspect-ratio: 3/4;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-xl);
+    cursor: zoom-in;
+    position: relative;
+  }
+  .clients-feature-img img { width: 100%; height: 100%; object-fit: cover; }
+  .clients-feature-img::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(0deg, rgba(9,64,122,0.2), transparent 50%);
+    pointer-events: none;
+  }
+
+  /* Trust metrics */
+  .trust-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 28px;
+  }
+  .trust-metric {
+    padding: 20px;
+    background: var(--off-white);
+    border-radius: 10px;
+    text-align: center;
+  }
+  .trust-metric .tm-n {
+    font-family: var(--font-head);
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--blue);
+    line-height: 1;
+  }
+  .trust-metric .tm-l {
+    font-size: 11px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    margin-top: 4px;
+  }
+
+  @media (max-width: 900px) {
+    .clients-grid { grid-template-columns: repeat(2, 1fr); }
+    .cert-grid, .clients-feature { grid-template-columns: 1fr; gap: 32px; }
+    .cert-card { padding: 32px 24px; }
+    .cert-name { font-size: 26px; }
+    .clients-feature-img { max-width: 400px; margin: 0 auto; }
+    .trust-metrics { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 520px) {
+    .clients-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-mark">A</div>
+      <div class="logo-text">
+        <span class="logo-name">APEKS SOLTEK</span>
+        <span class="logo-tagline">Pvt. Ltd.</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="manufacturing.html">Manufacturing</a></li>
+      <li><a href="industries.html">Industries</a></li>
+      <li><a href="clients.html" class="active">Clients</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
+    </ul>
+    <div class="hamburger" aria-label="Menu"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <span class="current">Clients &amp; Certifications</span>
+    </div>
+    <h1 class="page-title">Trusted by India's <span class="accent">industrial giants.</span></h1>
+    <p class="page-subtitle">Nine of India's most respected manufacturers — and counting — choose Apeks Soltek for specification-critical machined components. Backed by IATF 16949 &amp; ISO 9001:2015 certifications.</p>
+  </div>
+</section>
+
+<!-- CLIENTS FEATURE -->
+<section class="section">
+  <div class="container">
+    <div class="clients-feature">
+      <div class="clients-feature-img reveal" onclick="openLightbox('images/brochure-clients.jpg','Our Clients &amp; Certifications')">
+        <img src="images/brochure-clients.jpg" alt="Brochure page showing Apeks Soltek client logos — Tata Motors, Faurecia, FIAT, and others, plus IATF 16949 certification">
+      </div>
+      <div class="reveal">
+        <div class="section-label">Our Clients</div>
+        <h2 class="section-title">Three decades of <span class="accent">trust</span>.</h2>
+        <p style="font-size:17px;color:var(--text-mid);line-height:1.7;margin-bottom:20px">
+          When OEMs and Tier-1 suppliers choose a components vendor, they're not just picking a price — they're choosing a partner whose quality, lead times and capacity they can stake their own delivery commitments on.
+        </p>
+        <p style="font-size:16px;color:var(--text-mid);line-height:1.7">
+          Tata Motors. Faurecia. FIAT. Divgi TorqTransfer. Kiran Udyog. Talicon. Pooja Casting. Bespask. SEACO. These companies have trusted us because we've delivered — day after day, year after year, for over three decades.
+        </p>
+        <div class="trust-metrics">
+          <div class="trust-metric"><div class="tm-n">9+</div><div class="tm-l">Key<br>Clients</div></div>
+          <div class="trust-metric"><div class="tm-n">37+</div><div class="tm-l">Years<br>Experience</div></div>
+          <div class="trust-metric"><div class="tm-n">100%</div><div class="tm-l">QC<br>Passed</div></div>
+          <div class="trust-metric"><div class="tm-n">2</div><div class="tm-l">Int'l<br>Certifications</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CLIENTS GRID -->
+    <div class="section-label reveal">Our Client Portfolio</div>
+    <h2 class="section-title reveal">Who We <span class="accent">Supply</span></h2>
+    <p class="section-desc reveal">A cross-section of India's most demanding manufacturing businesses — from passenger vehicle OEMs to specialised casting houses.</p>
+
+    <div class="clients-grid">
+      <div class="client-card reveal">
+        <div class="client-mark"><img src="images/logos/talicon.svg" alt="Talicon logo"></div>
+        <div class="client-name">Talicon</div>
+        <div class="client-sector">Automotive Components</div>
+        <div class="client-since">Trusted Partner</div>
+      </div>
+      <div class="client-card reveal" style="transition-delay:.05s">
+        <div class="client-mark"><img src="images/logos/faurecia.svg" alt="Faurecia logo"></div>
+        <div class="client-name">Faurecia</div>
+        <div class="client-sector">Tier-1 Automotive</div>
+        <div class="client-since">OEM Supplier</div>
+      </div>
+      <div class="client-card reveal" style="transition-delay:.1s">
+        <div class="client-mark"><img src="images/logos/bespask.svg" alt="Bespask logo"></div>
+        <div class="client-name">Bespask</div>
+        <div class="client-sector">Precision Engineering</div>
+        <div class="client-since">Trusted Partner</div>
+      </div>
+      <div class="client-card reveal" style="transition-delay:.15s">
+        <div class="client-mark"><img src="images/logos/kiran-udyog.svg" alt="Kiran Udyog logo"></div>
+        <div class="client-name">Kiran Udyog</div>
+        <div class="client-sector">Industrial Manufacturing</div>
+        <div class="client-since">Volume Supply</div>
+      </div>
+      <div class="client-card reveal" style="transition-delay:.2s">
+        <div class="client-mark"><img src="images/logos/tata-motors.svg" alt="Tata Motors logo"></div>
+        <div class="client-name">Tata Motors</div>
+        <div class="client-sector">Automotive OEM</div>
+        <div class="client-since">Long-Term Partner</div>
+      </div>
+      <div class="client-card reveal" style="transition-delay:.25s">
+        <div class="client-mark"><img src="images/logos/seaco.svg" alt="SEACO logo"></div>
+        <div class="client-name">SEACO</div>
+        <div class="client-sector">Engineering Components</div>
+        <div class="client-since">Trusted Partner</div>
+      </div>
+      <div class="client-card reveal" style="transition-delay:.3s">
+        <div class="client-mark"><img src="images/logos/pooja-casting.svg" alt="Pooja Casting logo"></div>
+        <div class="client-name">Pooja Casting</div>
+        <div class="client-sector">Casting &amp; Machining</div>
+        <div class="client-since">Trusted Partner</div>
+      </div>
+      <div class="client-card reveal" style="transition-delay:.35s">
+        <div class="client-mark"><img src="images/logos/divgi.svg" alt="Divgi TorqTransfer logo"></div>
+        <div class="client-name">Divgi TorqTransfer</div>
+        <div class="client-sector">Drivetrain Systems</div>
+        <div class="client-since">OEM Supplier</div>
+      </div>
+      <div class="client-card reveal" style="transition-delay:.4s">
+        <div class="client-mark"><img src="images/logos/fiat.svg" alt="FIAT logo" style="filter:invert(20%);"></div>
+        <div class="client-name">FIAT</div>
+        <div class="client-sector">Automotive OEM</div>
+        <div class="client-since">Long-Term Partner</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section class="section section-gray">
+  <div class="container">
+    <div class="section-label reveal">Quality Credentials</div>
+    <h2 class="section-title reveal">International <span class="accent">Certifications</span></h2>
+    <p class="section-desc reveal">Independent third-party verification of our quality management system — audited annually by TÜV SÜD to the strictest international automotive standards.</p>
+
+    <div class="cert-grid">
+      <div class="cert-card reveal">
+        <div class="cert-badge"><i class="fa-solid fa-circle-check"></i> Certified</div>
+        <div class="cert-icon"><i class="fa-solid fa-certificate"></i></div>
+        <div class="cert-name">ISO 9001:2015</div>
+        <div class="cert-sub">Quality Management Systems — International Standard</div>
+        <p class="cert-body">The foundational quality management certification — demonstrating that our processes, documentation, continuous improvement mechanisms and customer focus meet the requirements of the world's most widely adopted quality standard.</p>
+        <div class="cert-details">
+          <div class="cert-detail-row">
+            <div class="cert-detail-label">Certification Body</div>
+            <div class="cert-detail-value">TÜV SÜD South Asia</div>
+          </div>
+          <div class="cert-detail-row">
+            <div class="cert-detail-label">Certificate No.</div>
+            <div class="cert-detail-value accent">99 100 21434</div>
+          </div>
+          <div class="cert-detail-row">
+            <div class="cert-detail-label">Valid From</div>
+            <div class="cert-detail-value">21 January 2021</div>
+          </div>
+          <div class="cert-detail-row">
+            <div class="cert-detail-label">Valid To</div>
+            <div class="cert-detail-value">20 January 2024</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cert-card reveal" style="transition-delay:.1s">
+        <div class="cert-badge"><i class="fa-solid fa-circle-check"></i> Certified</div>
+        <div class="cert-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <div class="cert-name">IATF 16949</div>
+        <div class="cert-sub">Automotive Quality Management — First Edition 2016-10-01</div>
+        <p class="cert-body">The global automotive industry quality standard — the definitive certification required by virtually every automotive OEM. Demonstrates our ability to consistently deliver components that meet the rigorous demands of automotive supply chains.</p>
+        <div class="cert-details">
+          <div class="cert-detail-row">
+            <div class="cert-detail-label">Certification Body</div>
+            <div class="cert-detail-value">TÜV SÜD South Asia</div>
+          </div>
+          <div class="cert-detail-row">
+            <div class="cert-detail-label">Certificate No.</div>
+            <div class="cert-detail-value accent">0302626</div>
+          </div>
+          <div class="cert-detail-row">
+            <div class="cert-detail-label">Issue Date</div>
+            <div class="cert-detail-value">20 January 2021</div>
+          </div>
+          <div class="cert-detail-row">
+            <div class="cert-detail-label">Expiry Date</div>
+            <div class="cert-detail-value">20 January 2024</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:48px;padding:32px;background:var(--white);border:1px dashed var(--border);border-radius:14px;display:flex;gap:20px;align-items:center;flex-wrap:wrap" class="reveal">
+      <i class="fa-solid fa-circle-info" style="font-size:24px;color:var(--blue)"></i>
+      <div style="flex:1;min-width:260px">
+        <div style="font-weight:700;margin-bottom:4px;color:var(--text)">Need certification copies?</div>
+        <div style="font-size:14px;color:var(--text-mid)">Our latest ISO 9001:2015 and IATF 16949 certificates are available on request — contact our QA team to receive documentation.</div>
+      </div>
+      <a href="contact.html" class="btn btn-outline">Request Copies</a>
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <div class="lightbox-close" onclick="event.stopPropagation();closeLightbox()"><i class="fa-solid fa-xmark"></i></div>
+  <div class="lightbox-img-wrap" onclick="event.stopPropagation()">
+    <img id="lightbox-img" src="" alt="Brochure page">
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+  </div>
+</div> -->
+
+<!-- CTA BAND -->
+<section class="section">
+  <div class="container">
+    <div style="background:linear-gradient(135deg,var(--blue-deep) 0%,var(--blue-dark) 100%);padding:64px 48px;border-radius:20px;color:white;text-align:center" class="reveal">
+      <h2 style="font-family:var(--font-head);font-size:clamp(28px,4vw,42px);font-weight:800;margin-bottom:16px">Join the companies that trust us.</h2>
+      <p style="font-size:16px;color:rgba(255,255,255,0.75);margin-bottom:28px;max-width:560px;margin-left:auto;margin-right:auto">Whether you need OEM-volume supply or specification-critical custom components — start a conversation with our sales team today.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <a href="contact.html" class="btn btn-primary">Start a Conversation <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="products.html" class="btn btn-ghost">Browse Catalog</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>APEKS SOLTEK</h3>
+        <div class="footer-tag">Pvt. Ltd. — Since 1988</div>
+        <p>India's trusted manufacturer of precision machined components. Certified to IATF 16949 &amp; ISO 9001:2015 — serving automotive, aerospace, chemical &amp; industrial sectors.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="mailto:apekssoltek@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="manufacturing.html">Manufacturing</a></li>
+          <li><a href="industries.html">Industries</a></li>
+          <li><a href="clients.html">Our Clients</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Products</h4>
+        <ul>
+          <li><a href="products.html#fasteners">Fasteners</a></li>
+          <li><a href="products.html#studs">Studs</a></li>
+          <li><a href="products.html#plugs">Sealing Plugs</a></li>
+          <li><a href="products.html#pins">Pins &amp; Bolts</a></li>
+          <li><a href="products.html#nuts">Nuts</a></li>
+          <li><a href="products.html#misc">Washers &amp; Spacers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="contact-line"><i class="fa-solid fa-location-dot"></i><span>J-52, M.I.D.C, Bhosari, Pune - 411 026, Maharashtra, India</span></div>
+        <div class="contact-line"><i class="fa-solid fa-phone"></i><a href="tel:+918459291907">+91 8459 291 907</a></div>
+        <div class="contact-line"><i class="fa-solid fa-envelope"></i><a href="mailto:apekssoltek@gmail.com">apekssoltek@gmail.com</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Apeks Soltek Pvt. Ltd. All rights reserved. Managing Director: Mr. Sandeep Sawant.</p>
+      <div class="certifications"><span>ISO 9001:2015</span><span>IATF 16949</span><span>TÜV SÜD</span></div>
+    </div>
+  </div>
+</footer>
+
+<script src="scripts.js"></script>
+</body>
+</html>

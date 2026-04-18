@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 80" role="img" aria-label="Tata Motors">
+  <title>Tata Motors</title>
+  <g>
+    <!-- Tata blue T-symbol -->
+    <circle cx="40" cy="40" r="32" fill="#1c4ea2"/>
+    <path d="M 24 28 Q 24 22 30 22 L 50 22 Q 56 22 56 28 L 56 38 L 43 38 L 43 58 Q 43 62 39 62 L 37 62 Q 33 62 33 58 L 33 38 L 24 38 Z" fill="#ffffff"/>
+    <!-- wordmark -->
+    <text x="86" y="40" font-family="Arial Black, Helvetica, sans-serif" font-size="20" font-weight="900" fill="#1c4ea2" letter-spacing="1">TATA</text>
+    <text x="86" y="60" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#505964" letter-spacing="3">MOTORS</text>
+  </g>
+</svg>

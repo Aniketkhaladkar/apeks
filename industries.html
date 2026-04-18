@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Industries — Apeks Soltek | Automotive, Aerospace, Chemical, Oil &amp; Gas</title>
+<meta name="description" content="Components engineered for automotive, aerospace, chemical, oil &amp; gas, industrial sheds and fabricated structures. IATF 16949 certified manufacturer trusted by India's leading OEMs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* Industry row layout */
+  .ind-row {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 56px;
+    align-items: center;
+    padding: 64px 0;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .ind-row:last-of-type { border-bottom: none; }
+  .ind-row.reverse { grid-template-columns: 1.2fr 1fr; }
+  .ind-row.reverse .ind-visual { order: 2; }
+  .ind-row.reverse .ind-content { order: 1; }
+
+  .ind-visual {
+    aspect-ratio: 4/5;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: var(--shadow-xl);
+    background: linear-gradient(135deg, var(--blue-deep), var(--blue-dark));
+  }
+  .ind-visual-icon {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.12);
+    font-size: 280px;
+    line-height: 1;
+  }
+  .ind-visual-img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    transition: transform 0.6s cubic-bezier(0.22,1,0.36,1);
+  }
+  .ind-row:hover .ind-visual-img { transform: scale(1.04); }
+  /* Strengthen gradient when image is present so caption stays legible */
+  .ind-visual:has(.ind-visual-img)::after {
+    height: 65%;
+    background: linear-gradient(0deg, rgba(6,44,84,0.85) 0%, rgba(6,44,84,0.25) 60%, transparent 100%);
+  }
+  .ind-visual:has(.ind-visual-img)::before { opacity: 0.25; }
+  .ind-visual::before {
+    content: ''; position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 30px 30px;
+    z-index: 1;
+  }
+  .ind-visual::after {
+    content: ''; position: absolute;
+    bottom: 0; left: 0; right: 0; height: 50%;
+    background: linear-gradient(0deg, rgba(6,44,84,0.6), transparent);
+    z-index: 2;
+  }
+  .ind-visual-caption {
+    position: absolute;
+    bottom: 28px; left: 28px; right: 28px;
+    z-index: 3;
+    color: var(--white);
+  }
+  .ind-visual-caption .ivc-label {
+    font-size: 11px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .ind-visual-caption .ivc-name {
+    font-family: var(--font-head);
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .ind-content .ind-number {
+    font-family: var(--font-head);
+    font-size: 64px;
+    font-weight: 800;
+    color: var(--blue-light);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .ind-content h2 {
+    font-family: var(--font-head);
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.1;
+    margin-bottom: 16px;
+    letter-spacing: -0.3px;
+  }
+  .ind-content h2 .accent { color: var(--blue); }
+  .ind-content > p {
+    font-size: 17px;
+    color: var(--text-mid);
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+
+  .ind-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .ind-tags span {
+    padding: 6px 14px;
+    background: var(--blue-light);
+    color: var(--blue-dark);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  .ind-components {
+    background: var(--off-white);
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    padding: 20px 24px;
+  }
+  .ind-components .icl {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .ind-components ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .ind-components li {
+    font-size: 14px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ind-components li i {
+    color: var(--blue);
+    font-size: 10px;
+  }
+
+  /* Industry color variants */
+  .ind-row[data-ind="auto"] .ind-visual { background: linear-gradient(135deg, #1A5490, #0A3258); }
+  .ind-row[data-ind="aero"] .ind-visual { background: linear-gradient(135deg, #2C5F8D, #1A3D5C); }
+  .ind-row[data-ind="chem"] .ind-visual { background: linear-gradient(135deg, #4A7C8E, #2A5766); }
+  .ind-row[data-ind="oil"] .ind-visual { background: linear-gradient(135deg, #5A4A3D, #3A2E24); }
+  .ind-row[data-ind="shed"] .ind-visual { background: linear-gradient(135deg, #3E5769, #1F3B4E); }
+  .ind-row[data-ind="fab"] .ind-visual { background: linear-gradient(135deg, #4A5968, #2E3D4A); }
+
+  /* Summary strip at end */
+  .summary-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-top: 48px;
+  }
+  .summary-box {
+    padding: 28px 24px;
+    background: var(--white);
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    text-align: center;
+  }
+  .summary-box .sn {
+    font-family: var(--font-head);
+    font-size: 40px;
+    font-weight: 800;
+    color: var(--blue);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .summary-box .sl {
+    font-size: 12px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  @media (max-width: 900px) {
+    .ind-row, .ind-row.reverse { grid-template-columns: 1fr; gap: 32px; padding: 48px 0; }
+    .ind-row.reverse .ind-visual { order: 1; }
+    .ind-row.reverse .ind-content { order: 2; }
+    .ind-visual { max-width: 400px; margin: 0 auto; }
+    .ind-visual-icon { font-size: 180px; }
+    .ind-content h2 { font-size: 28px; }
+    .ind-components ul { grid-template-columns: 1fr; }
+    .summary-strip { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-mark">A</div>
+      <div class="logo-text">
+        <span class="logo-name">APEKS SOLTEK</span>
+        <span class="logo-tagline">Pvt. Ltd.</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="manufacturing.html">Manufacturing</a></li>
+      <li><a href="industries.html" class="active">Industries</a></li>
+      <li><a href="clients.html">Clients</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
+    </ul>
+    <div class="hamburger" aria-label="Menu"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <span class="current">Industries</span>
+    </div>
+    <h1 class="page-title">Six industries.<br><span class="accent">Zero compromises.</span></h1>
+    <p class="page-subtitle">Our machined components serve six specification-critical industries — from passenger cars and commercial vehicles to aerospace assemblies and petrochemical installations.</p>
+  </div>
+</section>
+
+<!-- INDUSTRIES DETAIL -->
+<section class="section">
+  <div class="container">
+
+    <!-- 01 AUTOMOBILE -->
+    <div class="ind-row reveal" data-ind="auto">
+      <div class="ind-visual">
+        <img class="ind-visual-img" src="images/ind-automobile.jpg" alt="Engine assembly with precision fasteners — Apeks components for automotive OEMs">
+        <div class="ind-visual-caption">
+          <div class="ivc-label">Sector 01</div>
+          <div class="ivc-name">Automobile<br>Industries</div>
+        </div>
+      </div>
+      <div class="ind-content">
+        <div class="ind-number">01</div>
+        <h2>Automobile <span class="accent">Industries.</span></h2>
+        <p>Our largest served sector. We supply engine-critical studs, flywheel housing fasteners, timing belt tensioner studs, compressor mounting bolts and sealing plugs to leading Indian and global OEMs — Tata Motors, FIAT, Faurecia, Divgi TorqTransfer and more.</p>
+        <div class="ind-tags">
+          <span>Passenger Vehicles</span>
+          <span>Commercial Vehicles</span>
+          <span>Two-Wheelers</span>
+          <span>Engine Components</span>
+          <span>Tier-1 Supply</span>
+        </div>
+        <div class="ind-components">
+          <div class="icl">Components Supplied</div>
+          <ul>
+            <li><i class="fa-solid fa-circle"></i> M12 Flywheel Studs</li>
+            <li><i class="fa-solid fa-circle"></i> Timing Belt Studs</li>
+            <li><i class="fa-solid fa-circle"></i> Intake Manifold Studs</li>
+            <li><i class="fa-solid fa-circle"></i> Clutch Fork Ball Pins</li>
+            <li><i class="fa-solid fa-circle"></i> Compressor Studs</li>
+            <li><i class="fa-solid fa-circle"></i> Pipe Union Bolts</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 02 AEROSPACE -->
+    <div class="ind-row reverse reveal" data-ind="aero">
+      <div class="ind-content">
+        <div class="ind-number">02</div>
+        <h2>Aerospace <span class="accent">Industries.</span></h2>
+        <p>Aerospace assemblies demand the tightest tolerances and traceable material certification. Our CNC-machined components and high-tensile fasteners meet aerospace-grade quality — backed by IATF 16949 processes and full in-house laboratory testing.</p>
+        <div class="ind-tags">
+          <span>Aero-Grade Fasteners</span>
+          <span>High-Tensile</span>
+          <span>Material Traceable</span>
+          <span>Tight Tolerances</span>
+          <span>CNC Precision</span>
+        </div>
+        <div class="ind-components">
+          <div class="icl">Components Supplied</div>
+          <ul>
+            <li><i class="fa-solid fa-circle"></i> High-Tensile Fasteners</li>
+            <li><i class="fa-solid fa-circle"></i> Socket Head Cap Screws</li>
+            <li><i class="fa-solid fa-circle"></i> Precision Pins</li>
+            <li><i class="fa-solid fa-circle"></i> Custom Machined Parts</li>
+            <li><i class="fa-solid fa-circle"></i> Lock Nuts (Nyloc)</li>
+            <li><i class="fa-solid fa-circle"></i> Castle Nuts</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ind-visual">
+        <img class="ind-visual-img" src="images/ind-aerospace.jpg" alt="Commercial aircraft jet engine — Apeks high-tensile fasteners for aerospace assemblies">
+        <div class="ind-visual-caption">
+          <div class="ivc-label">Sector 02</div>
+          <div class="ivc-name">Aerospace<br>Industries</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 03 CHEMICAL -->
+    <div class="ind-row reveal" data-ind="chem">
+      <div class="ind-visual">
+        <img class="ind-visual-img" src="images/ind-chemical.jpg" alt="Chemical plant with industrial pipelines and machinery — Apeks SS 304/316 components">
+        <div class="ind-visual-caption">
+          <div class="ivc-label">Sector 03</div>
+          <div class="ivc-name">Chemical<br>Industries</div>
+        </div>
+      </div>
+      <div class="ind-content">
+        <div class="ind-number">03</div>
+        <h2>Chemical <span class="accent">Industries.</span></h2>
+        <p>Chemical plants need fasteners that resist corrosion, aggressive fluids and extreme temperatures. Our SS 304/316 grade fasteners, sealing plugs and threaded components are engineered to survive harsh chemical environments — decade after decade.</p>
+        <div class="ind-tags">
+          <span>SS 304/316 Grade</span>
+          <span>Corrosion Resistant</span>
+          <span>Sealing Plugs</span>
+          <span>Process Equipment</span>
+          <span>Acid-Resistant</span>
+        </div>
+        <div class="ind-components">
+          <div class="icl">Components Supplied</div>
+          <ul>
+            <li><i class="fa-solid fa-circle"></i> SS Fasteners (304/316)</li>
+            <li><i class="fa-solid fa-circle"></i> Sealing Plugs (DIN 909)</li>
+            <li><i class="fa-solid fa-circle"></i> Taper Threaded Plugs</li>
+            <li><i class="fa-solid fa-circle"></i> Flange Nuts</li>
+            <li><i class="fa-solid fa-circle"></i> Hex Bolts &amp; Screws</li>
+            <li><i class="fa-solid fa-circle"></i> Brass &amp; Nylon Spacers</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 04 OIL & GAS -->
+    <div class="ind-row reverse reveal" data-ind="oil">
+      <div class="ind-content">
+        <div class="ind-number">04</div>
+        <h2>Oil &amp; Gas <span class="accent">Piping.</span></h2>
+        <p>Oil and gas piping demands leak-proof, pressure-rated joint components. Our pipe union bolts, sealing plugs and high-tensile fasteners handle the pressure, vibration and temperature cycles of pipeline installations across petrochemical refineries and gas distribution networks.</p>
+        <div class="ind-tags">
+          <span>Pipe Union Bolts</span>
+          <span>Pressure Rated</span>
+          <span>Leak-Proof</span>
+          <span>Taper Thread</span>
+          <span>Pipeline Grade</span>
+        </div>
+        <div class="ind-components">
+          <div class="icl">Components Supplied</div>
+          <ul>
+            <li><i class="fa-solid fa-circle"></i> Pipe Union Bolts (Allen)</li>
+            <li><i class="fa-solid fa-circle"></i> Pipe Union Bolts (Hex)</li>
+            <li><i class="fa-solid fa-circle"></i> Taper Threaded Plugs</li>
+            <li><i class="fa-solid fa-circle"></i> High-Tensile Fasteners</li>
+            <li><i class="fa-solid fa-circle"></i> MS Threaded Rods</li>
+            <li><i class="fa-solid fa-circle"></i> Stainless Spacers</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ind-visual">
+        <img class="ind-visual-img" src="images/ind-oil-gas.jpg" alt="Oil and gas industrial pipeline system — Apeks pipe union bolts and pressure-rated fasteners">
+        <div class="ind-visual-caption">
+          <div class="ivc-label">Sector 04</div>
+          <div class="ivc-name">Oil &amp; Gas<br>Piping</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 05 INDUSTRIAL SHEDS -->
+    <div class="ind-row reveal" data-ind="shed">
+      <div class="ind-visual">
+        <img class="ind-visual-img" src="images/ind-sheds.jpg" alt="Industrial steel warehouse with metal beam framework — Apeks anchor fasteners and threaded rods">
+        <div class="ind-visual-caption">
+          <div class="ivc-label">Sector 05</div>
+          <div class="ivc-name">Industrial<br>Sheds</div>
+        </div>
+      </div>
+      <div class="ind-content">
+        <div class="ind-number">05</div>
+        <h2>Industrial <span class="accent">Sheds.</span></h2>
+        <p>Large industrial shed structures need volume supplies of anchor fasteners, threaded rods and high-tensile bolts — delivered on schedule to keep construction timelines intact. We handle bulk orders with the same quality control as our automotive work.</p>
+        <div class="ind-tags">
+          <span>Anchor Fasteners</span>
+          <span>GI Threaded Rod</span>
+          <span>Bulk Supply</span>
+          <span>Construction Grade</span>
+          <span>On-Time Delivery</span>
+        </div>
+        <div class="ind-components">
+          <div class="icl">Components Supplied</div>
+          <ul>
+            <li><i class="fa-solid fa-circle"></i> Anchor Fasteners</li>
+            <li><i class="fa-solid fa-circle"></i> GI Threaded Rods</li>
+            <li><i class="fa-solid fa-circle"></i> MS Fasteners</li>
+            <li><i class="fa-solid fa-circle"></i> Hex Bolts &amp; Nuts</li>
+            <li><i class="fa-solid fa-circle"></i> Spring Washers</li>
+            <li><i class="fa-solid fa-circle"></i> Coupling Nuts</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 06 FABRICATED -->
+    <div class="ind-row reverse reveal" data-ind="fab">
+      <div class="ind-content">
+        <div class="ind-number">06</div>
+        <h2>Fabricated <span class="accent">Structures.</span></h2>
+        <p>Heavy fabricated structures — platforms, catwalks, pre-engineered buildings, storage tanks — rely on our corrugated fasteners, hinge bolts, clevis pins and lock nuts. We supply complete fastener packages to fabrication workshops across Maharashtra and beyond.</p>
+        <div class="ind-tags">
+          <span>Corrugated Fasteners</span>
+          <span>Hinge Bolts</span>
+          <span>Clevis Pins</span>
+          <span>Structural Grade</span>
+          <span>Fabrication Ready</span>
+        </div>
+        <div class="ind-components">
+          <div class="icl">Components Supplied</div>
+          <ul>
+            <li><i class="fa-solid fa-circle"></i> Corrugated Fasteners</li>
+            <li><i class="fa-solid fa-circle"></i> Hinge Bolts &amp; Pins</li>
+            <li><i class="fa-solid fa-circle"></i> Clevis Pins</li>
+            <li><i class="fa-solid fa-circle"></i> Lock Nuts (Nyloc)</li>
+            <li><i class="fa-solid fa-circle"></i> Belt Fasteners</li>
+            <li><i class="fa-solid fa-circle"></i> Washers (All Types)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ind-visual">
+        <img class="ind-visual-img" src="images/ind-fabricated.jpg" alt="Modern structural steel framework — Apeks corrugated fasteners and hinge bolts for fabricated structures">
+        <div class="ind-visual-caption">
+          <div class="ivc-label">Sector 06</div>
+          <div class="ivc-name">Fabricated<br>Structures</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SUMMARY STRIP -->
+<section class="section section-gray" style="padding-top:48px">
+  <div class="container">
+    <div class="section-label reveal">At a Glance</div>
+    <h2 class="section-title reveal">Why Industries <span class="accent">Choose Us</span></h2>
+    <p class="section-desc reveal">One manufacturing partner. Six industrial sectors served. Every component made to specification.</p>
+    <div class="summary-strip">
+      <div class="summary-box reveal"><div class="sn">6</div><div class="sl">Industries<br>Served</div></div>
+      <div class="summary-box reveal" style="transition-delay:.05s"><div class="sn">50+</div><div class="sl">Component<br>Variants</div></div>
+      <div class="summary-box reveal" style="transition-delay:.1s"><div class="sn">37+</div><div class="sl">Years of<br>Experience</div></div>
+      <div class="summary-box reveal" style="transition-delay:.15s"><div class="sn">100%</div><div class="sl">In-House<br>Production</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section class="section">
+  <div class="container">
+    <div style="background:linear-gradient(135deg,var(--blue-deep) 0%,var(--blue-dark) 100%);padding:64px 48px;border-radius:20px;color:white;text-align:center" class="reveal">
+      <h2 style="font-family:var(--font-head);font-size:clamp(28px,4vw,42px);font-weight:800;margin-bottom:16px">Your industry. Your specification. Our process.</h2>
+      <p style="font-size:16px;color:rgba(255,255,255,0.75);margin-bottom:28px;max-width:580px;margin-left:auto;margin-right:auto">Whether it's automotive volume supply or a single custom aerospace component — talk to us about your requirements.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <a href="contact.html" class="btn btn-primary">Discuss Your Project <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="clients.html" class="btn btn-ghost">See Our Clients</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>APEKS SOLTEK</h3>
+        <div class="footer-tag">Pvt. Ltd. — Since 1988</div>
+        <p>India's trusted manufacturer of precision machined components. Certified to IATF 16949 &amp; ISO 9001:2015 — serving automotive, aerospace, chemical &amp; industrial sectors.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="mailto:apekssoltek@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="manufacturing.html">Manufacturing</a></li>
+          <li><a href="industries.html">Industries</a></li>
+          <li><a href="clients.html">Our Clients</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Products</h4>
+        <ul>
+          <li><a href="products.html#fasteners">Fasteners</a></li>
+          <li><a href="products.html#studs">Studs</a></li>
+          <li><a href="products.html#plugs">Sealing Plugs</a></li>
+          <li><a href="products.html#pins">Pins &amp; Bolts</a></li>
+          <li><a href="products.html#nuts">Nuts</a></li>
+          <li><a href="products.html#misc">Washers &amp; Spacers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="contact-line"><i class="fa-solid fa-location-dot"></i><span>J-52, M.I.D.C, Bhosari, Pune - 411 026, Maharashtra, India</span></div>
+        <div class="contact-line"><i class="fa-solid fa-phone"></i><a href="tel:+918459291907">+91 8459 291 907</a></div>
+        <div class="contact-line"><i class="fa-solid fa-envelope"></i><a href="mailto:apekssoltek@gmail.com">apekssoltek@gmail.com</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Apeks Soltek Pvt. Ltd. All rights reserved. Managing Director: Mr. Sandeep Sawant.</p>
+      <div class="certifications"><span>ISO 9001:2015</span><span>IATF 16949</span><span>TÜV SÜD</span></div>
+    </div>
+  </div>
+</footer>
+
+<script src="scripts.js"></script>
+</body>
+</html>

@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products — Apeks Soltek Pvt. Ltd. | Precision Machined Components Catalog</title>
+<meta name="description" content="Complete catalog of precision machined components — fasteners, studs, sealing plugs, pins, nuts, washers & spacers. OEM-grade components for automotive, aerospace and industrial applications.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* ─── PRODUCT FILTER BAR ─── */
+  .filter-bar {
+    display: flex; gap: 8px;
+    flex-wrap: wrap;
+    padding: 20px;
+    background: var(--white);
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 40px;
+    position: sticky;
+    top: calc(var(--nav-h) + 16px);
+    z-index: 50;
+  }
+  .filter-btn {
+    padding: 10px 18px;
+    border-radius: 6px;
+    background: var(--off-white);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid transparent;
+  }
+  .filter-btn i { font-size: 12px; }
+  .filter-btn:hover { background: var(--blue-light); }
+  .filter-btn.active {
+    background: var(--blue);
+    color: var(--white);
+    box-shadow: 0 4px 12px rgba(14,95,173,0.25);
+  }
+  .filter-count {
+    margin-left: auto;
+    font-size: 13px;
+    color: var(--muted);
+    padding: 10px 8px;
+  }
+  .filter-count strong { color: var(--blue); font-weight: 700; }
+
+  /* ─── PRODUCT GRID ─── */
+  .prod-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+  }
+  .prod-card {
+    background: var(--white);
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex;
+    flex-direction: column;
+  }
+  .prod-card:hover {
+    box-shadow: var(--shadow-lg);
+    border-color: var(--blue);
+    transform: translateY(-4px);
+  }
+  .prod-card-img {
+    aspect-ratio: 4/3;
+    background: linear-gradient(135deg, var(--blue-pale), var(--off-white));
+    display: flex; align-items: center; justify-content: center;
+    color: var(--blue);
+    font-size: 64px;
+    position: relative;
+    overflow: hidden;
+  }
+  .prod-card-img img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+  }
+  .prod-card:hover .prod-card-img img { transform: scale(1.06); }
+  .prod-card-img i {
+    opacity: 0.4;
+    transition: all 0.3s;
+  }
+  .prod-card:hover .prod-card-img i {
+    opacity: 0.7;
+    transform: rotate(-6deg) scale(1.1);
+  }
+  .prod-tag {
+    position: absolute;
+    top: 12px; right: 12px;
+    background: var(--blue-deep);
+    color: var(--white);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 20px;
+  }
+  .prod-body {
+    padding: 20px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .prod-name {
+    font-family: var(--font-head);
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .prod-spec {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.55;
+    margin-bottom: 16px;
+    flex: 1;
+  }
+  .prod-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-soft);
+  }
+  .prod-meta span {
+    font-size: 10px;
+    padding: 4px 10px;
+    background: var(--off-white);
+    border: 1px solid var(--border-soft);
+    color: var(--text-mid);
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+  }
+
+  /* Category section headers */
+  .cat-heading {
+    display: flex; align-items: center; gap: 16px;
+    margin: 64px 0 28px;
+    padding-top: 24px;
+    scroll-margin-top: 140px;
+  }
+  .cat-heading:first-of-type { margin-top: 0; padding-top: 0; }
+  .cat-heading-icon {
+    width: 48px; height: 48px;
+    background: linear-gradient(135deg, var(--blue), var(--blue-dark));
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--white);
+    font-size: 20px;
+  }
+  .cat-heading h2 {
+    font-family: var(--font-head);
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1;
+  }
+  .cat-heading .cat-count {
+    margin-left: auto;
+    font-size: 13px;
+    color: var(--muted);
+    padding: 6px 14px;
+    background: var(--off-white);
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+  }
+
+  /* ─── BROCHURE GALLERY ─── */
+  .brochure-gallery {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .brochure-page {
+    aspect-ratio: 3/4;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: zoom-in;
+    border: 1px solid var(--border-soft);
+    position: relative;
+    transition: all 0.3s;
+  }
+  .brochure-page:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+  .brochure-page img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+  }
+  .brochure-page:hover img { transform: scale(1.04); }
+  .brochure-page::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(9,64,122,0.7) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .brochure-page:hover::after { opacity: 1; }
+  .brochure-page .brochure-label {
+    position: absolute;
+    bottom: 14px; left: 14px; right: 14px;
+    z-index: 2;
+    color: var(--white);
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s;
+  }
+  .brochure-page:hover .brochure-label {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .brochure-page .zoom-icon {
+    position: absolute;
+    top: 14px; right: 14px;
+    width: 32px; height: 32px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--white);
+    font-size: 13px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    z-index: 2;
+  }
+  .brochure-page:hover .zoom-icon { opacity: 1; }
+
+  /* ─── LIGHTBOX ─── */
+  .lightbox {
+    position: fixed; inset: 0;
+    background: rgba(6,44,84,0.92);
+    backdrop-filter: blur(8px);
+    z-index: 10000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox-img-wrap {
+    max-width: 95vw;
+    max-height: 85vh;
+    position: relative;
+  }
+  .lightbox-img-wrap img {
+    max-width: 100%;
+    max-height: 85vh;
+    border-radius: 12px;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.4);
+  }
+  .lightbox-close {
+    position: absolute;
+    top: 24px; right: 24px;
+    width: 48px; height: 48px;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(12px);
+    border-radius: 50%;
+    color: var(--white);
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.2s;
+  }
+  .lightbox-close:hover {
+    background: var(--accent);
+    color: var(--blue-deep);
+  }
+  .lightbox-caption {
+    position: absolute;
+    bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(12px);
+    color: var(--white);
+    padding: 10px 20px;
+    border-radius: 24px;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    max-width: 80%;
+    text-align: center;
+  }
+
+  @media (max-width: 900px) {
+    .brochure-gallery { grid-template-columns: repeat(2, 1fr); }
+    .filter-bar { position: static; padding: 16px; }
+    .cat-heading h2 { font-size: 24px; }
+    .cat-heading .cat-count { display: none; }
+  }
+  @media (max-width: 520px) {
+    .prod-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .prod-body { padding: 14px; }
+    .prod-name { font-size: 15px; }
+    .prod-spec { font-size: 12px; }
+    .prod-meta { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-mark">A</div>
+      <div class="logo-text">
+        <span class="logo-name">APEKS SOLTEK</span>
+        <span class="logo-tagline">Pvt. Ltd.</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="products.html" class="active">Products</a></li>
+      <li><a href="manufacturing.html">Manufacturing</a></li>
+      <li><a href="industries.html">Industries</a></li>
+      <li><a href="clients.html">Clients</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
+    </ul>
+    <div class="hamburger" aria-label="Menu"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <span class="current">Products</span>
+    </div>
+    <h1 class="page-title">Complete <span class="accent">product</span> catalog.</h1>
+    <p class="page-subtitle">50+ precision machined component variants across six categories — engineered to DIN, TS and IS standards. Filter by category, explore specifications, or browse the complete brochure.</p>
+  </div>
+</section>
+
+<!-- PRODUCT CATALOG -->
+<section class="section">
+  <div class="container">
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar reveal">
+      <button class="filter-btn active" data-filter="all" onclick="filterProducts('all')">
+        <i class="fa-solid fa-grip"></i> All Products
+      </button>
+      <button class="filter-btn" data-filter="fasteners" onclick="filterProducts('fasteners')">
+        <i class="fa-solid fa-screwdriver-wrench"></i> Fasteners
+      </button>
+      <button class="filter-btn" data-filter="studs" onclick="filterProducts('studs')">
+        <i class="fa-solid fa-bolt"></i> Studs
+      </button>
+      <button class="filter-btn" data-filter="plugs" onclick="filterProducts('plugs')">
+        <i class="fa-solid fa-plug"></i> Plugs
+      </button>
+      <button class="filter-btn" data-filter="pins" onclick="filterProducts('pins')">
+        <i class="fa-solid fa-location-pin"></i> Pins &amp; Bolts
+      </button>
+      <button class="filter-btn" data-filter="nuts" onclick="filterProducts('nuts')">
+        <i class="fa-regular fa-circle-dot"></i> Nuts
+      </button>
+      <button class="filter-btn" data-filter="misc" onclick="filterProducts('misc')">
+        <i class="fa-solid fa-circle-notch"></i> Washers &amp; Spacers
+      </button>
+      <div class="filter-count"><strong id="visible-count">54</strong> products</div>
+    </div>
+
+    <!-- ═══ FASTENERS ═══ -->
+    <div class="cat-heading reveal" id="fasteners">
+      <div class="cat-heading-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+      <h2>Fasteners</h2>
+      <span class="cat-count">10 products</span>
+    </div>
+
+    <div class="prod-grid">
+      <div class="prod-card reveal" data-cat="fasteners">
+        <div class="prod-card-img"><i class="fa-solid fa-anchor"></i><span class="prod-tag">Fastener</span></div>
+        <div class="prod-body">
+          <div class="prod-name">Anchor Fasteners</div>
+          <div class="prod-spec">Heavy-duty anchor fasteners for structural &amp; civil industrial applications.</div>
+          <div class="prod-meta"><span>MS / SS</span><span>M6 – M24</span></div>
+        </div>
+      </div>
+      <div class="prod-card reveal" data-cat="fasteners">
+        <div class="prod-card-img"><i class="fa-solid fa-wrench"></i><span class="prod-tag">Fastener</span></div>
+        <div class="prod-body">
+          <div class="prod-name">Stainless Steel Fasteners</div>
+          <div class="prod-spec">Corrosion-resistant SS 304/316 grade fasteners — food, marine &amp; chemical grade.</div>
+          <div class="prod-meta"><span>SS 304/316</span><span>Custom sizes</span></div>
+        </div>
+      </div>
+      <div class="prod-card reveal" data-cat="fasteners">
+        <div class="prod-card-img"><i class="fa-solid fa-ruler-horizontal"></i><span class="prod-tag">Fastener</span></div>
+        <div class="prod-body">
+          <div class="prod-name">GI Threaded Rod</div>
+          <div class="prod-spec">Galvanised iron threaded rods — long length fasteners for construction &amp; industrial use.</div>
+          <div class="prod-meta"><span>GI Coated</span><span>1m – 3m</span></div>
+        </div>
+      </div>
+      <div class="prod-card reveal" data-cat="fasteners">
+        <div class="prod-card-img"><i class="fa-solid fa-hammer"></i><span class="prod-tag">Fastener</span></div>
+        <div class="prod-body">
+          <div class="prod-name">MS Fasteners</div>
+          <div class="prod-spec">Mild steel fasteners for general automotive &amp; industrial assembly — high volume production.</div>
+          <div class="prod-meta"><span>MS</span><span>Grade 4.6 – 8.8</span></div>
+        </div>
+      </div>
+      <div class="prod-card reveal" data-cat="fasteners">
+        <div class="prod-card-img"><i class="fa-solid fa-bullseye"></i><span class="prod-tag">Fastener</span></div>
+        <div class="prod-body">
+          <div class="prod-name">Bullet Fastener</div>
+          <div class="prod-spec">Specialized bullet-head fasteners for automotive &amp; two-wheeler applications.</div>
+          <div class="prod-meta"><span>Hardened</span><span>Zinc plated</span></div>
+        </div>
+      </div>
+      <div class="prod-card reveal" data-cat="fasteners">
+        <div class="prod-card-img"><i class="fa-solid fa-gauge-high"></i><span class="prod-tag">High Tensile</span></div>
+        <div class="prod-body">
+          <div class="prod-name">High Tensile Fasteners</div>
+          <div class="prod-spec">Grade 8.8, 10.9 &amp; 12.9 high-tensile fasteners — engine, chassis and critical fasteners.</div>
+          <div class="prod-meta"><span>8.8 / 10.9 / 12.9</span></div>
+        </div>
+      </div>
+      <div class="prod-card reveal" data-cat="fasteners">
+        <div class="prod-card-img"><i class="fa-solid fa-wave-square"></i><span class="prod-tag">Fastener</span></div>
+        <div class="prod-body">
+          <div class="prod-name">Corrugated Fastener</div>
+          <div class="prod-spec">Corrugated joint fasteners for sheet metal, fabrication &amp; automotive body work.</div>
+          <div class="prod-meta"><span>Hardened steel</span></div>
+        </div>
+      </div>
+      <div class="prod-card reveal" data-cat="fasteners">
+        <div class="prod-card-img"><i class="fa-solid fa-cog"></i><span class="prod-tag">Fastener</span></div>
+        <div class="prod-body">
+          <div class="prod-name">Metal Fastener</div>
+          <div class="prod-spec">Engineered metal fastening components for industrial assembly — custom sizing.</div>
+          <div class="prod-meta"><span>Custom</span><span>MS / SS</span></div>
+        </div>
+      </div>
+      <div class="prod-card reveal" data-cat="fasteners">
+        <div class="prod-card-img"><i class="fa-solid fa-link"></i><span class="prod-tag">Fastener</span></div>
+        <div class="prod-body">
+          <div class="prod-name">Belt Fasteners</div>
+          <div class="prod-spec">Conveyor belt fasteners — interlocking &amp; bolt-type solutions for industrial belts.</div>
+          <div class="prod-meta"><span>Hardened</span></div>
+        </div>
+      </div>
+      <div class="prod-card reveal" data-cat="fasteners">
+        <div class="prod-card-img">
+          <img src="images/p-socket-bolts.jpg" alt="Precision machined fastener mix from Apeks Soltek catalog">
+          <span class="prod-tag">Featured</span>
+        </div>
+        <div class="prod-body">
+          <div class="prod-name">Industrial Fastener Mix</div>
+          <div class="prod-spec">Mixed precision machined fasteners — socket heads, hex bolts, plugs.</div>
+          <div class="prod-meta"><span>OEM spec</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ SEALING PLUGS ═══ -->
+    <div class="cat-heading reveal" id="plugs">
+      <div class="cat-heading-icon"><i class="fa-solid fa-plug"></i></div>
+      <h2>Sealing Plugs</h2>
+      <span class="cat-count">7 products</span>
+    </div>
+
+    <div class="prod-grid">
+      <div class="prod-card reveal" data-cat="plugs">
+        <div class="prod-card-img"><i class="fa-solid fa-plug"></i><span class="prod-tag">DIN 909</span></div>
+        <div class="prod-body">
+          <div class="prod-name">Sealing Plug M16x1.5</div>
+          <div class="prod-spec">DIN909-SS9400 — hex head sealing plug for hydraulic &amp; oil-circuit applications.</div>
+          <div class="prod-meta"><span>DIN 909</span><span>SS9400</span></div>
+        </div>
+      </div>
+      <div class="prod-card reveal" data-cat="plugs">
+        <div class="prod-card-img"><i class="fa-solid fa-plug"></i><span class="prod-tag">TS16460</span></div>
+        <div class="prod-body">
+          <div class="prod-name">Sealing Plug AM10x1</div>
+          <div class="prod-spec">TS16460 SS8451S2-Y specification — automotive fluid circuit sealing plug.</div>
+          <div class="prod-meta"><span>TS16460</span><span>SS8451S2-Y</span></div>
+        </div>
+      </div>
+      <div class="prod-card reveal" data-cat="plugs">
+        <div class="prod-card-img"><i class="fa-solid fa-lock"></i><span class="prod-tag">IS 9645</span></div>
+        <div class="prod-body">
+          <div class="prod-name">Plug MC 14x1.5</div>
+          <div class="prod-spec">IS9645-SS8451-8C standard plug — machined to Indian &amp; OEM specifications.</div>
+          <div class="prod-meta"><span>IS 9645</span></div>
+        </div>
+      </div>
+      <div class="prod-card reveal" data-cat="plugs">
+        <div class="prod-card-img"><i class="fa-solid fa-lock"></i><span class="prod-tag">TS16463</span></div>
+        <div class="prod-body">
+          <div class="prod-name">Sealing Plug M14x1.5</div>
+          <div class="prod-spec">TS16463 SS8451S2-Y — black anodised/oxidised finish for automotive applications.</div>
+          <div class="prod-meta"><span>TS16463</span><span>Black oxide</span></div>
+        </div>
+      </div>
+      <div class="prod-card reveal" data-cat="plugs">
+        <div class="prod-card-img">
+          <img src="images/p-studs-variety.jpg" alt="Black anodized sealing plugs from Apeks Soltek">
+          <span class="prod-tag">Featured</span>
+        </div>
+        <div class="prod-body">
+          <div class="prod-name">Threaded Plugs</div>
+          <div class="prod-spec">Various thread forms — BSP, NPT, metric — hex socket &amp; slotted head variants.</div>
+          <div class="prod-meta"><span>BSP / NPT / M</span></div>
+        </div>
+      </div>
+      <div class="prod-card reveal" data-cat="plugs">
+        <div class="prod-card-img"><i class="fa-solid fa-up-right-and-down-left-from-center"></i><span class="prod-tag">Plug</span></div>
+        <div class="prod-body">
+          <div class="prod-name">Taper Threaded Plugs</div>
+          <div class="prod-spec">Precision taper-threaded sealing range — pressure-rated, leak-proof automotive plugs.</div>
+          <div class="prod-meta"><span>Taper thread</span></div>
+        </div>
+      </div>
+      <div class="prod-card reveal" data-cat="plugs">
+        <div class="prod-card-img"><i class="fa-solid fa-shield"></i><span class="prod-tag">Plug</span></div>
+        <div class="prod-body">
+          <div class="prod-name">Plug Speedo Shaft</div>
+          <div class="prod-spec">Precision speedo shaft plugs — all variants for two-wheeler &amp; automotive applications.</div>
+          <div class="prod-meta"><span>Automotive spec</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ STUDS ═══ -->
+    <div class="cat-heading reveal" id="studs">
+      <div class="cat-heading-icon"><i class="fa-solid fa-bolt"></i></div>
+      <h2>Studs</h2>
+      <span class="cat-count">7 products</span>
+    </div>
+
+    <div class="prod-grid">
+      <div class="prod-card reveal" data-cat="studs">
+        <div class="prod-card-img">
+          <img src="images/p-rods.jpg" alt="Threaded studs range — various automotive grades">
+          <span class="prod-tag">Featured</span>
+        </div>
+        <div class="prod-body">
+          <div class="prod-name">Threaded Studs — Full Range</div>
+          <div class="prod-spec">Complete range of double-ended threaded studs for automotive &amp; industrial assembly.</div>
+          <div class="prod-meta"><span>OEM spec</span></div>
+        </div>
+      </div>
+      <div class="prod-card reveal" data-cat="studs">
+        <div class="prod-card-img"><i class="fa-solid fa-clock"></i><span class="prod-tag">Stud</span></div>
+        <div class="prod-body">
+          <div class="prod-name">Stud — Timing Belt Tensioner</div>
+          <div class="prod-spec">Precision stud for timing belt tensioner applications — OEM replacement spec.</div>
+          <div class="prod-meta"><span>OEM grade</span></div>
+        </div>
+      </div>
+      <div class="prod-card reveal" data-cat="studs">
+        <div class="prod-card-img"><i class="fa-solid fa-gear"></i><span class="prod-tag">M12</span></div>
+        <div class="prod-body">
+          <div class="prod-name">M12 Stud — Flywheel Housing</div>
+          <div class="prod-spec">EGR &amp; TC side flywheel housing stud — critical engine mounting component.</div>
+          <div class="prod-meta"><span>M12</span><span>EGR / TC</span></div>
+        </div>
+      </div>
+      <div class="prod-card reveal" data-cat="studs">
+        <div class="prod-card-img"><i class="fa-solid fa-wind"></i><span class="prod-tag">Stud</span></div>
+        <div class="prod-body">
+          <div class="prod-name">Stud — Intake Manifold</div>
+          <div class="prod-spec">Intake manifold mounting stud — OEM spec for engine assemblies.</div>
+          <div class="prod-meta"><span>OEM spec</span></div>
+        </div>
+      </div>
+      <div class="prod-card reveal" data-cat="studs">
+        <div class="prod-card-img"><i class="fa-solid fa-compress"></i><span class="prod-tag">BM12x25</span></div>
+        <div class="prod-body">
+          <div class="prod-name">Stud BM12x25 — Compressor</div>
+          <div class="prod-spec">Compressor mounting stud — heavy-duty automotive AC compressor assembly.</div>
+          <div class="prod-meta"><span>BM12x25</span></div>
+        </div>
+      </div>
+      <div class="prod-card reveal" data-cat="studs">
+        <div class="prod-card-img"><i class="fa-solid fa-fire"></i><span class="prod-tag">Stud</span></div>
+        <div class="prod-body">
+          <div class="prod-name">Stud — Ext. Manifold to TC</div>
+          <div class="prod-spec">Exhaust manifold to turbocharger mounting stud — high temp/stress rated.</div>
+          <div class="prod-meta"><span>High temp</span></div>
+        </div>
+      </div>
+      <div class="prod-card reveal" data-cat="studs">
+        <div class="prod-card-img"><i class="fa-solid fa-circle-chevron-up"></i><span class="prod-tag">Stud</span></div>
+        <div class="prod-body">
+          <div class="prod-name">Stud on Fan Pulley</div>
+          <div class="prod-spec">Fan pulley mounting studs — OEM grade for cooling system assemblies.</div>
+          <div class="prod-meta"><span>OEM spec</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ PINS & BOLTS ═══ -->
+    <div class="cat-heading reveal" id="pins">
+      <div class="cat-heading-icon"><i class="fa-solid fa-location-pin"></i></div>
+      <h2>Pins &amp; Bolts</h2>
+      <span class="cat-count">8 products</span>
+    </div>
+
+    <div class="prod-grid">
+      <div class="prod-card reveal" data-cat="pins">
+        <div class="prod-card-img"><i class="fa-solid fa-location-pin"></i><span class="prod-tag">Pin</span></div>
+        <div class="prod-body">
+          <div class="prod-name">Hinge Pins</div>
+          <div class="prod-spec">Precision hinge pins for automotive doors, industrial machinery &amp; fabrication.</div>
+          <div class="prod-meta"><span>Hardened</span><span>Ground</span></div>
+        </div>
+      </div>
+      <div class="prod-card reveal" data-cat="pins">
+        <div class="prod-card-img">
+          <img src="images/p-ball-studs.jpg" alt="Ball pins for clutch release fork pivot">
+          <span class="prod-tag">Featured</span>
+        </div>
+        <div class="prod-body">
+          <div class="prod-name">Ball Pins</div>
+          <div class="prod-spec">Clutch release fork pivot ball pins — precision machined for smooth operation.</div>
+          <div class="prod-meta"><span>Clutch</span><span>Hardened</span></div>
+        </div>
+      </div>
+      <div class="prod-card reveal" data-cat="pins">
+        <div class="prod-card-img"><i class="fa-solid fa-grip-lines"></i><span class="prod-tag">Bolt</span></div>
+        <div class="prod-body">
+          <div class="prod-name">Hinge Bolts</div>
+          <div class="prod-spec">Heavy-duty hinge bolt assemblies — complete with washers and locking nuts.</div>
+          <div class="prod-meta"><span>MS / SS</span></div>
+        </div>
+      </div>
+      <div class="prod-card reveal" data-cat="pins">
+        <div class="prod-card-img"><i class="fa-solid fa-key"></i><span class="prod-tag">Pin</span></div>
+        <div class="prod-body">
+          <div class="prod-name">Clevis Pin</div>
+          <div class="prod-spec">Precision clevis and linch pins — with cross-hole for cotter or split pin locking.</div>
+          <div class="prod-meta"><span>Ground finish</span></div>
+        </div>
+      </div>
+      <div class="prod-card reveal" data-cat="pins">
+        <div class="prod-card-img"><i class="fa-solid fa-pipe-section"></i><span class="prod-tag">Union</span></div>
+        <div class="prod-body">
+          <div class="prod-name">Pipe Union Bolt (Allen Key)</div>
+          <div class="prod-spec">Allen key type pipe union bolts — hex socket for high-torque applications.</div>
+          <div class="prod-meta"><span>Allen type</span></div>
+        </div>
+      </div>
+      <div class="prod-card reveal" data-cat="pins">
+        <div class="prod-card-img"><i class="fa-solid fa-pipe-section"></i><span class="prod-tag">Union</span></div>
+        <div class="prod-body">
+          <div class="prod-name">Pipe Union Bolt (Hex)</div>
+          <div class="prod-spec">Standard hex head pipe union bolts — banjo bolt style with cross-drill.</div>
+          <div class="prod-meta"><span>Hex type</span></div>
+        </div>
+      </div>
+      <div class="prod-card reveal" data-cat="pins">
+        <div class="prod-card-img">
+          <img src="images/p-caps-seals.jpg" alt="Socket head cap screws and bolts">
+          <span class="prod-tag">Featured</span>
+        </div>
+        <div class="prod-body">
+          <div class="prod-name">Socket Head Cap Screws</div>
+          <div class="prod-spec">Grade 12.9 socket head cap screws — Allen drive for heavy torque applications.</div>
+          <div class="prod-meta"><span>Grade 12.9</span></div>
+        </div>
+      </div>
+      <div class="prod-card reveal" data-cat="pins">
+        <div class="prod-card-img"><i class="fa-solid fa-diamond"></i><span class="prod-tag">Bolt</span></div>
+        <div class="prod-body">
+          <div class="prod-name">Bolts &amp; Screws</div>
+          <div class="prod-spec">Complete range of hex head bolts, carriage bolts, U-bolts &amp; machine screws.</div>
+          <div class="prod-meta"><span>MS / SS / HT</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ NUTS ═══ -->
+    <div class="cat-heading reveal" id="nuts">
+      <div class="cat-heading-icon"><i class="fa-regular fa-circle-dot"></i></div>
+      <h2>Nuts — All Types</h2>
+      <span class="cat-count">9 products</span>
+    </div>
+
+    <div class="prod-grid">
+      <div class="prod-card reveal" data-cat="nuts">
+        <div class="prod-card-img"><i class="fa-regular fa-circle-dot"></i><span class="prod-tag">Nut</span></div>
+        <div class="prod-body">
+          <div class="prod-name">Hex Nuts</div>
+          <div class="prod-spec">Standard hex nuts — MS, SS, high-tensile grades in full metric &amp; imperial sizes.</div>
+          <div class="prod-meta"><span>DIN 934</span></div>
+        </div>
+      </div>
+      <div class="prod-card reveal" data-cat="nuts">
+        <div class="prod-card-img"><i class="fa-solid fa-ring"></i><span class="prod-tag">Nut</span></div>
+        <div class="prod-body">
+          <div class="prod-name">Flange Nuts</div>
+          <div class="prod-spec">Serrated flange nuts — built-in washer resists loosening under vibration.</div>
+          <div class="prod-meta"><span>Serrated</span></div>
+        </div>
+      </div>
+      <div class="prod-card reveal" data-cat="nuts">
+        <div class="prod-card-img"><i class="fa-solid fa-dome"></i><span class="prod-tag">Nut</span></div>
+        <div class="prod-body">
+          <div class="prod-name">Dome Nuts</div>
+          <div class="prod-spec">Cap/dome nuts — decorative &amp; protective closed-end threaded nuts.</div>
+          <div class="prod-meta"><span>DIN 1587</span></div>
+        </div>
+      </div>
+      <div class="prod-card reveal" data-cat="nuts">
+        <div class="prod-card-img"><i class="fa-regular fa-square"></i><span class="prod-tag">Nut</span></div>
+        <div class="prod-body">
+          <div class="prod-name">Square Nuts</div>
+          <div class="prod-spec">Square nuts — channel fittings, T-slot &amp; specialised fixing applications.</div>
+          <div class="prod-meta"><span>DIN 557</span></div>
+        </div>
+      </div>
+      <div class="prod-card reveal" data-cat="nuts">
+        <div class="prod-card-img"><i class="fa-solid fa-link"></i><span class="prod-tag">Nut</span></div>
+        <div class="prod-body">
+          <div class="prod-name">Coupling Nuts</div>
+          <div class="prod-spec">Long coupling nuts for joining two threaded rods — tie-rod &amp; extension applications.</div>
+          <div class="prod-meta"><span>DIN 6334</span></div>
+        </div>
+      </div>
+      <div class="prod-card reveal" data-cat="nuts">
+        <div class="prod-card-img"><i class="fa-solid fa-lock"></i><span class="prod-tag">Lock</span></div>
+        <div class="prod-body">
+          <div class="prod-name">Lock Nuts (Nyloc)</div>
+          <div class="prod-spec">Nylon insert lock nuts — vibration-resistant permanent thread lock.</div>
+          <div class="prod-meta"><span>DIN 985</span></div>
+        </div>
+      </div>
+      <div class="prod-card reveal" data-cat="nuts">
+        <div class="prod-card-img"><i class="fa-solid fa-hexagon-nodes"></i><span class="prod-tag">Nut</span></div>
+        <div class="prod-body">
+          <div class="prod-name">Castle Nuts</div>
+          <div class="prod-spec">Castellated nuts for pin-locked fasteners — wheel hub &amp; axle applications.</div>
+          <div class="prod-meta"><span>DIN 935</span></div>
+        </div>
+      </div>
+      <div class="prod-card reveal" data-cat="nuts">
+        <div class="prod-card-img"><i class="fa-solid fa-hexagon"></i><span class="prod-tag">Nut</span></div>
+        <div class="prod-body">
+          <div class="prod-name">Thin/Jam Nuts</div>
+          <div class="prod-spec">Low-profile jam nuts used for locking other nuts in place.</div>
+          <div class="prod-meta"><span>DIN 439</span></div>
+        </div>
+      </div>
+      <div class="prod-card reveal" data-cat="nuts">
+        <div class="prod-card-img"><i class="fa-solid fa-wing"></i><span class="prod-tag">Nut</span></div>
+        <div class="prod-body">
+          <div class="prod-name">Wing Nuts</div>
+          <div class="prod-spec">Hand-tightened wing nuts for frequent assembly/disassembly applications.</div>
+          <div class="prod-meta"><span>DIN 315</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ WASHERS & SPACERS ═══ -->
+    <div class="cat-heading reveal" id="misc">
+      <div class="cat-heading-icon"><i class="fa-solid fa-circle-notch"></i></div>
+      <h2>Washers, Spacers &amp; More</h2>
+      <span class="cat-count">5 products</span>
+    </div>
+
+    <div class="prod-grid">
+      <div class="prod-card reveal" data-cat="misc">
+        <div class="prod-card-img"><i class="fa-solid fa-circle-notch"></i><span class="prod-tag">Washer</span></div>
+        <div class="prod-body">
+          <div class="prod-name">Washers — All Types</div>
+          <div class="prod-spec">Flat, spring, lock, star, external/internal tooth &amp; brass washers — complete range.</div>
+          <div class="prod-meta"><span>Flat / Spring / Star</span></div>
+        </div>
+      </div>
+      <div class="prod-card reveal" data-cat="misc">
+        <div class="prod-card-img"><i class="fa-solid fa-ring"></i><span class="prod-tag">Spacer</span></div>
+        <div class="prod-body">
+          <div class="prod-name">Spacers</div>
+          <div class="prod-spec">Brass, MS &amp; nylon spacers — custom diameters &amp; lengths for assembly gaps.</div>
+          <div class="prod-meta"><span>Brass / MS / Nylon</span></div>
+        </div>
+      </div>
+      <div class="prod-card reveal" data-cat="misc">
+        <div class="prod-card-img"><i class="fa-solid fa-cable-car"></i><span class="prod-tag">Misc</span></div>
+        <div class="prod-body">
+          <div class="prod-name">Cable Holder</div>
+          <div class="prod-spec">Precision machined cable holder brackets for automotive wiring harnesses.</div>
+          <div class="prod-meta"><span>OEM spec</span></div>
+        </div>
+      </div>
+      <div class="prod-card reveal" data-cat="misc">
+        <div class="prod-card-img"><i class="fa-solid fa-circle"></i><span class="prod-tag">Spacer</span></div>
+        <div class="prod-body">
+          <div class="prod-name">Spacer O-Rings</div>
+          <div class="prod-spec">O-ring spacers for fluid sealing &amp; vibration dampening in assemblies.</div>
+          <div class="prod-meta"><span>Rubber / Metal</span></div>
+        </div>
+      </div>
+      <div class="prod-card reveal" data-cat="misc">
+        <div class="prod-card-img">
+          <img src="images/p-component-mix.jpg" alt="Mixed machined components - miscellaneous range">
+          <span class="prod-tag">Featured</span>
+        </div>
+        <div class="prod-body">
+          <div class="prod-name">Custom Machined Components</div>
+          <div class="prod-spec">Custom-engineered components — send us your drawings or samples for quotation.</div>
+          <div class="prod-meta"><span>Custom</span><span>OEM</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BROCHURE GALLERY -->
+<section class="section section-gray">
+  <div class="container">
+    <div class="section-label reveal">Original Catalog</div>
+    <h2 class="section-title reveal">Browse the Full <span class="accent">Brochure</span></h2>
+    <p class="section-desc reveal">Explore our complete product catalog exactly as printed — click any page to view in full size with all specifications and product imagery.</p>
+
+    <div class="brochure-gallery">
+      <div class="brochure-page reveal" onclick="openLightbox('images/brochure-cover.jpg','Brochure Cover — Machined Components')">
+        <img src="images/brochure-cover.jpg" alt="Apeks Soltek brochure cover page showing product range">
+        <div class="zoom-icon"><i class="fa-solid fa-expand"></i></div>
+        <div class="brochure-label">Cover · Range Overview</div>
+      </div>
+      <div class="brochure-page reveal" style="transition-delay:.05s" onclick="openLightbox('images/brochure-about.jpg','About Us &amp; Quality Policy')">
+        <img src="images/brochure-about.jpg" alt="About us and quality policy page">
+        <div class="zoom-icon"><i class="fa-solid fa-expand"></i></div>
+        <div class="brochure-label">About · Quality Policy</div>
+      </div>
+      <div class="brochure-page reveal" style="transition-delay:.1s" onclick="openLightbox('images/brochure-facilities.jpg','Manufacturing Facilities')">
+        <img src="images/brochure-facilities.jpg" alt="Manufacturing facilities page showing CNC machining and surface treatment">
+        <div class="zoom-icon"><i class="fa-solid fa-expand"></i></div>
+        <div class="brochure-label">Manufacturing Facilities</div>
+      </div>
+      <div class="brochure-page reveal" style="transition-delay:.15s" onclick="openLightbox('images/brochure-products1.jpg','Products — Plugs &amp; Pins')">
+        <img src="images/brochure-products1.jpg" alt="Products catalog page — sealing plugs, hinge pins and bolts">
+        <div class="zoom-icon"><i class="fa-solid fa-expand"></i></div>
+        <div class="brochure-label">Plugs · Pins · Washers</div>
+      </div>
+      <div class="brochure-page reveal" style="transition-delay:.2s" onclick="openLightbox('images/brochure-products2.jpg','Products — Studs &amp; Shafts')">
+        <img src="images/brochure-products2.jpg" alt="Products catalog page — studs and speedo shafts">
+        <div class="zoom-icon"><i class="fa-solid fa-expand"></i></div>
+        <div class="brochure-label">Studs · Shafts · Bolts</div>
+      </div>
+      <div class="brochure-page reveal" style="transition-delay:.25s" onclick="openLightbox('images/brochure-products3.jpg','Products — Nuts &amp; Screws')">
+        <img src="images/brochure-products3.jpg" alt="Products catalog page — nuts, bolts and screws">
+        <div class="zoom-icon"><i class="fa-solid fa-expand"></i></div>
+        <div class="brochure-label">Nuts · Screws · Ball Pins</div>
+      </div>
+      <div class="brochure-page reveal" style="transition-delay:.3s" onclick="openLightbox('images/brochure-products4.jpg','Products — Complete Grid')">
+        <img src="images/brochure-products4.jpg" alt="Products catalog grid showing all component categories">
+        <div class="zoom-icon"><i class="fa-solid fa-expand"></i></div>
+        <div class="brochure-label">Full Product Grid</div>
+      </div>
+      <div class="brochure-page reveal" style="transition-delay:.35s" onclick="openLightbox('images/brochure-clients.jpg','Clients &amp; Certifications')">
+        <img src="images/brochure-clients.jpg" alt="Clients and certifications page">
+        <div class="zoom-icon"><i class="fa-solid fa-expand"></i></div>
+        <div class="brochure-label">Clients · Certifications</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <div class="lightbox-close" onclick="event.stopPropagation();closeLightbox()"><i class="fa-solid fa-xmark"></i></div>
+  <div class="lightbox-img-wrap" onclick="event.stopPropagation()">
+    <img id="lightbox-img" src="" alt="Brochure page">
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+  </div>
+</div>
+
+<!-- CTA BAND -->
+<section class="section">
+  <div class="container">
+    <div style="background:linear-gradient(135deg,var(--blue-deep) 0%,var(--blue-dark) 100%);padding:64px 48px;border-radius:20px;color:white;text-align:center" class="reveal">
+      <h2 style="font-family:var(--font-head);font-size:clamp(28px,4vw,42px);font-weight:800;margin-bottom:16px">Need a custom-engineered component?</h2>
+      <p style="font-size:16px;color:rgba(255,255,255,0.75);margin-bottom:28px;max-width:560px;margin-left:auto;margin-right:auto">Share your drawings or samples — we'll quote materials, tooling and lead time for your exact specification.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <a href="contact.html" class="btn btn-primary">Get Custom Quote <i class="fa-solid fa-arrow-right"></i></a>
+        <a href="tel:+918459291907" class="btn btn-ghost"><i class="fa-solid fa-phone"></i> +91 8459 291 907</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>APEKS SOLTEK</h3>
+        <div class="footer-tag">Pvt. Ltd. — Since 1988</div>
+        <p>India's trusted manufacturer of precision machined components. Certified to IATF 16949 &amp; ISO 9001:2015 — serving automotive, aerospace, chemical &amp; industrial sectors.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="mailto:apekssoltek@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="manufacturing.html">Manufacturing</a></li>
+          <li><a href="industries.html">Industries</a></li>
+          <li><a href="clients.html">Our Clients</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Products</h4>
+        <ul>
+          <li><a href="#fasteners">Fasteners</a></li>
+          <li><a href="#studs">Studs</a></li>
+          <li><a href="#plugs">Sealing Plugs</a></li>
+          <li><a href="#pins">Pins &amp; Bolts</a></li>
+          <li><a href="#nuts">Nuts</a></li>
+          <li><a href="#misc">Washers &amp; Spacers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="contact-line"><i class="fa-solid fa-location-dot"></i><span>J-52, M.I.D.C, Bhosari, Pune - 411 026, Maharashtra, India</span></div>
+        <div class="contact-line"><i class="fa-solid fa-phone"></i><a href="tel:+918459291907">+91 8459 291 907</a></div>
+        <div class="contact-line"><i class="fa-solid fa-envelope"></i><a href="mailto:apekssoltek@gmail.com">apekssoltek@gmail.com</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Apeks Soltek Pvt. Ltd. All rights reserved. Managing Director: Mr. Sandeep Sawant.</p>
+      <div class="certifications"><span>ISO 9001:2015</span><span>IATF 16949</span><span>TÜV SÜD</span></div>
+    </div>
+  </div>
+</footer>
+
+<script src="scripts.js"></script>
+<script>
+  // Update visible count when filtering
+  const origFilter = window.filterProducts;
+  window.filterProducts = function(cat) {
+    origFilter(cat);
+    const cards = document.querySelectorAll('.prod-card');
+    let count = 0;
+    cards.forEach(c => { if (c.style.display !== 'none') count++; });
+    const el = document.getElementById('visible-count');
+    if (el) el.textContent = count;
+    // Also hide empty category headings
+    document.querySelectorAll('.cat-heading').forEach(h => {
+      const id = h.id;
+      if (cat === 'all' || cat === id) {
+        h.style.display = '';
+      } else {
+        h.style.display = 'none';
+      }
+    });
+  };
+</script>
+</body>
+</html>

@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apeks Soltek Pvt. Ltd. — Manufacturer of Precision Machined Components | Pune, India</title>
+<meta name="description" content="Leading manufacturer of precision machined components for automotive, aerospace, chemical & oil & gas industries. IATF 16949 & ISO 9001:2015 certified. 37+ years of excellence. Based in Bhosari, Pune.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* ─── HOME-SPECIFIC STYLES ─── */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(150deg, var(--blue-deep) 0%, var(--blue-dark) 45%, #1A3B66 75%, #1A2C45 100%);
+    display: flex; align-items: center;
+    position: relative;
+    padding-top: var(--nav-h);
+    overflow: hidden;
+  }
+  .hero-grid {
+    position: absolute; inset: 0; opacity: 0.05;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.8) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.8) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-circle {
+    position: absolute; right: -250px; top: 50%; transform: translateY(-50%);
+    width: 720px; height: 720px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.05);
+    background: radial-gradient(circle, rgba(240,165,0,0.06) 0%, transparent 60%);
+  }
+  .hero-circle::before, .hero-circle::after {
+    content: ''; position: absolute; inset: 60px;
+    border-radius: 50%; border: 1px solid rgba(255,255,255,0.04);
+  }
+  .hero-circle::after { inset: 120px; border-color: rgba(255,255,255,0.03); }
+
+  .hero-inner {
+    position: relative; z-index: 2;
+    width: 100%;
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 32px;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: rgba(240,165,0,0.12);
+    border: 1px solid rgba(240,165,0,0.28);
+    padding: 8px 18px;
+    border-radius: 50px;
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 28px;
+  }
+  .hero-badge .pulse {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 0 rgba(240,165,0,0.6);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(240,165,0,0.6); }
+    70% { box-shadow: 0 0 0 12px rgba(240,165,0,0); }
+    100% { box-shadow: 0 0 0 0 rgba(240,165,0,0); }
+  }
+
+  .hero h1 {
+    font-family: var(--font-head);
+    font-size: clamp(48px, 6.5vw, 82px);
+    font-weight: 800;
+    line-height: 0.98;
+    letter-spacing: -1px;
+    color: var(--white);
+    margin-bottom: 24px;
+  }
+  .hero h1 .light { font-weight: 400; color: rgba(255,255,255,0.85); }
+  .hero h1 .accent { color: var(--accent); }
+  .hero p {
+    font-size: 18px;
+    color: rgba(255,255,255,0.75);
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 36px;
+  }
+  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 32px;
+    margin-top: 56px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    max-width: 560px;
+  }
+  .stat-num {
+    font-family: var(--font-head);
+    font-size: 44px; font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* Hero right visual */
+  .hero-visual {
+    position: relative;
+    aspect-ratio: 4/5;
+    max-width: 460px;
+    justify-self: end;
+  }
+  .hero-visual::before {
+    content: ''; position: absolute;
+    inset: -20px;
+    background: linear-gradient(135deg, rgba(240,165,0,0.15), rgba(26,116,200,0.2));
+    border-radius: 24px;
+    transform: rotate(-3deg);
+    z-index: 0;
+  }
+  .hero-visual img {
+    position: relative; z-index: 1;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.35);
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .hero-visual .float-badge {
+    position: absolute;
+    bottom: 24px; left: -28px;
+    z-index: 3;
+    background: var(--white);
+    padding: 18px 22px;
+    border-radius: 14px;
+    box-shadow: var(--shadow-xl);
+    display: flex; align-items: center; gap: 14px;
+  }
+  .hero-visual .float-badge .fb-icon {
+    width: 42px; height: 42px;
+    background: var(--blue);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--white);
+    font-size: 18px;
+  }
+  .hero-visual .float-badge .fb-text {
+    font-family: var(--font-head);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+  .hero-visual .float-badge .fb-sub {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 24px; left: 50%; transform: translateX(-50%);
+    color: rgba(255,255,255,0.4);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .scroll-hint i { font-size: 14px; animation: bounce 2s infinite; }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+  }
+
+  /* ─── CATEGORIES SECTION ─── */
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+  }
+  .cat-card {
+    background: var(--white);
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    padding: 32px 28px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+  .cat-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--blue);
+  }
+  .cat-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 4px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .cat-card:hover::before { transform: scaleX(1); }
+  .cat-icon {
+    width: 56px; height: 56px;
+    background: linear-gradient(135deg, var(--blue-light), var(--blue-pale));
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--blue);
+    font-size: 22px;
+    margin-bottom: 20px;
+    transition: all 0.3s;
+  }
+  .cat-card:hover .cat-icon {
+    background: var(--blue);
+    color: var(--white);
+    transform: rotate(-6deg) scale(1.05);
+  }
+  .cat-name {
+    font-family: var(--font-head);
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+  .cat-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+  .cat-arrow {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: var(--blue);
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: gap 0.2s;
+  }
+  .cat-card:hover .cat-arrow { gap: 10px; color: var(--accent); }
+
+  /* ─── FEATURED PRODUCTS ─── */
+  .featured-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .feat-card {
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-soft);
+    transition: all 0.3s;
+  }
+  .feat-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px);
+  }
+  .feat-img {
+    aspect-ratio: 1/1;
+    background: linear-gradient(135deg, var(--blue-pale), var(--off-white));
+    overflow: hidden;
+    position: relative;
+  }
+  .feat-img img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+  }
+  .feat-card:hover .feat-img img { transform: scale(1.05); }
+  .feat-body { padding: 20px; }
+  .feat-cat {
+    font-size: 10px; color: var(--blue);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .feat-name {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.2;
+    color: var(--text);
+  }
+
+  /* ─── INDUSTRIES STRIP ─── */
+  .industries-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .industry-tile {
+    padding: 32px 20px;
+    text-align: center;
+    background: var(--white);
+    border-right: 1px solid var(--border-soft);
+    border-bottom: 1px solid var(--border-soft);
+    transition: all 0.2s;
+  }
+  .industry-tile:hover {
+    background: var(--blue);
+    color: var(--white);
+  }
+  .industry-tile:hover .ind-icon { color: var(--accent); }
+  .industry-tile:hover .ind-name { color: var(--white); }
+  .ind-icon {
+    font-size: 30px;
+    color: var(--blue);
+    margin-bottom: 12px;
+    transition: color 0.2s;
+  }
+  .ind-name {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text);
+    letter-spacing: 0.5px;
+  }
+
+  /* ─── CTA BAND ─── */
+  .cta-band {
+    background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue-dark) 50%, var(--blue) 100%);
+    padding: 72px 48px;
+    border-radius: 20px;
+    color: var(--white);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-band::before {
+    content: ''; position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 50%, rgba(240,165,0,0.12) 0%, transparent 50%),
+      radial-gradient(circle at 80% 50%, rgba(26,116,200,0.2) 0%, transparent 50%);
+  }
+  .cta-band-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+  .cta-band h2 {
+    font-family: var(--font-head);
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  .cta-band p {
+    font-size: 17px;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 32px;
+  }
+  .cta-band .hero-ctas { justify-content: center; }
+
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 48px; padding-top: 48px; padding-bottom: 48px; }
+    .hero-visual { max-width: 360px; justify-self: center; }
+    .hero-stats { grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .stat-num { font-size: 32px; }
+    .cta-band { padding: 48px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     NAVIGATION
+     ═══════════════════════════════════════════════ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-mark">A</div>
+      <div class="logo-text">
+        <span class="logo-name">APEKS SOLTEK</span>
+        <span class="logo-tagline">Pvt. Ltd.</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="manufacturing.html">Manufacturing</a></li>
+      <li><a href="industries.html">Industries</a></li>
+      <li><a href="clients.html">Clients</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact Us</a></li>
+    </ul>
+    <div class="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════
+     HERO
+     ═══════════════════════════════════════════════ -->
+<section id="hero" class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-circle"></div>
+
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge reveal">
+        <span class="pulse"></span>
+        IATF 16949 · ISO 9001:2015 Certified
+      </div>
+      <h1 class="reveal">
+        Precision <span class="light">engineered</span><br>
+        <span class="accent">machined components</span>
+      </h1>
+      <p class="reveal">
+        For 37+ years, Apeks Soltek has been India's trusted manufacturer of high-quality
+        machined components for automotive, aerospace, chemical and oil &amp; gas industries —
+        engineered in Bhosari, Pune and shipped across India.
+      </p>
+      <div class="hero-ctas reveal">
+        <a href="products.html" class="btn btn-primary">
+          Explore Products <i class="fa-solid fa-arrow-right"></i>
+        </a>
+        <a href="contact.html" class="btn btn-ghost">
+          Request a Quote
+        </a>
+      </div>
+      <div class="hero-stats reveal">
+        <div>
+          <div class="stat-num">37+</div>
+          <div class="stat-label">Years of Excellence</div>
+        </div>
+        <div>
+          <div class="stat-num">50+</div>
+          <div class="stat-label">Product Variants</div>
+        </div>
+        <div>
+          <div class="stat-num">9+</div>
+          <div class="stat-label">Industry Giants Served</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal">
+      <img src="images/brochure-cover.jpg" alt="Apeks Soltek machined components catalog — precision fasteners, studs, plugs, bolts for automotive applications">
+      <div class="float-badge">
+        <div class="fb-icon"><i class="fa-solid fa-certificate"></i></div>
+        <div>
+          <div class="fb-text">IATF 16949</div>
+          <div class="fb-sub">Certified</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    Scroll <i class="fa-solid fa-chevron-down"></i>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     CATEGORIES
+     ═══════════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="section-label reveal">Our Range</div>
+    <h2 class="section-title reveal">Product <span class="accent">Categories</span></h2>
+    <p class="section-desc reveal">A complete range of precision machined components — manufactured under one roof with full in-house surface treatment and quality testing capabilities.</p>
+
+    <div class="cat-grid">
+      <a href="products.html#fasteners" class="cat-card reveal">
+        <div class="cat-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+        <div class="cat-name">Fasteners</div>
+        <p class="cat-desc">Anchor, MS, stainless steel, bullet, high-tensile, corrugated, GI threaded rod, metal &amp; belt fasteners.</p>
+        <span class="cat-arrow">View Range <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+
+      <a href="products.html#plugs" class="cat-card reveal" style="transition-delay:.05s">
+        <div class="cat-icon"><i class="fa-solid fa-plug"></i></div>
+        <div class="cat-name">Sealing Plugs</div>
+        <p class="cat-desc">Sealing plugs (M14, M16, AM10), threaded plugs, taper threaded plugs — DIN &amp; TS standards.</p>
+        <span class="cat-arrow">View Range <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+
+      <a href="products.html#studs" class="cat-card reveal" style="transition-delay:.1s">
+        <div class="cat-icon"><i class="fa-solid fa-bolt"></i></div>
+        <div class="cat-name">Studs</div>
+        <p class="cat-desc">Timing belt, flywheel housing, intake manifold, BM12, M12 — OEM-grade automotive studs.</p>
+        <span class="cat-arrow">View Range <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+
+      <a href="products.html#pins" class="cat-card reveal" style="transition-delay:.15s">
+        <div class="cat-icon"><i class="fa-solid fa-location-pin"></i></div>
+        <div class="cat-name">Pins &amp; Bolts</div>
+        <p class="cat-desc">Hinge pins, ball pins, clevis pins, hinge bolts, pipe union bolts (Allen &amp; hex type).</p>
+        <span class="cat-arrow">View Range <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+
+      <a href="products.html#misc" class="cat-card reveal" style="transition-delay:.2s">
+        <div class="cat-icon"><i class="fa-solid fa-circle-notch"></i></div>
+        <div class="cat-name">Washers &amp; Spacers</div>
+        <p class="cat-desc">Flat, spring, lock, star washers — plus brass, MS &amp; nylon spacers in custom sizes.</p>
+        <span class="cat-arrow">View Range <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+
+      <a href="products.html#nuts" class="cat-card reveal" style="transition-delay:.25s">
+        <div class="cat-icon"><i class="fa-regular fa-circle-dot"></i></div>
+        <div class="cat-name">Nuts — All Types</div>
+        <p class="cat-desc">Hex, flange, dome, square, coupling nuts &amp; more — in MS, SS and high-tensile grades.</p>
+        <span class="cat-arrow">View Range <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     FEATURED PRODUCTS
+     ═══════════════════════════════════════════════ -->
+<section class="section section-gray">
+  <div class="container">
+    <div class="section-label reveal">Featured Catalog</div>
+    <h2 class="section-title reveal">Signature <span class="accent">Products</span></h2>
+    <p class="section-desc reveal">A curated selection from our precision components catalog — each part manufactured to exacting OEM specifications and tested for quality.</p>
+
+    <div class="featured-grid">
+      <a href="products.html" class="feat-card reveal">
+        <div class="feat-img"><img src="images/p-ball-studs.jpg" alt="Ball pins and studs for clutch release fork pivot"></div>
+        <div class="feat-body">
+          <div class="feat-cat">Pins &amp; Ball Pins</div>
+          <div class="feat-name">Ball Pin Assemblies</div>
+        </div>
+      </a>
+      <a href="products.html" class="feat-card reveal" style="transition-delay:.05s">
+        <div class="feat-img"><img src="images/p-rods.jpg" alt="Threaded studs and rods — various OEM automotive grades"></div>
+        <div class="feat-body">
+          <div class="feat-cat">Studs</div>
+          <div class="feat-name">Threaded Studs Range</div>
+        </div>
+      </a>
+      <a href="products.html" class="feat-card reveal" style="transition-delay:.1s">
+        <div class="feat-img"><img src="images/p-caps-seals.jpg" alt="Socket head cap screws and sealing bolts"></div>
+        <div class="feat-body">
+          <div class="feat-cat">Bolts</div>
+          <div class="feat-name">Socket Head Caps</div>
+        </div>
+      </a>
+      <a href="products.html" class="feat-card reveal" style="transition-delay:.15s">
+        <div class="feat-img"><img src="images/p-socket-bolts.jpg" alt="Machined precision components — various fasteners and pins"></div>
+        <div class="feat-body">
+          <div class="feat-cat">Fasteners</div>
+          <div class="feat-name">Precision Machined Mix</div>
+        </div>
+      </a>
+      <a href="products.html" class="feat-card reveal" style="transition-delay:.2s">
+        <div class="feat-img"><img src="images/p-studs-variety.jpg" alt="Black anodized sealing plugs and bushings"></div>
+        <div class="feat-body">
+          <div class="feat-cat">Plugs</div>
+          <div class="feat-name">Sealing Plug Variants</div>
+        </div>
+      </a>
+      <a href="products.html" class="feat-card reveal" style="transition-delay:.25s">
+        <div class="feat-img"><img src="images/p-component-mix.jpg" alt="Mixed precision machined components from Apeks Soltek catalog"></div>
+        <div class="feat-body">
+          <div class="feat-cat">Mixed Range</div>
+          <div class="feat-name">OEM Component Mix</div>
+        </div>
+      </a>
+    </div>
+
+    <div style="margin-top:48px;text-align:center" class="reveal">
+      <a href="products.html" class="btn btn-outline">
+        View Complete Product Catalog <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     INDUSTRIES
+     ═══════════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="section-label reveal">Industries Served</div>
+    <h2 class="section-title reveal">Trusted Across <span class="accent">Critical Sectors</span></h2>
+    <p class="section-desc reveal">From automotive assembly lines to aerospace applications — our components meet the rigorous demands of India's most specification-critical industries.</p>
+
+    <div class="industries-strip reveal">
+      <div class="industry-tile">
+        <div class="ind-icon"><i class="fa-solid fa-car"></i></div>
+        <div class="ind-name">Automobile</div>
+      </div>
+      <div class="industry-tile">
+        <div class="ind-icon"><i class="fa-solid fa-plane"></i></div>
+        <div class="ind-name">Aerospace</div>
+      </div>
+      <div class="industry-tile">
+        <div class="ind-icon"><i class="fa-solid fa-flask"></i></div>
+        <div class="ind-name">Chemical</div>
+      </div>
+      <div class="industry-tile">
+        <div class="ind-icon"><i class="fa-solid fa-oil-well"></i></div>
+        <div class="ind-name">Oil &amp; Gas</div>
+      </div>
+      <div class="industry-tile">
+        <div class="ind-icon"><i class="fa-solid fa-industry"></i></div>
+        <div class="ind-name">Industrial Sheds</div>
+      </div>
+      <div class="industry-tile">
+        <div class="ind-icon"><i class="fa-solid fa-warehouse"></i></div>
+        <div class="ind-name">Fabricated Structures</div>
+      </div>
+    </div>
+
+    <div style="margin-top:40px;text-align:center" class="reveal">
+      <a href="industries.html" class="btn btn-outline">
+        Explore Industries We Serve <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     CTA BAND
+     ═══════════════════════════════════════════════ -->
+<section class="section">
+  <div class="container">
+    <div class="cta-band reveal">
+      <div class="cta-band-inner">
+        <h2>Ready to source components that don't fail?</h2>
+        <p>Share your drawings or specifications — our team will respond with a quote, lead time and material options within 24 business hours.</p>
+        <div class="hero-ctas">
+          <a href="contact.html" class="btn btn-primary">
+            <i class="fa-solid fa-paper-plane"></i> Request Quote
+          </a>
+          <a href="tel:+918459291907" class="btn btn-ghost">
+            <i class="fa-solid fa-phone"></i> +91 8459 291 907
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER
+     ═══════════════════════════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>APEKS SOLTEK</h3>
+        <div class="footer-tag">Pvt. Ltd. — Since 1988</div>
+        <p>India's trusted manufacturer of precision machined components. Certified to IATF 16949 &amp; ISO 9001:2015 — serving automotive, aerospace, chemical &amp; industrial sectors.</p>
+        <div class="footer-socials">
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="mailto:apekssoltek@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="manufacturing.html">Manufacturing</a></li>
+          <li><a href="industries.html">Industries</a></li>
+          <li><a href="clients.html">Our Clients</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Products</h4>
+        <ul>
+          <li><a href="products.html#fasteners">Fasteners</a></li>
+          <li><a href="products.html#studs">Studs</a></li>
+          <li><a href="products.html#plugs">Sealing Plugs</a></li>
+          <li><a href="products.html#pins">Pins &amp; Bolts</a></li>
+          <li><a href="products.html#nuts">Nuts</a></li>
+          <li><a href="products.html#misc">Washers &amp; Spacers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="contact-line">
+          <i class="fa-solid fa-location-dot"></i>
+          <span>J-52, M.I.D.C, Bhosari, Pune - 411 026, Maharashtra, India</span>
+        </div>
+        <div class="contact-line">
+          <i class="fa-solid fa-phone"></i>
+          <a href="tel:+918459291907">+91 8459 291 907</a>
+        </div>
+        <div class="contact-line">
+          <i class="fa-solid fa-envelope"></i>
+          <a href="mailto:apekssoltek@gmail.com">apekssoltek@gmail.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Apeks Soltek Pvt. Ltd. All rights reserved. Managing Director: Mr. Sandeep Sawant.</p>
+      <div class="certifications">
+        <span>ISO 9001:2015</span>
+        <span>IATF 16949</span>
+        <span>TÜV SÜD</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="scripts.js"></script>
+</body>
+</html>

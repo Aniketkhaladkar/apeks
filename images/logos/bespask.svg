@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 80" role="img" aria-label="Bespask">
+  <title>Bespask</title>
+  <g>
+    <!-- Hexagonal B mark -->
+    <polygon points="40,10 68,26 68,54 40,70 12,54 12,26" fill="#2c5282"/>
+    <path d="M 28 26 L 28 54 L 46 54 Q 54 54 54 48 Q 54 42 48 40 Q 54 38 54 32 Q 54 26 46 26 Z M 36 32 L 36 38 L 44 38 Q 47 38 47 35 Q 47 32 44 32 Z M 36 42 L 36 48 L 44 48 Q 47 48 47 45 Q 47 42 44 42 Z" fill="#ffffff"/>
+    <!-- wordmark -->
+    <text x="86" y="50" font-family="Arial Black, Helvetica, sans-serif" font-size="26" font-weight="900" fill="#2c5282" letter-spacing="2">BESPASK</text>
+  </g>
+</svg>

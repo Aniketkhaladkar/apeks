@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 80" role="img" aria-label="Faurecia">
+  <title>Faurecia</title>
+  <g>
+    <!-- Stylized F mark -->
+    <rect x="14" y="18" width="52" height="44" rx="4" fill="#003b71"/>
+    <path d="M 24 30 L 24 56 M 24 30 L 52 30 M 24 42 L 46 42" stroke="#ffffff" stroke-width="5" stroke-linecap="square" fill="none"/>
+    <!-- wordmark -->
+    <text x="80" y="50" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#003b71" letter-spacing="1">FAURECIA</text>
+  </g>
+</svg>

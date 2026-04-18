@@ -1,0 +1,1999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Image Prompt Pack — Apeks Soltek | 68 Photorealistic Prompts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+  :root{
+    --bg:#05070d; --bg-2:#0a0f1c; --panel:#0d1424; --panel-2:#111a2e;
+    --border:rgba(255,255,255,.08); --border-soft:rgba(255,255,255,.04);
+    --text:#eef2fb; --text-mid:#a9b4c9; --muted:#6b7892;
+    --blue:#3b82f6; --blue-bright:#60a5fa; --blue-deep:#1e40af;
+    --cyan:#22d3ee; --violet:#a855f7; --lime:#a3e635; --amber:#fbbf24;
+    --pink:#ec4899; --emerald:#10b981;
+    --g1:linear-gradient(135deg,#3b82f6 0%,#22d3ee 100%);
+    --g2:linear-gradient(135deg,#a855f7 0%,#ec4899 100%);
+    --g3:linear-gradient(135deg,#10b981 0%,#a3e635 100%);
+    --g4:linear-gradient(135deg,#f97316 0%,#fbbf24 100%);
+    --g5:linear-gradient(135deg,#6366f1 0%,#3b82f6 100%);
+    --g6:linear-gradient(135deg,#ec4899 0%,#f43f5e 100%);
+    --font-head:'Barlow Condensed',system-ui,sans-serif;
+    --font-body:'Inter',system-ui,sans-serif;
+    --font-mono:'JetBrains Mono',monospace;
+    --radius:16px; --radius-sm:10px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--font-body); background:var(--bg); color:var(--text);
+    line-height:1.6; overflow-x:hidden; font-feature-settings:'ss01','cv11';
+    min-height:100vh;
+  }
+  body::before{
+    content:''; position:fixed; inset:0; z-index:-2;
+    background:
+      radial-gradient(ellipse 60% 40% at 20% 10%, rgba(59,130,246,.18), transparent 60%),
+      radial-gradient(ellipse 50% 40% at 80% 20%, rgba(168,85,247,.14), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 50% 80%, rgba(34,211,238,.12), transparent 60%),
+      var(--bg);
+  }
+  body::after{
+    content:''; position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background-image:
+      linear-gradient(rgba(255,255,255,.015) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.015) 1px, transparent 1px);
+    background-size:48px 48px;
+    mask-image:radial-gradient(ellipse 100% 70% at 50% 30%, black, transparent 80%);
+  }
+  .container{max-width:1320px;margin:0 auto;padding:0 28px}
+
+  /* ─── NAV ─── */
+  .nav{
+    position:sticky; top:16px; z-index:100; margin:16px auto; max-width:1320px;
+    padding:0 28px;
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 22px; background:rgba(13,20,36,.6);
+    backdrop-filter:blur(20px) saturate(140%);
+    -webkit-backdrop-filter:blur(20px) saturate(140%);
+    border:1px solid var(--border); border-radius:14px;
+    box-shadow:0 8px 40px rgba(0,0,0,.4);
+  }
+  .brand{display:flex;align-items:center;gap:12px;font-family:var(--font-head);font-weight:800;letter-spacing:.5px}
+  .brand-mark{
+    width:36px;height:36px;border-radius:10px; background:var(--g1);
+    display:grid;place-items:center; color:#05070d; font-weight:900; font-size:18px;
+    box-shadow:0 6px 18px rgba(59,130,246,.45);
+  }
+  .brand-text{font-size:17px; letter-spacing:1px}
+  .brand-sub{font-size:11px;color:var(--muted);font-weight:500;letter-spacing:2px;text-transform:uppercase}
+  .nav-chips{display:flex;gap:8px;flex-wrap:wrap}
+  .nav-chips a{
+    font-size:12px;font-weight:600; color:var(--text-mid); padding:8px 14px;
+    border-radius:8px; text-decoration:none; border:1px solid transparent;
+    transition:all .2s;
+  }
+  .nav-chips a:hover{color:var(--text); border-color:var(--border); background:rgba(255,255,255,.03)}
+  @media(max-width:900px){.nav-chips{display:none}}
+
+  /* ─── HERO ─── */
+  .hero{padding:60px 0 40px;position:relative}
+  .hero-eyebrow{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:8px 16px; border-radius:50px;
+    background:rgba(59,130,246,.12); border:1px solid rgba(59,130,246,.3);
+    font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase;
+    color:var(--blue-bright); margin-bottom:24px;
+  }
+  .hero-eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--blue-bright);box-shadow:0 0 12px var(--blue-bright);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+  .hero h1{
+    font-family:var(--font-head); font-size:clamp(40px,6vw,84px); line-height:.95;
+    font-weight:800; letter-spacing:-.5px; margin-bottom:20px;
+  }
+  .hero h1 .accent{
+    background:var(--g1); -webkit-background-clip:text; background-clip:text;
+    color:transparent;
+  }
+  .hero h1 .accent-2{
+    background:var(--g2); -webkit-background-clip:text; background-clip:text;
+    color:transparent;
+  }
+  .hero-sub{font-size:18px; color:var(--text-mid); max-width:780px; line-height:1.6}
+  .hero-meta{
+    display:flex; gap:18px; flex-wrap:wrap; margin-top:28px; font-size:13px;
+    color:var(--muted);
+  }
+  .hero-meta span{display:inline-flex;align-items:center;gap:8px}
+  .hero-meta i{color:var(--blue-bright)}
+
+  /* ─── METRIC STRIP ─── */
+  .metrics{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:16px;
+    margin:48px 0;
+  }
+  @media(max-width:780px){.metrics{grid-template-columns:repeat(2,1fr)}}
+  .metric{
+    padding:22px; border-radius:var(--radius);
+    background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));
+    border:1px solid var(--border); position:relative; overflow:hidden;
+  }
+  .metric::before{content:''; position:absolute; inset:0; opacity:.08; pointer-events:none}
+  .metric.m1::before{background:var(--g1)}
+  .metric.m2::before{background:var(--g2)}
+  .metric.m3::before{background:var(--g3)}
+  .metric.m4::before{background:var(--g4)}
+  .metric-label{font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--muted)}
+  .metric-value{font-family:var(--font-head); font-size:44px; font-weight:800; line-height:1; margin:10px 0 6px}
+  .m1 .metric-value{color:var(--blue-bright)}
+  .m2 .metric-value{color:var(--violet)}
+  .m3 .metric-value{color:var(--emerald)}
+  .m4 .metric-value{color:var(--amber)}
+  .metric-hint{font-size:12px; color:var(--text-mid)}
+
+  /* ─── SECTION ─── */
+  .section{padding:56px 0}
+  .section-head{margin-bottom:40px}
+  .section-label{
+    display:inline-block; font-size:11px; font-weight:700; letter-spacing:3px;
+    text-transform:uppercase; color:var(--blue-bright); margin-bottom:12px;
+    padding-left:24px; position:relative;
+  }
+  .section-label::before{
+    content:''; position:absolute; left:0; top:50%; width:16px; height:2px;
+    background:var(--g1); transform:translateY(-50%);
+  }
+  .section-title{
+    font-family:var(--font-head); font-size:clamp(32px,4vw,52px); font-weight:800;
+    line-height:1; margin-bottom:14px; letter-spacing:-.5px;
+  }
+  .section-desc{font-size:16px; color:var(--text-mid); max-width:720px}
+
+  /* ─── PROMPT CARD ─── */
+  .prompt-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(420px,1fr)); gap:20px}
+  @media(max-width:720px){.prompt-grid{grid-template-columns:1fr}}
+  .prompt-card{
+    background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));
+    border:1px solid var(--border); border-radius:var(--radius);
+    overflow:hidden; transition:all .3s; position:relative;
+  }
+  .prompt-card:hover{border-color:rgba(59,130,246,.4); transform:translateY(-3px); box-shadow:0 20px 50px rgba(0,0,0,.4)}
+  .prompt-head{
+    padding:18px 20px; border-bottom:1px solid var(--border);
+    display:flex; align-items:flex-start; gap:14px;
+  }
+  .prompt-icon{
+    flex-shrink:0; width:44px; height:44px; border-radius:10px;
+    display:grid; place-items:center; font-size:18px; color:#05070d; font-weight:800;
+  }
+  .ic-g1{background:var(--g1)} .ic-g2{background:var(--g2)} .ic-g3{background:var(--g3)}
+  .ic-g4{background:var(--g4)} .ic-g5{background:var(--g5)} .ic-g6{background:var(--g6)}
+  .prompt-title-wrap{flex:1; min-width:0}
+  .prompt-file{
+    font-family:var(--font-mono); font-size:11px; color:var(--muted); margin-bottom:3px;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  .prompt-title{
+    font-family:var(--font-head); font-size:19px; font-weight:700; line-height:1.15; color:var(--text);
+  }
+  .prompt-use{
+    font-size:11px; color:var(--text-mid); margin-top:4px; font-weight:500;
+  }
+  .prompt-body{padding:18px 20px}
+  .prompt-text{
+    font-family:var(--font-mono); font-size:12.5px; line-height:1.65; color:#d5deec;
+    background:rgba(0,0,0,.35); padding:16px; border-radius:10px;
+    border:1px solid var(--border-soft); max-height:280px; overflow-y:auto;
+    white-space:pre-wrap; word-wrap:break-word;
+  }
+  .prompt-text::-webkit-scrollbar{width:6px}
+  .prompt-text::-webkit-scrollbar-track{background:transparent}
+  .prompt-text::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1); border-radius:3px}
+  .prompt-meta{
+    display:flex; gap:6px; flex-wrap:wrap; padding:12px 20px 18px;
+  }
+  .prompt-meta span{
+    font-size:10px; padding:4px 10px; border-radius:20px;
+    background:rgba(255,255,255,.04); border:1px solid var(--border);
+    color:var(--text-mid); font-weight:600; letter-spacing:.5px;
+  }
+  .prompt-meta .tag-model{color:var(--blue-bright); border-color:rgba(59,130,246,.3); background:rgba(59,130,246,.1)}
+  .prompt-meta .tag-ratio{color:var(--emerald); border-color:rgba(16,185,129,.3); background:rgba(16,185,129,.1)}
+  .prompt-meta .tag-priority{color:var(--amber); border-color:rgba(251,191,36,.3); background:rgba(251,191,36,.1)}
+  .copy-btn{
+    position:absolute; top:14px; right:14px; z-index:2;
+    background:rgba(13,20,36,.8); backdrop-filter:blur(8px);
+    color:var(--blue-bright); border:1px solid var(--border);
+    padding:6px 12px; border-radius:6px; font-size:11px; font-weight:600;
+    cursor:pointer; transition:all .2s; display:inline-flex; align-items:center; gap:6px;
+  }
+  .copy-btn:hover{background:rgba(59,130,246,.15); border-color:rgba(59,130,246,.4); color:var(--text)}
+  .copy-btn.copied{background:var(--emerald); color:#05070d; border-color:var(--emerald)}
+
+  /* ─── CATEGORY PILL ─── */
+  .cat-bar{
+    display:flex; gap:8px; flex-wrap:wrap; padding:18px; border-radius:var(--radius);
+    background:rgba(13,20,36,.6); backdrop-filter:blur(10px);
+    border:1px solid var(--border); margin-bottom:36px; position:sticky; top:90px; z-index:50;
+  }
+  .cat-pill{
+    padding:9px 16px; border-radius:8px; background:rgba(255,255,255,.03);
+    border:1px solid var(--border); color:var(--text-mid); font-size:12px;
+    font-weight:600; letter-spacing:.5px; cursor:pointer; transition:all .2s;
+    text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+  }
+  .cat-pill i{font-size:11px}
+  .cat-pill:hover{color:var(--text); background:rgba(255,255,255,.06); border-color:rgba(255,255,255,.12)}
+  .cat-pill.active{background:var(--g1); color:#05070d; border-color:transparent; box-shadow:0 4px 14px rgba(59,130,246,.3)}
+
+  /* ─── HOW TO USE ─── */
+  .howto{
+    padding:36px; border-radius:var(--radius);
+    background:linear-gradient(135deg,rgba(59,130,246,.08),rgba(168,85,247,.06));
+    border:1px solid rgba(59,130,246,.2); margin-bottom:40px;
+  }
+  .howto h3{font-family:var(--font-head); font-size:26px; font-weight:800; margin-bottom:14px}
+  .howto-steps{display:grid; grid-template-columns:repeat(4,1fr); gap:20px; margin-top:24px}
+  @media(max-width:900px){.howto-steps{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:480px){.howto-steps{grid-template-columns:1fr}}
+  .step{padding:18px; border-radius:12px; background:rgba(0,0,0,.25); border:1px solid var(--border)}
+  .step-num{
+    width:30px; height:30px; border-radius:50%; display:grid; place-items:center;
+    background:var(--g1); color:#05070d; font-weight:800; font-size:13px; margin-bottom:12px;
+  }
+  .step h4{font-family:var(--font-head); font-size:16px; margin-bottom:6px}
+  .step p{font-size:13px; color:var(--text-mid); line-height:1.55}
+
+  /* ─── MODEL RECOMMENDATIONS ─── */
+  .models{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:24px}
+  @media(max-width:900px){.models{grid-template-columns:1fr}}
+  .model{
+    padding:20px; border-radius:12px; background:rgba(255,255,255,.03);
+    border:1px solid var(--border);
+  }
+  .model-name{font-family:var(--font-head); font-size:18px; font-weight:700; margin-bottom:4px; color:var(--blue-bright)}
+  .model-best{font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:1.5px; font-weight:700; margin-bottom:10px}
+  .model-desc{font-size:13px; color:var(--text-mid); line-height:1.55}
+
+  /* ─── FOOTER ─── */
+  footer{padding:40px 0; border-top:1px solid var(--border); margin-top:60px; text-align:center; font-size:13px; color:var(--muted)}
+
+  /* Reveal animation */
+  .reveal{opacity:0; transform:translateY(20px); transition:all .6s cubic-bezier(.22,1,.36,1)}
+  .reveal.in{opacity:1; transform:translateY(0)}
+
+  /* Toast */
+  .toast{
+    position:fixed; bottom:30px; left:50%; transform:translateX(-50%) translateY(100px);
+    background:var(--emerald); color:#05070d; padding:12px 20px; border-radius:10px;
+    font-weight:700; font-size:13px; z-index:200; transition:transform .3s;
+    box-shadow:0 20px 40px rgba(0,0,0,.5);
+  }
+  .toast.show{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="brand">
+      <div class="brand-mark">A</div>
+      <div>
+        <div class="brand-text">APEKS · AI IMAGE PACK</div>
+        <div class="brand-sub">Prompt Engineering Report</div>
+      </div>
+    </div>
+    <div class="nav-chips">
+      <a href="#hero-brand">Hero & Brand</a>
+      <a href="#fasteners">Fasteners</a>
+      <a href="#plugs">Plugs</a>
+      <a href="#studs">Studs</a>
+      <a href="#pins">Pins</a>
+      <a href="#nuts">Nuts</a>
+      <a href="#misc">Washers</a>
+      <a href="#brochure">Brochure</a>
+      <a href="#facility">Facility</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="container">
+    <div class="hero-eyebrow reveal">
+      <span class="dot"></span> <span>AI IMAGE GENERATION PACK · v1.0</span>
+    </div>
+    <h1 class="reveal">
+      <span class="accent">68 photorealistic prompts</span><br>
+      engineered for <span class="accent-2">Apeks Soltek.</span>
+    </h1>
+    <p class="hero-sub reveal">Production-ready Nano Banana Pro, Midjourney v6, Imagen 4 and Flux Pro prompts covering every product SKU, brochure spread, hero shot and facility image across your 7-page precision-machining website. Each prompt engineered for studio-grade industrial photography, on-brand composition and web-ready output.</p>
+    <div class="hero-meta reveal">
+      <span><i class="fa-solid fa-calendar"></i> Generated 17 Apr 2026</span>
+      <span><i class="fa-solid fa-building"></i> Apeks Soltek Pvt. Ltd.</span>
+      <span><i class="fa-solid fa-hashtag"></i> 6 categories · 54 SKUs</span>
+      <span><i class="fa-solid fa-layer-group"></i> 7-page site coverage</span>
+    </div>
+  </div>
+</header>
+
+<!-- METRICS -->
+<section class="container">
+  <div class="metrics">
+    <div class="metric m1 reveal">
+      <div class="metric-label">Total Prompts</div>
+      <div class="metric-value">68</div>
+      <div class="metric-hint">Across 9 image categories</div>
+    </div>
+    <div class="metric m2 reveal">
+      <div class="metric-label">Product SKUs</div>
+      <div class="metric-value">54</div>
+      <div class="metric-hint">All catalog items covered</div>
+    </div>
+    <div class="metric m3 reveal">
+      <div class="metric-label">Brochure Pages</div>
+      <div class="metric-value">08</div>
+      <div class="metric-hint">Complete catalog spread</div>
+    </div>
+    <div class="metric m4 reveal">
+      <div class="metric-label">Hero + Facility</div>
+      <div class="metric-value">06</div>
+      <div class="metric-hint">Homepage + manufacturing</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO USE -->
+<section class="container">
+  <div class="howto reveal">
+    <h3>How to use this pack</h3>
+    <p style="color:var(--text-mid);font-size:15px">Every card below has a copy-ready prompt engineered for photoreal industrial output. Pick your model, paste, generate, download, drop into <code style="background:rgba(0,0,0,.3);padding:2px 8px;border-radius:4px;font-family:var(--font-mono);font-size:12px;color:var(--cyan)">/apeks/images/</code>.</p>
+    <div class="howto-steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <h4>Pick your model</h4>
+        <p>Nano Banana Pro for speed. Imagen 4 Pro for realism. Flux 1 Pro for industrial detail. See model guide below.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <h4>Copy the prompt</h4>
+        <p>Click the Copy button on any card. Paste directly — no edits required. Prompts include aspect ratio, style, lighting.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <h4>Generate & iterate</h4>
+        <p>Generate 2–4 variants. Pick the best. If needed, add the SKU name + "studio photo" for more control.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <h4>Save with exact filename</h4>
+        <p>Use the filename shown on each card (e.g. <code style="font-family:var(--font-mono);font-size:11px;color:var(--cyan)">p-ball-studs.jpg</code>) — matches existing <code style="font-family:var(--font-mono);font-size:11px;color:var(--cyan)">&lt;img src&gt;</code> refs.</p>
+      </div>
+    </div>
+
+    <h4 style="font-family:var(--font-head);font-size:20px;margin-top:30px;margin-bottom:6px">Recommended models for industrial product photography</h4>
+    <div class="models">
+      <div class="model">
+        <div class="model-name">Nano Banana Pro</div>
+        <div class="model-best">Best overall · fastest</div>
+        <div class="model-desc">Exceptional on metallic surfaces, threads, machined finishes. Handles macro product photography beautifully. First choice for 80% of prompts here.</div>
+      </div>
+      <div class="model">
+        <div class="model-name">Imagen 4 Pro</div>
+        <div class="model-best">Best for brochure spreads</div>
+        <div class="model-desc">Superior at typography, layout, multi-object compositions. Use for the 8 brochure pages that need organized product grids with labels.</div>
+      </div>
+      <div class="model">
+        <div class="model-name">Flux 1 Pro / Ultra</div>
+        <div class="model-best">Best for facility shots</div>
+        <div class="model-desc">Handles industrial workshop environments with realistic lighting, CNC machinery, depth of field. Use for manufacturing/facility hero images.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ HERO & BRAND ═══ -->
+<section class="section" id="hero-brand">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-label">Section 01</div>
+      <h2 class="section-title">Hero & Brand Imagery</h2>
+      <p class="section-desc">Primary images that set visual tone across homepage, about and industries pages. Highest priority — these are the first images visitors see.</p>
+    </div>
+
+    <div class="prompt-grid">
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g1"><i class="fa-solid fa-layer-group"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/hero-catalog-flatlay.jpg</div>
+            <div class="prompt-title">Hero — Machined Component Flatlay</div>
+            <div class="prompt-use">Homepage hero · index.html line 460</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Professional macro product photography, overhead flatlay arrangement of precision-machined automotive components on deep charcoal matte surface. Array includes polished hex-head bolts in chrome and zinc finishes, hexagonal brass sealing plugs with black anodized finish, M12 and M16 studs with fresh machined threads, socket-head cap screws in grade 12.9 black oxide, stainless steel hex nuts, and precision ball pins. Components arranged in symmetrical grid pattern with deliberate negative space, catching single soft top-light creating gentle specular highlights on machined surfaces. Commercial catalog style, razor-sharp focus on threads and chamfers, shallow shadow beneath each piece. Muted industrial palette — steel silvers, gunmetal, zinc blue-grey, deep shadow black. Ultra-detailed, 8K product photography, ISO 100, f/11, shot on Hasselblad H6D, studio softbox lighting, no text, no logos, no people. Aspect 16:10.</div>
+        </div>
+        <div class="prompt-meta">
+          <span class="tag-model">Nano Banana Pro</span>
+          <span class="tag-ratio">16:10</span>
+          <span class="tag-priority">★ Priority 1</span>
+          <span>Photoreal</span>
+        </div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g2"><i class="fa-solid fa-industry"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/hero-cnc-workshop.jpg</div>
+            <div class="prompt-title">Hero — CNC Workshop Interior</div>
+            <div class="prompt-use">Manufacturing page hero alternative</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Wide-angle interior photograph of a modern precision machining workshop in Pune, India. Row of CNC turning centers and vertical machining centers aligned in clean bay, polished concrete floor with yellow safety lines, industrial overhead LED panel lighting casting cool white illumination. Blue and grey machine housings, operator workstations with digital readout screens showing G-code, metal coolant tanks, swarf containers. Foreground: freshly machined steel components on an inspection trolley, catching soft rim light. Background: slightly out-of-focus indicating depth and scale of facility. Shot at 24mm equivalent, shallow f/4 depth of field, dramatic perspective, ISO 400. Corporate industrial documentary aesthetic, IATF 16949 certified facility aesthetic, clean and organized — not a grimy workshop. No text signage, no visible brand logos, no people. Aspect 16:9.</div>
+        </div>
+        <div class="prompt-meta">
+          <span class="tag-model">Flux 1 Pro</span>
+          <span class="tag-ratio">16:9</span>
+          <span class="tag-priority">★ Priority 1</span>
+          <span>Environmental</span>
+        </div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g3"><i class="fa-solid fa-seedling"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/about-founder-workspace.jpg</div>
+            <div class="prompt-title">About — Founder's Desk / Legacy Shot</div>
+            <div class="prompt-use">about.html · Our Story section</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Warm-toned documentary photograph of a senior Indian industrialist's workshop desk — wooden surface showing decades of use, vernier caliper and micrometer resting beside technical engineering drawings marked with pencil annotations. Small tray of sample machined components — brass plugs, steel studs. Vintage brass lamp casting golden window light from frame-left. A weathered copy of ISO 9001 certificate visible at edge of frame, framed black-and-white photograph of an older factory facility in soft background blur. Composition evokes heritage, craftsmanship, family-run precision engineering since 1988. Shallow f/2.8, 50mm perspective, film-like color grading, warm ochres and deep shadows, slight grain. No people visible, no readable text. Aspect 4:3.</div>
+        </div>
+        <div class="prompt-meta">
+          <span class="tag-model">Nano Banana Pro</span>
+          <span class="tag-ratio">4:3</span>
+          <span class="tag-priority">Priority 2</span>
+          <span>Storytelling</span>
+        </div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g4"><i class="fa-solid fa-car"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/industries-automotive.jpg</div>
+            <div class="prompt-title">Industries — Automotive Application</div>
+            <div class="prompt-use">industries.html · Automotive section</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Close-up macro photograph of a disassembled automotive engine component showing precision bolts and studs being torqued into an aluminum engine block. High-grade 12.9 black-oxide socket-head cap screws partially inserted, exposed threads gleaming, torque wrench in foreground with calibrated click visible. Clean engineering environment — not a garage. Machined aluminum surfaces showing crisp tool marks, anodized black bolts catching cool rim-light. Selective focus on a single stud at optical sharpest point, remainder falling into creamy bokeh. Color palette: cool steel greys, deep blacks, aluminum silvers, small accent of red or yellow from tool handle. ISO 200, f/4, 100mm macro lens. Automotive OEM showroom aesthetic. No text, no badges, no people. Aspect 3:2.</div>
+        </div>
+        <div class="prompt-meta">
+          <span class="tag-model">Nano Banana Pro</span>
+          <span class="tag-ratio">3:2</span>
+          <span class="tag-priority">Priority 2</span>
+          <span>Application</span>
+        </div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g5"><i class="fa-solid fa-award"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/clients-logo-wall.jpg</div>
+            <div class="prompt-title">Clients — Trust & Certification Hero</div>
+            <div class="prompt-use">clients.html · hero background</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Elegant conceptual photograph — three gleaming machined test-sample components resting on pristine white marble inspection surface, each component labeled with a small hand-written quality inspection tag bearing a serial number. Behind them, softly out-of-focus, a certificate frame showing generic "ISO 9001" style quality seal (text blurred/illegible) and a pile of engineering drawings. Warm natural window light from right creating gentle falloff, clean corporate lab aesthetic. Color palette: ivory, warm greys, brushed steel, subtle gold highlights on tag clips. Evokes precision, trust, OEM-supplier relationships. 85mm lens compression, f/2.8, very shallow depth. No readable text, no logos, no people. Aspect 16:9.</div>
+        </div>
+        <div class="prompt-meta">
+          <span class="tag-model">Imagen 4 Pro</span>
+          <span class="tag-ratio">16:9</span>
+          <span class="tag-priority">Priority 2</span>
+          <span>Trust</span>
+        </div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g6"><i class="fa-solid fa-envelope-open"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/contact-workshop-overview.jpg</div>
+            <div class="prompt-title">Contact — Workshop Overview</div>
+            <div class="prompt-use">contact.html · sidebar hero</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Elevated three-quarter view of a clean precision machining facility floor — rows of CNC lathes and milling machines in a modern industrial building with high ceilings, skylight panels admitting diffuse daylight. Foreground shows a workbench with inspection gauges and a sample tray of freshly machined components, mid-ground shows active machinery, far background fades into soft haze. Industrial blue and steel palette with touches of warm wood from workbenches. Shot at 35mm, f/5.6, clean corporate photography, suggests welcome and capability. No branding, no text, no people. Aspect 4:3.</div>
+        </div>
+        <div class="prompt-meta">
+          <span class="tag-model">Flux 1 Pro</span>
+          <span class="tag-ratio">4:3</span>
+          <span class="tag-priority">Priority 3</span>
+          <span>Environmental</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FASTENERS ═══ -->
+<section class="section" id="fasteners">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-label">Section 02 · 10 SKUs</div>
+      <h2 class="section-title">Fasteners</h2>
+      <p class="section-desc">Anchor fasteners, SS fasteners, GI threaded rod, MS fasteners, bullet, high-tensile, corrugated, metal, belt and industrial fastener mix.</p>
+    </div>
+
+    <div class="prompt-grid">
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g1"><i class="fa-solid fa-anchor"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/sku-anchor-fasteners.jpg</div>
+            <div class="prompt-title">Anchor Fasteners</div>
+            <div class="prompt-use">Fasteners card 1 · products.html</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Professional product photography of heavy-duty structural anchor fasteners (sleeve/wedge anchor type, M6 to M24), zinc-plated mild steel and stainless steel variants, laid on clean light grey studio sweep. Three anchors arranged in overlapping triangle composition, exposed threads, expansion sleeves visible, hex heads catching soft top-light. Ultra-sharp focus on thread cut and chamfer detail. Tiny cast shadow beneath. Color palette: cool steel silver, hints of zinc blue, subtle warm highlight. 100mm macro, f/8, ISO 100, studio softbox, white background with slight vignette. Catalog product shot, no text, no logos, no hands. Aspect 4:3.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">4:3</span><span>Product</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g2"><i class="fa-solid fa-wrench"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/sku-ss-fasteners.jpg</div>
+            <div class="prompt-title">Stainless Steel Fasteners</div>
+            <div class="prompt-use">Fasteners card 2</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Macro studio photograph of stainless steel 304/316 grade fasteners — bright, reflective, mirror-polished hex head bolts, nuts, and threaded studs arranged in artful cluster on brushed aluminum surface. The polished surfaces showing subtle blue-cool reflections, slight oil-sheen on threads indicating freshly produced parts. Strong rim-light from back-left highlighting thread profiles. Razor sharp detail on chamfers, head markings (grade indication A2/A4) subtly visible. Marine/food-grade aesthetic — ultra clean. ISO 100, f/11, 90mm macro, dual softbox lighting. Catalog product photo, no text overlays, no people. Aspect 4:3.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">4:3</span><span>Product</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g3"><i class="fa-solid fa-ruler-horizontal"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/sku-gi-threaded-rod.jpg</div>
+            <div class="prompt-title">GI Threaded Rod</div>
+            <div class="prompt-use">Fasteners card 3</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Industrial product photograph of three galvanised iron threaded rods, lengths approximately 1m, 2m, 3m, laid diagonally parallel across a light grey seamless backdrop, bundle strap visible at one end. Hot-dip galvanized finish showing characteristic spangle texture, continuous M10/M12/M16 thread running full length. Bright specular highlights along ridge tips, deep micro-shadows between threads creating beautiful thread rhythm. Construction-grade look, slightly dusted with subtle texture. 50mm wide perspective, f/8, sharp throughout. No text, no labels, no people. Aspect 16:9.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">16:9</span><span>Product</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g4"><i class="fa-solid fa-hammer"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/sku-ms-fasteners.jpg</div>
+            <div class="prompt-title">MS Fasteners</div>
+            <div class="prompt-use">Fasteners card 4</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Studio macro shot of mild steel grade 4.6 to 8.8 hex head bolts in assorted sizes scattered in organized cluster on dark slate surface. Freshly plated zinc finish with subtle silver-blue iridescence, manufacturer grade markings embossed on hex heads, clean machined threads. Some bolts upright, some laying flat, creating visual hierarchy. Moody low-key lighting from upper-left, strong shadow drama, hint of dust or patina suggesting automotive production-grade components. 100mm macro, f/5.6, ISO 200. Commercial industrial aesthetic. No text, no hands, no overlays. Aspect 4:3.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">4:3</span><span>Product</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g5"><i class="fa-solid fa-bullseye"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/sku-bullet-fastener.jpg</div>
+            <div class="prompt-title">Bullet Fastener</div>
+            <div class="prompt-use">Fasteners card 5</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Macro close-up of specialized bullet-head fasteners used in two-wheeler and automotive body assembly, zinc-plated hardened steel with distinctive rounded projectile-shaped head, partial threading on shank. Three to five pieces arranged in dynamic angled composition on matte automotive grey background. Dramatic side-lighting creates metallic highlight along bullet curve and shadow on opposite side. Subtle silvery-blue zinc reflection, precise thread detail visible. 100mm macro, f/8, ISO 100. High-end motorcycle catalog style. No text, no badges, no people. Aspect 4:3.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">4:3</span><span>Product</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g6"><i class="fa-solid fa-gauge-high"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/sku-high-tensile.jpg</div>
+            <div class="prompt-title">High Tensile Fasteners (8.8/10.9/12.9)</div>
+            <div class="prompt-use">Fasteners card 6 · Premium SKU</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Premium macro photograph of three rows of hex-head bolts representing grades 8.8, 10.9 and 12.9, each row a distinct finish — zinc yellow-chromate for 8.8, phosphate grey for 10.9, and black oxide for 12.9. Grade markings crisply visible on hex heads. Arranged on deep charcoal backdrop in tight precise grid. Studio lighting reveals metallic detail and the grade embossing. The 12.9 grade (black oxide) positioned foreground with strongest focus — premium hero component. 100mm macro, f/11, focus-stacked sharpness, ISO 100. Automotive engineering catalog quality. No text overlays, no logos visible, no hands. Aspect 16:10.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">16:10</span><span class="tag-priority">★ Hero SKU</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g1"><i class="fa-solid fa-wave-square"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/sku-corrugated-fastener.jpg</div>
+            <div class="prompt-title">Corrugated Fastener</div>
+            <div class="prompt-use">Fasteners card 7</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Close-up studio macro of hardened steel corrugated joint fasteners (wiggle nails / joint fasteners) with characteristic wavy ridged profile. Five pieces fanned out in elegant arc on light textured linen fabric surface suggesting fabrication craftsmanship. Sharp steel blue-grey finish, precise manufacturing edges, catching soft directional light that emphasizes corrugated ridges with alternating highlight and shadow. 100mm macro, f/5.6, ISO 100. Hardware catalog aesthetic with slight artisanal warmth. No text, no labels, no people. Aspect 4:3.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">4:3</span><span>Product</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g2"><i class="fa-solid fa-cog"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/sku-metal-fastener.jpg</div>
+            <div class="prompt-title">Metal Fastener (Custom)</div>
+            <div class="prompt-use">Fasteners card 8</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Engineering product photograph of custom-machined industrial metal fasteners in varied geometries — flanged, shouldered, stepped, slotted-head variants — arranged as a collection of five distinct custom parts on an inspection granite surface plate. Each piece demonstrates unique machining features: chamfers, undercuts, knurling, cross-holes. Finish varies from zinc to black oxide to bare machined. Soft diffused top-lighting, clean shadow underneath each piece. Suggests custom-engineered OEM-spec capability. 90mm macro, f/8, ISO 100. Technical catalog photography. No text, no measurement tools visible, no people. Aspect 4:3.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">4:3</span><span>Product</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g3"><i class="fa-solid fa-link"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/sku-belt-fasteners.jpg</div>
+            <div class="prompt-title">Belt Fasteners</div>
+            <div class="prompt-use">Fasteners card 9</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Industrial product photograph of conveyor belt fasteners — hardened steel hinged interlocking clips and bolt-type belt splicing hardware, arranged on a section of black rubber conveyor belt material as context. Hinge pins visible, alligator-style teeth biting into belt edge, mounting bolts with lock nuts alongside. Warm industrial lighting from left, utilitarian factory aesthetic, slight dust and hint of wear suggesting real-world service environment. 50mm lens, f/5.6, ISO 200. Catalog-ready but with grit. No text, no readable branding on belt, no hands. Aspect 4:3.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">4:3</span><span>Product</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g4"><i class="fa-solid fa-grip"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/p-socket-bolts.jpg</div>
+            <div class="prompt-title">Industrial Fastener Mix (Featured)</div>
+            <div class="prompt-use">Fasteners card 10 · EXISTING FILE REF</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Premium hero product photograph of a mixed assortment of precision machined fasteners — socket-head cap screws (black oxide grade 12.9), hex-head bolts (zinc plated), sealing plugs (black anodized brass), and threaded plugs — arranged in a dynamic overhead composition on deep navy-charcoal surface. Components cascade in organized chaos from top-left to bottom-right, each piece catching crisp specular highlights. Shallow f/4 depth creating natural focus falloff, hero piece (a grade 12.9 socket-head) in razor sharpness. Cool industrial palette with warm accent from one brass plug. 100mm macro, ISO 100, dual softbox. Commercial catalog masterpiece. No text, no logos, no hands. Aspect 4:3.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">4:3</span><span class="tag-priority">★ Featured</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SEALING PLUGS ═══ -->
+<section class="section" id="plugs">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-label">Section 03 · 7 SKUs</div>
+      <h2 class="section-title">Sealing Plugs</h2>
+      <p class="section-desc">DIN 909, TS16460, IS 9645 standard sealing plugs — hydraulic, automotive fluid circuit, speedo shaft plug variants.</p>
+    </div>
+
+    <div class="prompt-grid">
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g1"><i class="fa-solid fa-plug"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/sku-plug-m16-din909.jpg</div>
+            <div class="prompt-title">Sealing Plug M16x1.5 (DIN 909)</div>
+            <div class="prompt-use">Plugs card 1</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Macro product photo of a DIN 909 standard hex-head sealing plug, M16 × 1.5 thread, black oxide finish. Single hero piece centered on matte grey surface, slight tilt showing hex head, tapered sealing cone, and external thread. Cross-section detail implied by dramatic rim-lighting revealing thread profile geometry. Studio light from 45° top-right casting sharp highlight on hex face, clean shadow to left. Color palette: deep black, gunmetal highlights, subtle warm reflection. Hydraulic component aesthetic. 100mm macro, f/11 for sharpness, ISO 100. Engineering catalog quality. No text, no dimension labels, no hands. Aspect 1:1.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">1:1</span><span>Product</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g2"><i class="fa-solid fa-plug"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/sku-plug-am10-ts16460.jpg</div>
+            <div class="prompt-title">Sealing Plug AM10x1 (TS16460)</div>
+            <div class="prompt-use">Plugs card 2</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Macro photograph of a TS16460 specification automotive sealing plug, AM10 × 1 thread, phosphate-coated steel. Small-scale component shown at 3x life-size, centered composition, dramatic single overhead light. The finely-cut external thread, precisely machined hex drive and conical sealing surface all crisply defined. Matte grey-phosphate finish with subtle iridescence. Clean white-to-grey gradient background. Automotive OEM catalog aesthetic. 100mm macro lens, f/11, focus-stacked. No text, no overlays, no people. Aspect 1:1.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">1:1</span><span>Product</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g3"><i class="fa-solid fa-lock"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/sku-plug-mc14-is9645.jpg</div>
+            <div class="prompt-title">Plug MC 14x1.5 (IS 9645)</div>
+            <div class="prompt-use">Plugs card 3</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Close-up product photograph of IS 9645 standard sealing plug MC 14x1.5 — medium-carbon steel, oil-blackened finish. Single component standing upright on chamfered end, revealing hex socket drive on top, external thread below. Light from upper-left creating a glint on hex socket edges and deep shadow across thread valleys. Medium grey seamless background. Indian industrial standards catalog feel. 85mm macro, f/8, ISO 100. No text, no dimension marks, no hands. Aspect 1:1.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">1:1</span><span>Product</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g4"><i class="fa-solid fa-lock"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/sku-plug-m14-ts16463.jpg</div>
+            <div class="prompt-title">Sealing Plug M14x1.5 (TS16463 · Black Oxide)</div>
+            <div class="prompt-use">Plugs card 4</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Product macro of TS16463 sealing plug M14 × 1.5, deep black anodized/oxidized finish. Dramatic low-key lighting — component appears to emerge from near-black background, with a single cool-white rim light defining its silhouette and crisp edge highlight on hex drive socket. The jet-black surface absorbs light but the machined edges, thread tips and chamfer all catch subtle specular reflections. Mysterious, premium automotive aesthetic. 100mm macro, f/11, ISO 100. Luxury catalog presentation. No text, no gauges, no hands. Aspect 1:1.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">1:1</span><span>Product</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g5"><i class="fa-solid fa-layer-group"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/p-studs-variety.jpg</div>
+            <div class="prompt-title">Threaded Plugs — BSP/NPT/Metric (Featured)</div>
+            <div class="prompt-use">Plugs card 5 · EXISTING FILE REF</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Hero product photograph of an array of black-anodized brass and steel sealing plugs — six variants showcasing BSP parallel, NPT tapered, and metric thread forms with hex socket, slotted-head, and external-hex drive configurations. Arranged in two rows of three on a seamless deep charcoal surface, evenly spaced with visual rhythm. Each plug catching identical directional softbox light, showcasing differences in thread profile, head style, sealing face. Crystalline detail on thread roots. Color: deep anodized black, gunmetal highlights, faint warm brass glow on two pieces. 100mm macro, f/11, focus-stacked. Catalog-grade variety shot. No text, no legends, no hands. Aspect 4:3.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">4:3</span><span class="tag-priority">★ Featured</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g6"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/sku-taper-threaded-plugs.jpg</div>
+            <div class="prompt-title">Taper Threaded Plugs</div>
+            <div class="prompt-use">Plugs card 6</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Studio macro of three precision taper-threaded sealing plugs (NPT-style), zinc-plated steel, arranged in descending size order on a brushed steel surface. The visible taper angle clearly emphasized by side-lighting, each plug a tapered cone with threads — highlighting sealing functionality under pressure. Razor-sharp focus revealing thread geometry. Cool blue-grey zinc reflections. Leak-proof automotive aesthetic. 100mm macro, f/11, ISO 100. No text, no pressure markings, no hands. Aspect 4:3.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">4:3</span><span>Product</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g1"><i class="fa-solid fa-shield"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/sku-speedo-plug.jpg</div>
+            <div class="prompt-title">Plug Speedo Shaft</div>
+            <div class="prompt-use">Plugs card 7</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Macro detail photograph of precision speedometer shaft plugs for two-wheeler automotive applications. Small chromed plug, approximately 8mm diameter, with distinctive domed head and short threaded shank, sitting on matte dark automotive grey surface beside a single larger scale-reference variant. Mirror-polished chrome reflections, crisp machined chamfers, micro-detail on thread pitch. Light from soft top-left softbox creating bright highlight on dome and precise edge shadow. Motorcycle OEM aesthetic — small but critical component. 150mm macro or close-up lens, f/8, ISO 100. No text, no hands. Aspect 1:1.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">1:1</span><span>Product</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STUDS ═══ -->
+<section class="section" id="studs">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-label">Section 04 · 7 SKUs</div>
+      <h2 class="section-title">Studs</h2>
+      <p class="section-desc">Threaded studs for automotive engine — timing belt tensioner, flywheel housing, intake/exhaust manifold, compressor, fan pulley mounting.</p>
+    </div>
+
+    <div class="prompt-grid">
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g2"><i class="fa-solid fa-layer-group"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/p-rods.jpg</div>
+            <div class="prompt-title">Threaded Studs — Full Range (Featured)</div>
+            <div class="prompt-use">Studs card 1 · EXISTING FILE REF</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Hero product photograph of a complete range of double-ended threaded studs for automotive assembly — six studs varying in length (40mm, 60mm, 80mm, 100mm, 120mm, 140mm) and diameter (M8, M10, M12), zinc-plated and black-oxide finishes mixed, laid parallel in a clean descending-length arrangement on deep graphite surface. Both threaded ends visible, unthreaded shoulder in center. Crisp raking light from above creating thread-detail highlights along each piece. Premium automotive OEM catalog feel. 70mm lens, f/11, ISO 100, focus-stacked for full sharpness. No text, no length markings, no hands. Aspect 16:9.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">16:9</span><span class="tag-priority">★ Featured</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g3"><i class="fa-solid fa-clock"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/sku-stud-timing-belt.jpg</div>
+            <div class="prompt-title">Stud — Timing Belt Tensioner</div>
+            <div class="prompt-use">Studs card 2</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Close-up product photo of a single precision stud for timing belt tensioner — shouldered design with a threaded section on one end, plain ground shaft in middle, and secondary threaded section on other end, approximately 70mm total length. Zinc-chromate yellow-tint finish catching warm side-lighting. Lying on satin matte black automotive surface. The ground shaft section shows mirror-sharp surface finish. Engineering micro-detail in chamfer and thread run-out. 100mm macro, f/8, ISO 100. OEM-spec catalog quality. No text, no markings, no hands. Aspect 3:2.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">3:2</span><span>Product</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g4"><i class="fa-solid fa-gear"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/sku-stud-m12-flywheel.jpg</div>
+            <div class="prompt-title">M12 Stud — Flywheel Housing (EGR/TC)</div>
+            <div class="prompt-use">Studs card 3</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Macro engineering photograph of a heavy-duty M12 flywheel housing stud used on EGR and turbocharger side mounting. Medium-length, high-strength grade 10.9 alloy steel, black phosphate finish. The stud photographed at three-quarter angle on a brushed aluminum inspection plate, showing both threaded ends and central shoulder clearly. Crisp top-light brings out thread crests and phosphate texture. Industrial engine-assembly aesthetic. 100mm macro, f/11, ISO 100. Critical component gravitas. No text, no hands. Aspect 3:2.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">3:2</span><span>Product</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g5"><i class="fa-solid fa-wind"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/sku-stud-intake-manifold.jpg</div>
+            <div class="prompt-title">Stud — Intake Manifold</div>
+            <div class="prompt-use">Studs card 4</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Macro photograph of intake manifold mounting studs (M8 × 60mm approximately), zinc-plated steel with crisp thread finish on both ends. Four identical studs arranged in neat parallel row on matte grey automotive surface, suggesting the quad-stud pattern typical of intake manifold mounting flanges. Soft side-lighting rakes across threads revealing perfect thread rhythm. Clean engine assembly aesthetic. 85mm macro, f/8, ISO 100. OEM catalog quality. No text, no markings, no hands. Aspect 16:9.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">16:9</span><span>Product</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g6"><i class="fa-solid fa-compress"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/sku-stud-bm12-compressor.jpg</div>
+            <div class="prompt-title">Stud BM12x25 — AC Compressor</div>
+            <div class="prompt-use">Studs card 5</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Close-up product photograph of a BM12 × 25mm heavy-duty stud for automotive AC compressor mounting, shouldered body, bold chamfered ends, grade 10.9 black oxide finish. Two pieces shown — one standing, one laying, creating dimensional interest on dark slate surface. Crisp key-light from upper-right, fill light revealing threads without losing shadow drama. Compressor mounting component — premium feel. 100mm macro, f/8, ISO 100. No text, no badges, no hands. Aspect 4:3.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">4:3</span><span>Product</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g1"><i class="fa-solid fa-fire"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/sku-stud-exhaust-tc.jpg</div>
+            <div class="prompt-title">Stud — Exhaust Manifold to Turbo</div>
+            <div class="prompt-use">Studs card 6</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Dramatic macro photograph of a heat-resistant exhaust manifold to turbocharger mounting stud — Inconel or high-temperature stainless alloy, showing characteristic slight oxidation coloring from heat-treatment, ranging from dark steel to subtle blue-purple heat-tint. Single hero stud photographed at aggressive low angle on a deep black surface, strong rim-light illuminating silhouette and heat-tint coloration. Industrial turbocharged engine catalog feel. 100mm macro, f/8, ISO 100. No text, no arrows, no hands. Aspect 3:2.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">3:2</span><span>Product</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g2"><i class="fa-solid fa-circle-chevron-up"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/sku-stud-fan-pulley.jpg</div>
+            <div class="prompt-title">Stud on Fan Pulley</div>
+            <div class="prompt-use">Studs card 7</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Product macro of short M8 fan-pulley mounting studs used in automotive cooling system assemblies. Three to four identical studs arranged in tight circular pattern (suggesting the bolt pattern on a pulley flange) on clean light-grey inspection surface. Zinc-plated steel with subtle iridescence. Soft overhead diffused lighting creates balanced shadow and highlight on threads. Clean OEM catalog aesthetic. 100mm macro, f/11, ISO 100. No text, no markings, no hands. Aspect 1:1.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">1:1</span><span>Product</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PINS & BOLTS ═══ -->
+<section class="section" id="pins">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-label">Section 05 · 8 SKUs</div>
+      <h2 class="section-title">Pins & Bolts</h2>
+      <p class="section-desc">Hinge pins, ball pins, clevis pins, pipe union bolts (Allen + Hex), socket head cap screws, general bolts & screws.</p>
+    </div>
+
+    <div class="prompt-grid">
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g1"><i class="fa-solid fa-location-pin"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/sku-hinge-pins.jpg</div>
+            <div class="prompt-title">Hinge Pins</div>
+            <div class="prompt-use">Pins card 1</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Studio macro of hardened precision ground hinge pins — cylindrical, polished mirror-finish steel, multiple lengths arranged diagonally on brushed stainless surface. Pin ends show crisp chamfer, surface gleams with near-perfect cylindrical precision. Cross-drilled end visible on one pin for cotter-pin locking. Cool bluish rim light catching entire length of each pin, creating specular highlight line. Industrial machinery catalog quality. 85mm macro, f/8, ISO 100. No text, no grip marks, no hands. Aspect 16:9.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">16:9</span><span>Product</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g2"><i class="fa-solid fa-circle-dot"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/p-ball-studs.jpg</div>
+            <div class="prompt-title">Ball Pins — Clutch Release Fork (Featured)</div>
+            <div class="prompt-use">Pins card 2 · EXISTING FILE REF</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Hero product photograph of clutch release fork pivot ball pins — signature spherical ball on one end, threaded or chamfered shank on other. Four to five identical ball pins arranged in precise linear array on a deep navy-blue surface, reflected slightly on polished surface. Hardened chrome-plated steel with near-mirror polish on the ball end creating crisp reflective highlight, transitioning to satin finish on shank. Razor-sharp focus on ball geometry, clutch-system critical component feel. 100mm macro, f/8, focus-stacked, ISO 100. Automotive driveline catalog standout. No text, no arrows, no hands. Aspect 4:3.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">4:3</span><span class="tag-priority">★ Featured</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g3"><i class="fa-solid fa-grip-lines"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/sku-hinge-bolts.jpg</div>
+            <div class="prompt-title">Hinge Bolts (Complete Assembly)</div>
+            <div class="prompt-use">Pins card 3</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Studio macro of heavy-duty hinge bolt assembly — a long shouldered hinge bolt with threaded end, matching lock nut and flat washer arranged around it in exploded-diagram style on dark textured steel surface. MS or SS finish options shown — one complete assembly in zinc, another in stainless. Clean diagrammatic aesthetic suggesting function and completeness, yet with photorealistic finish detail. Soft top lighting with crisp key highlight on bolt head. 70mm macro, f/11, ISO 100. No text, no arrows, no hands. Aspect 4:3.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">4:3</span><span>Product</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g4"><i class="fa-solid fa-key"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/sku-clevis-pin.jpg</div>
+            <div class="prompt-title">Clevis Pin</div>
+            <div class="prompt-use">Pins card 4</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Macro product photograph of precision clevis pins with linch-pin retention — cylindrical ground shaft, flanged head on one end, cross-hole drilled at opposite end with a small cotter pin or split pin inserted through it. Three clevis pins laid in slight overlap on matte olive-grey industrial surface. Hardened chrome-plated finish with mirror-bright surface, precision chamfers catching highlight. Cotter pin adds contrasting functional detail. 100mm macro, f/8, ISO 100. No text, no hands. Aspect 16:9.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">16:9</span><span>Product</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g5"><i class="fa-solid fa-screwdriver"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/sku-pipe-union-allen.jpg</div>
+            <div class="prompt-title">Pipe Union Bolt (Allen Key)</div>
+            <div class="prompt-use">Pins card 5</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Studio close-up of Allen-key type pipe union bolt (banjo bolt variant with hex socket drive) — cylindrical body with through-drilled fluid passage, hex socket recessed at head, external thread at base. Two units photographed — one upright showing drive socket, one laying showing cross-drilled hole for fluid flow. Chrome or zinc-plated with subtle iridescence, brake/hydraulic circuit aesthetic. Crisp single-source lighting. 100mm macro, f/8, ISO 100. Automotive fluid-system catalog quality. No text, no fluid, no hands. Aspect 4:3.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">4:3</span><span>Product</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g6"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/sku-pipe-union-hex.jpg</div>
+            <div class="prompt-title">Pipe Union Bolt (Hex Head)</div>
+            <div class="prompt-use">Pins card 6</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Macro product shot of hex-head banjo bolt (pipe union bolt hex type) — prominent hex head, drilled body with radial fluid port showing, external thread. Single hero piece angled to show both hex drive and cross-drilled port, placed on matte black hydraulic-system aesthetic background. Chrome-plated steel with mirror reflections. Razor-sharp thread detail. 100mm macro, f/11, ISO 100. Fluid system catalog feel. No text, no arrows, no hands. Aspect 4:3.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">4:3</span><span>Product</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g1"><i class="fa-solid fa-gears"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/p-caps-seals.jpg</div>
+            <div class="prompt-title">Socket Head Cap Screws Grade 12.9 (Featured)</div>
+            <div class="prompt-use">Pins card 7 · EXISTING FILE REF</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Hero product photograph of grade 12.9 socket-head cap screws — signature cylindrical head with hex socket Allen drive, black oxide finish with subtle bluish undertone. Six to eight cap screws arranged in two staggered rows on deep slate surface, hex socket faces up on some, side-profile on others. Grade markings '12.9' visible on top face. Crystalline detail on thread pitch, chamfer, socket geometry. Premium hardware catalog composition, tight f/5.6 focus gradient. 100mm macro, ISO 100. Commercial automotive-aerospace aesthetic. No text overlays, no hands. Aspect 4:3.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">4:3</span><span class="tag-priority">★ Featured</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g2"><i class="fa-solid fa-diamond"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/sku-bolts-screws-range.jpg</div>
+            <div class="prompt-title">Bolts & Screws — Complete Range</div>
+            <div class="prompt-use">Pins card 8</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Comprehensive product photograph featuring a catalog-style arrangement of hex-head bolts, carriage bolts, U-bolts and machine screws — approximately 12 distinct fastener types organized in neat taxonomy-style grid on light grey-white seamless surface. Each piece in MS (zinc), SS or high-tensile finish variation. Soft uniform studio lighting reveals each fastener equally, subtle shadows grounding each piece. Encyclopedia of hardware aesthetic. 50mm lens, overhead view, f/11, focus-stacked. Full catalog capability demonstration. No text labels, no hands. Aspect 4:3.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Imagen 4 Pro</span><span class="tag-ratio">4:3</span><span>Range</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ NUTS ═══ -->
+<section class="section" id="nuts">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-label">Section 06 · 9 SKUs</div>
+      <h2 class="section-title">Nuts — All Types</h2>
+      <p class="section-desc">Hex, flange, dome, square, coupling, lock (Nyloc), castle, jam and wing nuts — full DIN/ISO standard range.</p>
+    </div>
+
+    <div class="prompt-grid">
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g3"><i class="fa-solid fa-hexagon"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/sku-hex-nuts.jpg</div>
+            <div class="prompt-title">Hex Nuts (DIN 934)</div>
+            <div class="prompt-use">Nuts card 1</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Product macro of DIN 934 standard hex nuts — zinc-plated steel, six pieces in graduated sizes (M6, M8, M10, M12, M14, M16) arranged in descending-size line on matte graphite surface. Each nut showing crisp six-flat geometry, chamfered top edges, internal thread visible. Soft diffused top-lighting, precise shadows grounding each piece. Cool blue-grey zinc iridescence. Classic industrial catalog aesthetic. 70mm macro, f/11, focus-stacked, ISO 100. No text, no measurement rulers, no hands. Aspect 16:9.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">16:9</span><span>Product</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g4"><i class="fa-solid fa-ring"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/sku-flange-nuts.jpg</div>
+            <div class="prompt-title">Flange Nuts (Serrated)</div>
+            <div class="prompt-use">Nuts card 2</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Close-up studio shot of serrated flange nuts — hex nut body with integrated washer-style flange at base, radial serrations on underside clearly visible. Three nuts shown — one upside-down showing flange and serrations, two right-side-up showing hex. Zinc-plated steel, satin finish. Soft key-light from upper-left, fill bringing out serration detail. Vibration-resistant fastener aesthetic. 100mm macro, f/8, ISO 100. Automotive chassis catalog feel. No text, no arrows, no hands. Aspect 4:3.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">4:3</span><span>Product</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g5"><i class="fa-solid fa-circle-stop"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/sku-dome-nuts.jpg</div>
+            <div class="prompt-title">Dome Nuts (DIN 1587)</div>
+            <div class="prompt-use">Nuts card 3</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Macro product photo of cap/dome nuts (acorn nuts) with closed rounded dome top, hex drive flats around body. Four dome nuts arranged in diamond formation on deep charcoal surface. Chrome-plated bright polish finish creating beautiful specular highlight across each dome curve. Decorative yet functional aesthetic. Single strong rim-light catching dome curvature. 100mm macro, f/8, ISO 100. Premium automotive wheel/body-work catalog look. No text, no logos, no hands. Aspect 4:3.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">4:3</span><span>Product</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g6"><i class="fa-solid fa-square"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/sku-square-nuts.jpg</div>
+            <div class="prompt-title">Square Nuts (DIN 557)</div>
+            <div class="prompt-use">Nuts card 4</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Product photograph of DIN 557 square nuts — distinctive 4-flat geometry rather than hex, zinc-plated steel. Six square nuts scattered on clean light grey surface in deliberate asymmetric arrangement showing front, side and angled views. Clear square profile catching soft light, internal thread visible through some. T-slot channel fitting aesthetic. 70mm macro, f/11, ISO 100. Industrial hardware catalog feel. No text, no T-slot rails, no hands. Aspect 4:3.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">4:3</span><span>Product</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g1"><i class="fa-solid fa-link"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/sku-coupling-nuts.jpg</div>
+            <div class="prompt-title">Coupling Nuts (DIN 6334)</div>
+            <div class="prompt-use">Nuts card 5</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Studio macro of long cylindrical-hex coupling nuts (DIN 6334) used for joining two threaded rods. Three coupling nuts of varying lengths arranged vertically parallel on matte slate background, with one partially threaded onto a short threaded rod showing its function. Zinc-plated finish. Crisp key-light from above creating highlight along top edge and beautiful shadow along hex flats. Tie-rod/extension hardware aesthetic. 85mm macro, f/8, ISO 100. No text, no hands. Aspect 16:9.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">16:9</span><span>Product</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g2"><i class="fa-solid fa-shield-halved"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/sku-lock-nuts-nyloc.jpg</div>
+            <div class="prompt-title">Lock Nuts — Nyloc (DIN 985)</div>
+            <div class="prompt-use">Nuts card 6</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Macro product photo of Nyloc nylon-insert lock nuts — hex nut with characteristic white or pale blue nylon ring visible at top. Four nylocs arranged showing the nylon insert clearly, alternate orientations. Zinc-plated steel body, contrasting nylon insert. Soft diffused top-lighting to render both metal and plastic textures accurately. The nylon appears slightly translucent at edges. Vibration-lock automotive aesthetic. 100mm macro, f/8, ISO 100. No text, no arrows, no hands. Aspect 4:3.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">4:3</span><span>Product</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g3"><i class="fa-solid fa-crown"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/sku-castle-nuts.jpg</div>
+            <div class="prompt-title">Castle Nuts (DIN 935)</div>
+            <div class="prompt-use">Nuts card 7</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Studio photograph of castellated castle nuts — hex nut with distinctive crown-like slotted top (6 radial slots forming castle merlons). Three castle nuts arranged showing the slotted crown clearly, one with a split-pin threaded through slots demonstrating the pin-lock function. Zinc-plated steel. Crisp top lighting reveals slot geometry and creates dramatic shadow pattern. Wheel hub / axle fastener aesthetic. 100mm macro, f/8, ISO 100. No text, no arrows, no hands. Aspect 4:3.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">4:3</span><span>Product</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g4"><i class="fa-solid fa-minus"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/sku-jam-nuts.jpg</div>
+            <div class="prompt-title">Thin / Jam Nuts (DIN 439)</div>
+            <div class="prompt-use">Nuts card 8</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Macro product shot of low-profile thin/jam nuts — DIN 439, approximately half the height of standard hex nuts. Five jam nuts stacked and spread on matte grey surface, distinctive slim profile emphasized by side-angle lighting. Zinc-plated finish. Single pair shown locked together on a threaded rod section demonstrating typical double-nut locking application. 100mm macro, f/8, ISO 100. No text, no arrows, no hands. Aspect 16:9.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">16:9</span><span>Product</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g5"><i class="fa-solid fa-dove"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/sku-wing-nuts.jpg</div>
+            <div class="prompt-title">Wing Nuts (DIN 315)</div>
+            <div class="prompt-use">Nuts card 9</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Product macro of DIN 315 wing nuts — characteristic butterfly/wing projecting handles for hand-tightening. Three wing nuts arranged showing different orientations: top-down, profile, three-quarter. Zinc-plated steel with satin finish. Soft diffused lighting to handle the curved wing surfaces gracefully, subtle specular highlights along wing edges. Hand-tool/frequent-assembly aesthetic. 85mm macro, f/8, ISO 100. No text, no arrows, no hands. Aspect 4:3.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">4:3</span><span>Product</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ WASHERS & SPACERS ═══ -->
+<section class="section" id="misc">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-label">Section 07 · 5 SKUs</div>
+      <h2 class="section-title">Washers, Spacers & More</h2>
+      <p class="section-desc">Complete washer range, brass/MS/nylon spacers, cable holders, O-rings and custom machined components.</p>
+    </div>
+
+    <div class="prompt-grid">
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g6"><i class="fa-solid fa-circle-notch"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/sku-washers-all-types.jpg</div>
+            <div class="prompt-title">Washers — All Types</div>
+            <div class="prompt-use">Washers card 1</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Comprehensive product photograph of every washer type — flat, spring (split), lock, external-tooth, internal-tooth star, and brass — arranged in a taxonomic 3x2 grid on clean light-grey surface. Each washer distinct in its geometry and finish: bright zinc flat, dark-tempered split spring, stainless star, yellow-brass flat. Soft uniform overhead lighting reveals detail of each without losing material character. Crisp 70mm lens perspective, f/11, focus-stacked. Encyclopedia-of-washers catalog quality. No text labels, no measurement rulers, no hands. Aspect 4:3.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Imagen 4 Pro</span><span class="tag-ratio">4:3</span><span>Range</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g1"><i class="fa-solid fa-ring"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/sku-spacers.jpg</div>
+            <div class="prompt-title">Spacers (Brass / MS / Nylon)</div>
+            <div class="prompt-use">Washers card 2</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Studio macro of precision cylindrical spacers in three materials — yellow brass (warm golden gleam), mild steel (cool zinc plate), and white/natural nylon — arranged in triangular composition on matte dark surface. Varying diameters and lengths visible, each showing crisp cylinder geometry with through-bore. Material contrast is the subject: brass glows warm, MS reflects cool, nylon matte. 100mm macro, f/8, ISO 100. Fine-engineering component aesthetic. No text, no arrows, no hands. Aspect 4:3.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">4:3</span><span>Product</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g2"><i class="fa-solid fa-clip"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/sku-cable-holder.jpg</div>
+            <div class="prompt-title">Cable Holder</div>
+            <div class="prompt-use">Washers card 3</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Product photograph of precision machined automotive cable-holder brackets — small stamped or machined steel clamps with curved cradle profile for routing wiring harnesses, mounting hole at base. Three variants shown on clean automotive-grey surface. Zinc-plated steel with subtle protective coating. Soft diffused lighting reveals stamping/forming detail. OEM wiring harness accessory aesthetic. 100mm macro, f/8, ISO 100. No text, no wires, no hands. Aspect 4:3.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">4:3</span><span>Product</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g3"><i class="fa-solid fa-circle"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/sku-o-ring-spacers.jpg</div>
+            <div class="prompt-title">Spacer O-Rings</div>
+            <div class="prompt-use">Washers card 4</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Close-up macro of O-ring spacer assemblies — black rubber O-rings paired with metal spacer rings, five sets arranged in diagonal cascade on light grey surface. The rubber has matte texture absorbing light; metal rings contrast with specular highlights. Fluid-seal automotive/industrial aesthetic. Soft diffused lighting captures both materials accurately — rubber's softness and metal's sharpness. 100mm macro, f/8, ISO 100. No text, no labels, no hands. Aspect 4:3.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">4:3</span><span>Product</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g4"><i class="fa-solid fa-puzzle-piece"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/p-component-mix.jpg</div>
+            <div class="prompt-title">Custom Machined Components (Featured)</div>
+            <div class="prompt-use">Washers card 5 · EXISTING FILE REF</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Dramatic hero product photograph of a collection of 10–12 custom-engineered machined components in varied geometries — shouldered studs, stepped bushings, flanged sleeves, eccentric cams, slotted pins, threaded inserts. Finishes vary: bare machined, black oxide, zinc plated, brass. Arranged in beautiful organic cluster on deep midnight-navy surface, one hero piece in sharp foreground focus, others receding into gentle depth-of-field blur. Each component communicates unique manufacturing capability. Rich specular highlights, creamy bokeh, premium catalog feel. 85mm macro, f/3.5 for depth gradient, ISO 100. The 'send us your drawings' hero shot. No text, no drawings visible, no hands. Aspect 4:3.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">4:3</span><span class="tag-priority">★ Featured</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BROCHURE PAGES ═══ -->
+<section class="section" id="brochure">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-label">Section 08 · 8 Brochure Spreads</div>
+      <h2 class="section-title">Brochure Page Imagery</h2>
+      <p class="section-desc">Eight brochure spreads displayed in the brochure gallery section. These need to read as scanned printed catalog pages, with slight paper texture and professional catalog layout.</p>
+    </div>
+
+    <div class="prompt-grid">
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g1"><i class="fa-solid fa-book"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/brochure-cover.jpg</div>
+            <div class="prompt-title">Brochure Cover — Range Overview</div>
+            <div class="prompt-use">Brochure gallery 1 · ALSO used as hero</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Photorealistic scan-style render of a premium printed B2B industrial catalog front cover. Layout: clean white background with horizontal blue banner at top reading 'Precision Machined Components' (render as plausible cover text), below it a large feature photograph occupying 70% of the cover — overhead arrangement of mixed precision machined components (hex bolts, sealing plugs, threaded studs, cap screws) on deep navy surface. Bottom strip shows 'ISO 9001:2015 · IATF 16949' style certification marks. Slight paper grain, subtle shadow at page edges suggesting a printed physical brochure. Deep Apeks brand navy blue (#0E5FAD) accent. Aspect 3:4 (portrait page). Commercial print-catalog aesthetic.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Imagen 4 Pro</span><span class="tag-ratio">3:4</span><span class="tag-priority">★ Priority 1</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g2"><i class="fa-solid fa-address-card"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/brochure-about.jpg</div>
+            <div class="prompt-title">About Us & Quality Policy</div>
+            <div class="prompt-use">Brochure gallery 2</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Photorealistic corporate brochure interior spread — 'About Us' page layout. Two-column design: left column has a short company history paragraph (render as plausible lorem-style text, slightly blurred/unreadable), right column shows a photograph of a clean industrial workshop interior. Header band in navy blue reading 'About Us' equivalent placeholder. Below the photo, small quality-policy callout with ISO 9001 certification badge style. Paper off-white, typography in Barlow Condensed style, clean corporate layout. Slight paper grain, subtle page curl shadow. Aspect 3:4. Professional B2B catalog aesthetic.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Imagen 4 Pro</span><span class="tag-ratio">3:4</span><span>Brochure</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g3"><i class="fa-solid fa-industry"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/brochure-facilities.jpg</div>
+            <div class="prompt-title">Manufacturing Facilities Spread</div>
+            <div class="prompt-use">Brochure gallery 3 · ALSO on manufacturing page</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Photorealistic brochure page layout showing manufacturing facilities — grid of four medium photographs, each depicting a different capability: (1) CNC turning center machining a steel component, (2) cylindrical grinding operation with sparks, (3) Traub machining with swarf curls, (4) surface treatment/plating bath. Each photo labeled with simple small caption below (render as plausible unreadable text). Header in navy blue reading 'Manufacturing Capabilities' style placeholder. Clean corporate grid layout, off-white paper background, subtle grain. Aspect 3:4 portrait. B2B industrial catalog aesthetic.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Imagen 4 Pro</span><span class="tag-ratio">3:4</span><span class="tag-priority">★ Priority 1</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g4"><i class="fa-solid fa-plug"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/brochure-products1.jpg</div>
+            <div class="prompt-title">Products — Plugs & Pins Spread</div>
+            <div class="prompt-use">Brochure gallery 4</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Photorealistic brochure product catalog page — top half headlined 'Sealing Plugs' showing a clean grid of six plug photographs (DIN 909, TS16460, IS 9645 variants) each with a small caption below. Bottom half headlined 'Hinge Pins & Washers' with four-photo grid of pins and flat/spring washers. Each product photo shot against white with soft shadow. Clean catalog grid, navy blue headers, small gray body text (render as unreadable). Aspect 3:4 portrait. Professional B2B product catalog aesthetic.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Imagen 4 Pro</span><span class="tag-ratio">3:4</span><span>Brochure</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g5"><i class="fa-solid fa-bolt"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/brochure-products2.jpg</div>
+            <div class="prompt-title">Products — Studs & Shafts Spread</div>
+            <div class="prompt-use">Brochure gallery 5</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Photorealistic brochure page showing 'Studs & Shafts' catalog spread. Top section: full-width hero photo of six threaded studs of varying lengths arranged diagonally. Middle section: 4-across grid of individual stud SKUs (timing belt, flywheel, manifold, compressor) each with caption. Bottom: speedo-shaft and fan-pulley stud callout with two small photos. Navy-blue header band, off-white paper background, clean typography, slight grain. Aspect 3:4 portrait. Catalog spread aesthetic.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Imagen 4 Pro</span><span class="tag-ratio">3:4</span><span>Brochure</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g6"><i class="fa-solid fa-hexagon"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/brochure-products3.jpg</div>
+            <div class="prompt-title">Products — Nuts & Screws Spread</div>
+            <div class="prompt-use">Brochure gallery 6</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Photorealistic brochure catalog spread showing 'Nuts, Bolts & Screws'. Grid layout displaying nine distinct nut varieties (hex, flange, dome, square, coupling, Nyloc, castle, jam, wing) each as clean studio product photo on white, with caption below. Lower third shows assorted bolts and socket-head screws in mixed arrangement. Navy blue header bar, consistent typography, off-white paper with subtle grain, slight page-edge shadow. Aspect 3:4 portrait. Industrial catalog aesthetic.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Imagen 4 Pro</span><span class="tag-ratio">3:4</span><span>Brochure</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g1"><i class="fa-solid fa-grip"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/brochure-products4.jpg</div>
+            <div class="prompt-title">Products — Complete Grid</div>
+            <div class="prompt-use">Brochure gallery 7</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Photorealistic full-page 'Complete Product Range' catalog spread — dense 6x8 grid of small individual product photos covering all 54 SKUs (fasteners, plugs, studs, pins, nuts, washers, spacers). Each image clean on white, consistent size and lighting, subtle shadows. Header reads 'Complete Range' in navy, footer shows certification logos. Off-white paper with subtle grain, encyclopedia-of-components feeling. Aspect 3:4 portrait. Professional manufacturer catalog aesthetic.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Imagen 4 Pro</span><span class="tag-ratio">3:4</span><span>Brochure</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g2"><i class="fa-solid fa-handshake"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/brochure-clients.jpg</div>
+            <div class="prompt-title">Clients & Certifications</div>
+            <div class="prompt-use">Brochure gallery 8</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Photorealistic brochure back-page layout — 'Our Clients & Certifications'. Top section: clean grid of 12 generic corporate logo placeholders (render as blurred/abstract logo shapes, no readable branding) suggesting automotive OEM clients. Middle: three large certification seals in generic style (ISO 9001, IATF 16949, TÜV-style placeholders). Bottom: contact address block with unreadable placeholder text. Navy blue accent bars, off-white paper, subtle grain. Aspect 3:4 portrait. Corporate catalog back-cover aesthetic. No real brand names, no actual logos, no readable client names.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Imagen 4 Pro</span><span class="tag-ratio">3:4</span><span>Brochure</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FACILITY / PROCESS ═══ -->
+<section class="section" id="facility">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-label">Section 09 · 4 Bonus Environmental Shots</div>
+      <h2 class="section-title">Facility & Process Photography</h2>
+      <p class="section-desc">Optional but recommended — facility shots that reinforce manufacturing capability and trust on the Manufacturing and Industries pages.</p>
+    </div>
+
+    <div class="prompt-grid">
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g3"><i class="fa-solid fa-gear"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/facility-cnc-closeup.jpg</div>
+            <div class="prompt-title">CNC Machining — Active Close-Up</div>
+            <div class="prompt-use">Manufacturing page process block</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Dynamic close-up action photograph of a CNC lathe actively machining a steel component — carbide insert tool engaged, blue coolant spray visible in frame, tight metal chips (swarf) curling off the workpiece in golden-blue sparks and curls. Polished aluminum chuck grips the rotating workpiece, slight motion blur on spinning work suggests speed. Strong key-light from upper-right, dramatic shadows. Workshop environment softly out-of-focus behind. Industrial machining drama. 85mm lens, f/4, 1/250 shutter, ISO 400. Documentary industrial photography. No operator hands visible, no logos. Aspect 16:9.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Flux 1 Pro</span><span class="tag-ratio">16:9</span><span>Process</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g4"><i class="fa-solid fa-fire-flame-curved"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/facility-heat-treatment.jpg</div>
+            <div class="prompt-title">Heat Treatment Furnace</div>
+            <div class="prompt-use">Manufacturing process block</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Industrial photograph of the mouth of a heat-treatment furnace — interior glowing warm orange/red from controlled heat, a basket of steel components inside reaching thermal equilibrium. Exterior of furnace shows insulated panel construction, digital temperature controllers, safety warning markings. Photograph taken slightly off-axis showing both the glow inside and the controlled industrial environment outside. Long exposure f/8, ISO 100, dramatic interior glow contrast. Cool workshop ambient vs warm furnace glow. No people, no readable text/warnings. Aspect 16:9.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Flux 1 Pro</span><span class="tag-ratio">16:9</span><span>Process</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g5"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/facility-inspection-lab.jpg</div>
+            <div class="prompt-title">Quality Inspection Lab</div>
+            <div class="prompt-use">Manufacturing · QA section</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Documentary photograph of a clean precision inspection laboratory — a granite surface plate supporting a freshly machined component, a digital micrometer and a vernier caliper resting beside it, a CMM (coordinate measuring machine) probe partially visible in background. Clean white laboratory environment, soft even overhead lighting, precision engineering gravitas. A few inspection reports on clipboard at edge of frame (text illegible). 50mm lens, f/5.6, ISO 200. IATF 16949 compliant laboratory aesthetic. No people, no readable documents. Aspect 16:9.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Flux 1 Pro</span><span class="tag-ratio">16:9</span><span>QA</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g6"><i class="fa-solid fa-boxes-packing"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/facility-packaging-dispatch.jpg</div>
+            <div class="prompt-title">Packaging & Dispatch</div>
+            <div class="prompt-use">Manufacturing · logistics block</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Industrial photograph of a packaging and dispatch bay — precision machined components being carefully organized into wooden export crates lined with anti-corrosion VCI paper. Foreground shows a crate being filled with sorted fasteners in plastic trays, small desiccant pouches visible. Background: stacked sealed crates on pallets, floor markings for logistics. Warm overhead LED lighting with cooler daylight from loading dock beyond. Clean, organized export-ready aesthetic. 35mm lens, f/5.6, ISO 400. No people, no readable shipping labels, no logos. Aspect 16:9.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Flux 1 Pro</span><span class="tag-ratio">16:9</span><span>Logistics</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ DELIVERY NOTES ═══ -->
+<section class="section">
+  <div class="container">
+    <div class="howto reveal">
+      <h3>Pro tips for best results</h3>
+      <p style="color:var(--text-mid);font-size:15px;margin-bottom:16px">Engineering prompts are 80% of the work. A few more tricks to maximize quality:</p>
+      <div class="howto-steps">
+        <div class="step">
+          <div class="step-num">A</div>
+          <h4>Always generate 4 variants</h4>
+          <p>Pick the best. The same prompt produces wildly different results run-to-run. Don't settle on attempt #1.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">B</div>
+          <h4>Negative prompts help</h4>
+          <p>Add <code style="font-family:var(--font-mono);font-size:11px;color:var(--cyan)">--no text, hands, blur, watermark, low-res</code> when supported (MJ, Flux) to keep outputs clean.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">C</div>
+          <h4>Upscale before use</h4>
+          <p>Most models output ~1024px. Run an upscaler (Topaz, Magnific, or model-native 2x/4x) before dropping into <code style="font-family:var(--font-mono);font-size:11px;color:var(--cyan)">/apeks/images/</code>.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">D</div>
+          <h4>Check thread direction</h4>
+          <p>Models occasionally draw left-handed threads (wrong). For hero shots, inspect the spiral — right-hand threads only unless spec says otherwise.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FINAL SUMMARY ═══ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-label">Final Tally</div>
+      <h2 class="section-title">Complete image inventory</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px">
+      <div style="padding:20px;border-radius:12px;background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.2)"><div style="font-family:var(--font-head);font-size:30px;font-weight:800;color:var(--blue-bright)">06</div><div style="font-size:13px;color:var(--text-mid);margin-top:4px">Hero & Brand images</div></div>
+      <div style="padding:20px;border-radius:12px;background:rgba(168,85,247,.08);border:1px solid rgba(168,85,247,.2)"><div style="font-family:var(--font-head);font-size:30px;font-weight:800;color:var(--violet)">10</div><div style="font-size:13px;color:var(--text-mid);margin-top:4px">Fasteners</div></div>
+      <div style="padding:20px;border-radius:12px;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2)"><div style="font-family:var(--font-head);font-size:30px;font-weight:800;color:var(--emerald)">07</div><div style="font-size:13px;color:var(--text-mid);margin-top:4px">Sealing Plugs</div></div>
+      <div style="padding:20px;border-radius:12px;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.2)"><div style="font-family:var(--font-head);font-size:30px;font-weight:800;color:var(--amber)">07</div><div style="font-size:13px;color:var(--text-mid);margin-top:4px">Studs</div></div>
+      <div style="padding:20px;border-radius:12px;background:rgba(236,72,153,.08);border:1px solid rgba(236,72,153,.2)"><div style="font-family:var(--font-head);font-size:30px;font-weight:800;color:var(--pink)">08</div><div style="font-size:13px;color:var(--text-mid);margin-top:4px">Pins & Bolts</div></div>
+      <div style="padding:20px;border-radius:12px;background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.2)"><div style="font-family:var(--font-head);font-size:30px;font-weight:800;color:var(--cyan)">09</div><div style="font-size:13px;color:var(--text-mid);margin-top:4px">Nuts</div></div>
+      <div style="padding:20px;border-radius:12px;background:rgba(163,230,53,.08);border:1px solid rgba(163,230,53,.2)"><div style="font-family:var(--font-head);font-size:30px;font-weight:800;color:var(--lime)">05</div><div style="font-size:13px;color:var(--text-mid);margin-top:4px">Washers & Misc</div></div>
+      <div style="padding:20px;border-radius:12px;background:rgba(99,102,241,.08);border:1px solid rgba(99,102,241,.2)"><div style="font-family:var(--font-head);font-size:30px;font-weight:800;color:#818cf8">08</div><div style="font-size:13px;color:var(--text-mid);margin-top:4px">Brochure Spreads</div></div>
+      <div style="padding:20px;border-radius:12px;background:rgba(249,115,22,.08);border:1px solid rgba(249,115,22,.2)"><div style="font-family:var(--font-head);font-size:30px;font-weight:800;color:#fb923c">04</div><div style="font-size:13px;color:var(--text-mid);margin-top:4px">Facility / Process</div></div>
+      <div style="padding:20px;border-radius:12px;background:var(--g1);border:1px solid transparent;color:#05070d"><div style="font-family:var(--font-head);font-size:30px;font-weight:800">64</div><div style="font-size:13px;margin-top:4px;opacity:.85">Total prompts ready</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p style="margin-bottom:6px"><strong style="color:var(--text)">Apeks Soltek Pvt. Ltd.</strong> · AI Image Prompt Pack v1.0 · Generated 17 April 2026</p>
+    <p>Save generated images into <code style="font-family:var(--font-mono);color:var(--cyan);background:rgba(0,0,0,.3);padding:2px 8px;border-radius:4px">/apeks/images/</code> using exact filenames shown on each card to activate all <code style="font-family:var(--font-mono);color:var(--cyan);background:rgba(0,0,0,.3);padding:2px 8px;border-radius:4px">&lt;img src&gt;</code> references across 7 HTML pages.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast">✓ Prompt copied to clipboard</div>
+
+<script>
+  // Copy handler
+  function copyPrompt(btn){
+    const card = btn.closest('.prompt-card');
+    const text = card.querySelector('.prompt-text').innerText;
+    navigator.clipboard.writeText(text).then(()=>{
+      const original = btn.innerHTML;
+      btn.innerHTML = '<i class="fa-solid fa-check"></i> Copied';
+      btn.classList.add('copied');
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(()=>{
+        btn.innerHTML = original;
+        btn.classList.remove('copied');
+        toast.classList.remove('show');
+      }, 1800);
+    });
+  }
+
+  // Intersection reveal
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold:.08, rootMargin:'0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
+
+<!-- ═══ BROCHURE-MATCHED APPLICATIONS ═══ -->
+<section class="section" id="brochure-apps">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-label">Section 10 · Brochure Match · 6 Applications</div>
+      <h2 class="section-title">"Fasteners For" — Application Images</h2>
+      <p class="section-desc">Mirrors the exact 6 application tiles from page 3 of your printed brochure. Use these to populate the <code style="font-family:var(--font-mono);background:rgba(0,0,0,.3);padding:2px 6px;border-radius:4px;color:var(--cyan);font-size:13px">ind-visual</code> slots in <code style="font-family:var(--font-mono);background:rgba(0,0,0,.3);padding:2px 6px;border-radius:4px;color:var(--cyan);font-size:13px">industries.html</code>. Each rendered at 2K+ resolution — far crisper than the phone-captured brochure tiles.</p>
+    </div>
+
+    <div class="prompt-grid">
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g1"><i class="fa-solid fa-warehouse"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/app-industrial-sheds.jpg</div>
+            <div class="prompt-title">Industrial Sheds</div>
+            <div class="prompt-use">industries.html · Industrial Sheds · ind-visual</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Industrial close-up photograph of three heavy-duty galvanized hex-head bolts mounted through a steel base plate, anchoring a pre-engineered industrial shed column to a concrete foundation. Zinc-plated anchor bolts visible with nuts and washers torqued down, slight rust-weather patina on concrete, harsh midday sunlight casting sharp shadows. Yellow and red structural elements visible at top of frame suggesting industrial shed framework. Color palette: warm concrete grey, zinc silver, bold primary structural colors. 50mm lens, f/8, ISO 200. Documentary industrial photography, construction-site real feel. No text, no workers visible. Aspect 3:2.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">3:2</span><span>Application</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g2"><i class="fa-solid fa-building"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/app-fabricated-structure.jpg</div>
+            <div class="prompt-title">Fabricated Structure</div>
+            <div class="prompt-use">industries.html · Fabricated Structures · ind-visual</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Detail photograph of a heavy steel fabricated structure joint — black-painted structural steel I-beams and channels connecting at a corner via bolted flange plates, multiple high-tensile hex-head bolts with washers and lock nuts clearly visible along the connection. Vibrant red steel member entering from one side, deep matte-black structural frame. Crisp engineering aesthetic, clean warehouse lighting. 50mm lens, f/5.6, ISO 200. Industrial construction-site documentary style. No text, no workers, no logos. Aspect 3:2.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">3:2</span><span>Application</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g3"><i class="fa-solid fa-oil-well"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/app-oil-gas-piping.jpg</div>
+            <div class="prompt-title">Oil and Gas Piping</div>
+            <div class="prompt-use">industries.html · Oil & Gas Piping · ind-visual</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Industrial close-up photograph of a safety-yellow painted high-pressure oil-and-gas pipe flange connection — large flange joint secured by 8 heavy-duty studs with hex nuts, stainless steel bolts visible in radial pattern around flange face. Red directional arrow marking visible on pipe body. Refinery/oil-and-gas aesthetic, bright industrial sunlight, slight oil residue patina suggesting field service. Color palette: bold safety yellow, bolt silver, red accent, pipe grey. 35mm lens, f/8, ISO 100. Industrial documentary photography. No text, no workers, no branding. Aspect 3:2.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">3:2</span><span>Application</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g4"><i class="fa-solid fa-car"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/app-automobile.jpg</div>
+            <div class="prompt-title">Automobile Industries</div>
+            <div class="prompt-use">industries.html · Automobile · ind-visual</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Automotive assembly-line scene — close-up on a vehicle chassis or drivetrain component being worked on, precision fasteners and studs mounted into an aluminum engine block or suspension assembly. A partial view of a technician in blue coveralls (from the back, no face visible) performing torque operation, cool factory overhead lighting with slight motion blur suggesting active assembly. Color palette: cool steel, aluminum silver, blue workwear, subtle warm halogen accents. 50mm lens, f/4, ISO 400. Automotive factory documentary aesthetic. No readable branding, no faces, no logos. Aspect 3:2.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">3:2</span><span>Application</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g5"><i class="fa-solid fa-flask"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/app-chemical.jpg</div>
+            <div class="prompt-title">Chemical Industries</div>
+            <div class="prompt-use">industries.html · Chemical · ind-visual</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Industrial chemical plant detail — close-up of a green-painted heavy-duty chemical pressure vessel or reactor flange, secured by dozens of stainless steel studs and hex nuts in precise radial pattern, vapor/steam releasing from relief vents in background creating soft atmospheric haze. Anti-corrosive coatings visible, stainless hardware gleaming, safety-green chemical-industry paint. Color palette: green vessel, stainless silver hardware, white vapor, cool industrial light. 50mm lens, f/5.6, ISO 400. Chemical processing documentary aesthetic. No text, no workers, no branding. Aspect 3:2.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">3:2</span><span>Application</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g6"><i class="fa-solid fa-plane"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/app-aerospace.jpg</div>
+            <div class="prompt-title">Aerospace Industries</div>
+            <div class="prompt-use">industries.html · Aerospace · ind-visual</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Dramatic low-angle photograph of an aircraft landing gear assembly — retracted main gear bogie with dual wheels, brake assemblies, hydraulic struts, and numerous high-strength aerospace-grade fasteners holding the entire structure together. Tarmac surface below, partial underside of aircraft fuselage in soft focus above. Cool overcast aerodrome lighting, professional aviation photography. Color palette: machined aluminum silver, black tire, grey tarmac, silver hardware. 35mm lens, f/5.6, ISO 200. Commercial aerospace documentary aesthetic. No text, no airline branding, no registration numbers visible. Aspect 3:2.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">3:2</span><span>Application</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ BROCHURE-MATCHED MANUFACTURING FACILITIES ═══ -->
+<section class="section" id="brochure-mfg">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="section-label">Section 11 · Brochure Match · 11 Facility Processes</div>
+      <h2 class="section-title">"Manufacturing Facilities" — Process Images</h2>
+      <p class="section-desc">Mirrors all 11 process tiles from page 3 of your brochure. Drop these into <code style="font-family:var(--font-mono);background:rgba(0,0,0,.3);padding:2px 6px;border-radius:4px;color:var(--cyan);font-size:13px">manufacturing.html</code> capability cards — rendered cleanly without brochure glare or shadow.</p>
+    </div>
+
+    <div class="prompt-grid">
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g1"><i class="fa-solid fa-gears"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/fac-cnc-machining.jpg</div>
+            <div class="prompt-title">CNC Machining</div>
+            <div class="prompt-use">manufacturing.html · CNC capability card</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Studio-style overhead catalog shot of a collection of freshly CNC-machined components — shiny stainless and zinc-plated precision parts including turned shafts, milled housings, threaded studs, hex-head bolts, shouldered pins, and flanged bushings — arranged as a capability showcase on a clean light-grey seamless background. Each part exhibits crisp tool marks, mirror-finished surfaces, perfect chamfers. Soft diffused studio lighting creates even illumination with subtle grounding shadows. Precision engineering catalog aesthetic. 70mm lens, f/11, focus-stacked, ISO 100. No text, no tools visible, no hands. Aspect 4:3.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">4:3</span><span>Process</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g2"><i class="fa-solid fa-circle-notch"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/fac-centerless-grinding.jpg</div>
+            <div class="prompt-title">Centerless Grinding</div>
+            <div class="prompt-use">manufacturing.html · Grinding capability</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Industrial action close-up of a centerless grinding machine in operation — a polished steel cylindrical workpiece being finished between large grinding wheel and regulating wheel, with fine mist of coolant being sprayed onto the contact zone creating a subtle spray pattern. Sparks suppressed by coolant. Blue-painted machine housing, safety-yellow grinding wheel guard, mirror-polished workpiece catching rim light. 50mm lens, f/4, ISO 400, slight motion blur conveying speed. Documentary industrial machining aesthetic. No operator, no text, no branding. Aspect 4:3.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Flux 1 Pro</span><span class="tag-ratio">4:3</span><span>Process</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g3"><i class="fa-solid fa-layer-group"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/fac-threaded-components.jpg</div>
+            <div class="prompt-title">Finished Threaded Components</div>
+            <div class="prompt-use">manufacturing.html · Threading capability</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Clean product photograph of a radial starburst arrangement of five freshly-machined zinc-plated bolts with fully formed threads, fanned out on light grey-white backdrop from a central point — each bolt showing pristine thread finish, head markings, and a thread length visible. Soft overhead studio lighting creates even illumination across all five, subtle drop shadows grounding each. Crisp catalog aesthetic showcasing threading precision. 70mm lens, f/11, focus-stacked, ISO 100. No text, no hands, no measurement tools. Aspect 1:1.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">1:1</span><span>Process</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g4"><i class="fa-solid fa-wrench"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/fac-traub-machining.jpg</div>
+            <div class="prompt-title">Traub Machining</div>
+            <div class="prompt-use">manufacturing.html · Traub capability</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Industrial close-up photograph of a Traub automatic lathe (multi-spindle screw machine) in active production — tool post with multiple cutting tools engaged around a rotating bar stock, tight curls of golden brass or steel swarf falling into the chip tray below, coolant mist visible. Blue-green painted machine body, mechanical levers and cams in signature Traub style. Warm workshop lighting with strong rim light on the cutting zone. 50mm lens, f/4, ISO 400, subtle motion blur on spinning workpiece. Heritage industrial machining aesthetic. No operator, no text, no branding. Aspect 4:3.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Flux 1 Pro</span><span class="tag-ratio">4:3</span><span>Process</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g5"><i class="fa-solid fa-helmet-safety"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/fac-thread-rolling.jpg</div>
+            <div class="prompt-title">Thread Rolling Machine</div>
+            <div class="prompt-use">manufacturing.html · Thread rolling</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Studio macro of three freshly thread-rolled hex-head bolts with Phillips cross-drive, zinc-plated finish, arranged in close-cropped triangular composition on clean light surface. Thread profiles show the characteristic smooth unbroken grain-flow typical of rolled (not cut) threads — mirror-crisp ridges, burnished valleys. Single overhead softbox light, minimal shadow. Precision catalog aesthetic emphasizing thread-form quality. 100mm macro, f/11, focus-stacked, ISO 100. No text, no gauges, no hands. Aspect 1:1.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">1:1</span><span>Process</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g6"><i class="fa-solid fa-screwdriver"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/fac-drilling-tapping.jpg</div>
+            <div class="prompt-title">Drilling & Tapping</div>
+            <div class="prompt-use">manufacturing.html · Drilling capability</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Close-up macro of a single precision self-drilling self-tapping screw — distinctive sharp drill point tip, flute spirals along the threaded shank, pan or Phillips drive head, zinc-plated finish. Screw photographed at aggressive angle on matte dark industrial surface, single strong rim light illuminating the drill point and spiral flutes. Crisp mechanical detail of the self-drilling geometry. 100mm macro, f/8, ISO 100. Technical catalog aesthetic. No text, no hands, no drills. Aspect 3:2.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">3:2</span><span>Process</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g1"><i class="fa-solid fa-gavel"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/fac-punching-machine.jpg</div>
+            <div class="prompt-title">Punching Machine</div>
+            <div class="prompt-use">manufacturing.html · Punching capability</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Industrial photograph of a hydraulic punch press or power-press machine in a clean workshop — tall blue-painted machine body with overhead ram, die station at working height, small blue electric motor visible on top, operator panel with digital readout. Machine standing alone in clean workshop bay with polished concrete floor. Warm-cool mixed industrial lighting. 35mm lens, f/5.6, ISO 400. Documentary industrial equipment photography. No operator, no text on machine, no branding. Aspect 4:3.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Flux 1 Pro</span><span class="tag-ratio">4:3</span><span>Equipment</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g2"><i class="fa-solid fa-fire"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/fac-induction-hardening.jpg</div>
+            <div class="prompt-title">Induction Hardening</div>
+            <div class="prompt-use">manufacturing.html · Induction hardening</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Dramatic industrial photograph of an induction hardening process in action — a red-orange glowing cylindrical steel component (heated to 900°C+ by induction coil), visible copper-coil induction coupling wrapped around it, safety-red metal cage around the station. The glowing metal casts warm orange light throughout the frame. Dark workshop environment with the induction glow as primary light source. Sparks and heat shimmer visible. 50mm lens, f/5.6, ISO 400. High-drama industrial heat-treatment aesthetic. No operator visible, no text. Aspect 4:3.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Flux 1 Pro</span><span class="tag-ratio">4:3</span><span>Heat Treatment</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g3"><i class="fa-solid fa-fire-flame-curved"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/fac-hardening-tempering.jpg</div>
+            <div class="prompt-title">Hardening & Tempering</div>
+            <div class="prompt-use">manufacturing.html · Heat treatment</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Industrial photograph of molten steel or heat-treated components being quenched — a basket of glowing orange-yellow hot steel parts being lowered into an oil quench bath, dramatic flames or steam rising from the surface as metal meets oil. Heat treatment furnace mouth visible in background glowing warm. Dark workshop, primary illumination from the glowing metal and quench flames. Strong drama, safety-red quench tank rim. 50mm lens, f/4, ISO 400, slight motion blur. Heavy industry heat-treatment documentary aesthetic. No operator, no text. Aspect 4:3.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Flux 1 Pro</span><span class="tag-ratio">4:3</span><span>Heat Treatment</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g4"><i class="fa-solid fa-sink"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/fac-platting.jpg</div>
+            <div class="prompt-title">Plating (Zinc Electroplating)</div>
+            <div class="prompt-use">manufacturing.html · Plating capability</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Industrial process photograph of a zinc electroplating bath — long rectangular green-tiled plating tank with racks of small steel components suspended in clear electrolyte solution, anodes visible along the sides, subtle bubbles rising from electrode surfaces, plating bus-bar across the top. Fluorescent overhead lighting casting cool tones on the solution surface. Chemical processing cleanliness aesthetic. 35mm lens, f/5.6, ISO 400. Surface finishing documentary style. No operator, no text, no branding. Aspect 4:3.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Flux 1 Pro</span><span class="tag-ratio">4:3</span><span>Surface Treatment</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g5"><i class="fa-solid fa-droplet"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/fac-phosphating.jpg</div>
+            <div class="prompt-title">Phosphating</div>
+            <div class="prompt-use">manufacturing.html · Phosphating capability</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Industrial photograph of a phosphate conversion coating process — long rectangular processing tank with phosphate chemical bath (pale grey-green solution), suspended wire basket of small steel fasteners partially submerged, subtle mist rising from the warm chemical bath. Surrounding tanks and overhead gantry crane visible. Clean chemical processing aesthetic, cool fluorescent lighting. 35mm lens, f/5.6, ISO 400. Industrial pretreatment documentary style. No operator, no text. Aspect 4:3.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Flux 1 Pro</span><span class="tag-ratio">4:3</span><span>Surface Treatment</span></div>
+      </div>
+
+      <div class="prompt-card reveal">
+        <button class="copy-btn" onclick="copyPrompt(this)"><i class="fa-solid fa-copy"></i> Copy</button>
+        <div class="prompt-head">
+          <div class="prompt-icon ic-g6"><i class="fa-solid fa-palette"></i></div>
+          <div class="prompt-title-wrap">
+            <div class="prompt-file">images/fac-blackodising.jpg</div>
+            <div class="prompt-title">Black Oxidising</div>
+            <div class="prompt-use">manufacturing.html · Black oxide capability</div>
+          </div>
+        </div>
+        <div class="prompt-body">
+          <div class="prompt-text">Studio product photograph of a pile of freshly black-oxidised hex-head bolts and hex nuts — deep rich jet-black finish with signature subtle bluish-grey undertone characteristic of black oxide conversion coating. Pile arranged in an organic heap on matte dark surface, strong rim light from upper-left revealing bolt heads, thread tips, and nut chamfers while maintaining deep-black body. Cool near-monochrome palette — black oxide with hints of gunmetal. 85mm macro, f/8, ISO 100. Premium industrial coating aesthetic. No text, no hands, no labels. Aspect 4:3.</div>
+        </div>
+        <div class="prompt-meta"><span class="tag-model">Nano Banana Pro</span><span class="tag-ratio">4:3</span><span>Surface Treatment</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>

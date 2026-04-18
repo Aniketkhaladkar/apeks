@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 80" role="img" aria-label="Pooja Casting">
+  <title>Pooja Casting</title>
+  <g>
+    <!-- Molten metal crucible icon -->
+    <path d="M 40 10 L 54 24 L 50 28 L 42 22 L 42 30 Q 62 32 62 52 Q 62 68 40 68 Q 18 68 18 52 Q 18 32 38 30 L 38 22 L 30 28 L 26 24 Z" fill="#dc2626"/>
+    <ellipse cx="40" cy="50" rx="14" ry="6" fill="#fbbf24"/>
+    <!-- wordmark -->
+    <text x="82" y="38" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="800" fill="#dc2626" letter-spacing="1">POOJA</text>
+    <text x="82" y="58" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" fill="#505964" letter-spacing="2">CASTING</text>
+  </g>
+</svg>
