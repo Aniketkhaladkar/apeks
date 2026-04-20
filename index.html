@@ -14,46 +14,108 @@
   /* ─── HOME-SPECIFIC STYLES ─── */
   #hero {
     min-height: 100vh;
-    background: linear-gradient(150deg, var(--blue-deep) 0%, var(--blue-dark) 45%, #1A3B66 75%, #1A2C45 100%);
+    background-color: #0a0a0a;
     display: flex; align-items: center;
     position: relative;
     padding-top: var(--nav-h);
     overflow: hidden;
   }
+  /* Live video background */
+  .hero-video {
+    position: absolute; inset: 0; z-index: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: saturate(1.08) contrast(1.05);
+    pointer-events: none;
+  }
+  /* Neutral dark overlay — keeps text readable without blue tint. Left side fades out to reveal video */
+  #hero::before {
+    content: ''; position: absolute; inset: 0; z-index: 1;
+    background:
+      linear-gradient(100deg, rgba(10,10,12,0.78) 0%, rgba(15,15,18,0.45) 45%, rgba(0,0,0,0.10) 100%),
+      radial-gradient(ellipse 60% 50% at 18% 30%, rgba(249,115,22,0.14) 0%, transparent 55%),
+      radial-gradient(ellipse 50% 40% at 82% 85%, rgba(251,191,36,0.10) 0%, transparent 55%);
+    pointer-events: none;
+  }
+  /* Soft vignette so edges don't feel harsh */
+  #hero::after {
+    content: ''; position: absolute; inset: 0; z-index: 1;
+    background: radial-gradient(ellipse 100% 100% at 50% 50%, transparent 40%, rgba(0,0,0,0.30) 100%);
+    pointer-events: none;
+  }
+  /* "LIVE" indicator badge in top-right of hero */
+  .hero-live-badge {
+    position: absolute;
+    top: calc(var(--nav-h) + 24px); right: 32px;
+    z-index: 10;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px;
+    background: rgba(0,0,0,0.45);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 50px;
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: rgba(255,255,255,0.9);
+  }
+  .hero-live-badge .live-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: #ef4444;
+    box-shadow: 0 0 10px #ef4444, 0 0 0 0 rgba(239,68,68,0.8);
+    animation: liveDot 1.5s infinite;
+  }
+  @keyframes liveDot {
+    0% { box-shadow: 0 0 10px #ef4444, 0 0 0 0 rgba(239,68,68,0.9); }
+    70% { box-shadow: 0 0 10px #ef4444, 0 0 0 10px rgba(239,68,68,0); }
+    100% { box-shadow: 0 0 10px #ef4444, 0 0 0 0 rgba(239,68,68,0); }
+  }
+  @media (max-width: 780px) {
+    .hero-live-badge { top: calc(var(--nav-h) + 12px); right: 16px; padding: 5px 10px; font-size: 10px; }
+  }
+  .hero-bg { display: none; }
   .hero-grid {
-    position: absolute; inset: 0; opacity: 0.05;
+    position: absolute; inset: 0; opacity: 0.04; z-index: 2;
     background-image:
-      linear-gradient(rgba(255,255,255,0.8) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.8) 1px, transparent 1px);
+      linear-gradient(rgba(255,255,255,0.9) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.9) 1px, transparent 1px);
     background-size: 60px 60px;
+    pointer-events: none;
   }
-  .hero-circle {
-    position: absolute; right: -250px; top: 50%; transform: translateY(-50%);
-    width: 720px; height: 720px; border-radius: 50%;
-    border: 1px solid rgba(255,255,255,0.05);
-    background: radial-gradient(circle, rgba(240,165,0,0.06) 0%, transparent 60%);
-  }
-  .hero-circle::before, .hero-circle::after {
-    content: ''; position: absolute; inset: 60px;
-    border-radius: 50%; border: 1px solid rgba(255,255,255,0.04);
-  }
-  .hero-circle::after { inset: 120px; border-color: rgba(255,255,255,0.03); }
+  .hero-circle { display: none; }
 
   .hero-inner {
-    position: relative; z-index: 2;
+    position: relative; z-index: 10;
     width: 100%;
     max-width: var(--container-max);
     margin: 0 auto;
     padding: 0 32px;
-    display: grid;
-    grid-template-columns: 1.3fr 1fr;
-    gap: 60px;
-    align-items: center;
+    display: block;
   }
+  .hero-inner > div {
+    max-width: 820px;
+  }
+  /* Ensure hero content is always visible — never rely on JS scroll-reveal */
+  #hero .reveal,
+  #hero .hero-badge,
+  #hero h1,
+  #hero p,
+  #hero .hero-ctas,
+  #hero .hero-stats {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  /* Explicit color enforcement so text is never invisible */
+  #hero h1 { color: #ffffff; }
+  #hero p { color: rgba(255,255,255,0.85); }
+  #hero .stat-num { color: var(--orange); }
+  #hero .stat-label { color: rgba(255,255,255,0.75); }
+  #hero .hero-badge { color: var(--yellow); }
   .hero-badge {
     display: inline-flex; align-items: center; gap: 10px;
-    background: rgba(240,165,0,0.12);
-    border: 1px solid rgba(240,165,0,0.28);
+    background: rgba(249,115,22,0.12);
+    border: 1px solid rgba(249,115,22,0.28);
     padding: 8px 18px;
     border-radius: 50px;
     font-size: 12px; font-weight: 600;
@@ -64,13 +126,13 @@
   .hero-badge .pulse {
     width: 8px; height: 8px; border-radius: 50%;
     background: var(--accent);
-    box-shadow: 0 0 0 0 rgba(240,165,0,0.6);
+    box-shadow: 0 0 0 0 rgba(249,115,22,0.6);
     animation: pulse 2s infinite;
   }
   @keyframes pulse {
-    0% { box-shadow: 0 0 0 0 rgba(240,165,0,0.6); }
-    70% { box-shadow: 0 0 0 12px rgba(240,165,0,0); }
-    100% { box-shadow: 0 0 0 0 rgba(240,165,0,0); }
+    0% { box-shadow: 0 0 0 0 rgba(249,115,22,0.6); }
+    70% { box-shadow: 0 0 0 12px rgba(249,115,22,0); }
+    100% { box-shadow: 0 0 0 0 rgba(249,115,22,0); }
   }
 
   .hero h1 {
@@ -117,8 +179,9 @@
     font-weight: 500;
   }
 
-  /* Hero right visual */
-  .hero-visual {
+  /* Hero right visual (removed — kept rules hidden) */
+  .hero-visual { display: none !important; }
+  .hero-visual-removed {
     position: relative;
     aspect-ratio: 4/5;
     max-width: 460px;
@@ -127,7 +190,7 @@
   .hero-visual::before {
     content: ''; position: absolute;
     inset: -20px;
-    background: linear-gradient(135deg, rgba(240,165,0,0.15), rgba(26,116,200,0.2));
+    background: linear-gradient(135deg, rgba(249,115,22,0.15), rgba(26,116,200,0.2));
     border-radius: 24px;
     transform: rotate(-3deg);
     z-index: 0;
@@ -174,7 +237,8 @@
   .scroll-hint {
     position: absolute;
     bottom: 24px; left: 50%; transform: translateX(-50%);
-    color: rgba(255,255,255,0.4);
+    z-index: 10;
+    color: rgba(255,255,255,0.5);
     font-size: 11px;
     letter-spacing: 2px;
     text-transform: uppercase;
@@ -217,8 +281,29 @@
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.3s;
+    z-index: 2;
   }
   .cat-card:hover::before { transform: scaleX(1); }
+  /* Card banner image — sits at the top, edge-to-edge */
+  .cat-card-img {
+    aspect-ratio: 16/10;
+    margin: -32px -28px 22px;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--blue-light), var(--blue-pale));
+    position: relative;
+  }
+  .cat-card-img img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .cat-card:hover .cat-card-img img { transform: scale(1.06); }
+  .cat-card-img::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(0deg, rgba(6,44,84,0.15), transparent 50%);
+    pointer-events: none;
+  }
   .cat-icon {
     width: 56px; height: 56px;
     background: linear-gradient(135deg, var(--blue-light), var(--blue-pale));
@@ -354,7 +439,7 @@
   .cta-band::before {
     content: ''; position: absolute; inset: 0;
     background-image:
-      radial-gradient(circle at 20% 50%, rgba(240,165,0,0.12) 0%, transparent 50%),
+      radial-gradient(circle at 20% 50%, rgba(249,115,22,0.12) 0%, transparent 50%),
       radial-gradient(circle at 80% 50%, rgba(26,116,200,0.2) 0%, transparent 50%);
   }
   .cta-band-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
@@ -373,8 +458,7 @@
   .cta-band .hero-ctas { justify-content: center; }
 
   @media (max-width: 900px) {
-    .hero-inner { grid-template-columns: 1fr; gap: 48px; padding-top: 48px; padding-bottom: 48px; }
-    .hero-visual { max-width: 360px; justify-self: center; }
+    .hero-inner { padding-top: 32px; padding-bottom: 32px; }
     .hero-stats { grid-template-columns: repeat(3,1fr); gap: 16px; }
     .stat-num { font-size: 32px; }
     .cta-band { padding: 48px 24px; }
@@ -414,8 +498,32 @@
      HERO
      ═══════════════════════════════════════════════ -->
 <section id="hero" class="hero">
+  <!-- Live video background — looping CNC machining footage -->
+  <!-- <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="images/hero-bg-machining.jpg" aria-hidden="true">
+    <source src="images/hero-bg-video.mp4" type="video/mp4">
+    <!-- Fallback: the poster image displays if video can't play -->
+  </video> -->
+  <script>
+    // Force-play video on load in case autoplay is blocked
+    (function(){
+      const v = document.querySelector('.hero-video');
+      if (!v) return;
+      v.muted = true;
+      v.playsInline = true;
+      const tryPlay = () => v.play().catch(() => {});
+      tryPlay();
+      document.addEventListener('DOMContentLoaded', tryPlay);
+      window.addEventListener('load', tryPlay);
+      // Retry on first user interaction (bypasses any autoplay policy)
+      ['click','touchstart','scroll','keydown'].forEach(ev =>
+        document.addEventListener(ev, tryPlay, { once: true, passive: true })
+      );
+    })();
+  </script>
+  <div class="hero-live-badge">
+    <span class="live-dot"></span> Live · Production Floor
+  </div>
   <div class="hero-grid"></div>
-  <div class="hero-circle"></div>
 
   <div class="hero-inner">
     <div>
@@ -455,22 +563,11 @@
         </div>
       </div>
     </div>
-
-    <div class="hero-visual reveal">
-      <img src="images/brochure-cover.jpg" alt="Apeks Soltek machined components catalog — precision fasteners, studs, plugs, bolts for automotive applications">
-      <div class="float-badge">
-        <div class="fb-icon"><i class="fa-solid fa-certificate"></i></div>
-        <div>
-          <div class="fb-text">IATF 16949</div>
-          <div class="fb-sub">Certified</div>
-        </div>
-      </div>
-    </div>
   </div>
 
-  <div class="scroll-hint">
+  <!-- <div class="scroll-hint">
     Scroll <i class="fa-solid fa-chevron-down"></i>
-  </div>
+  </div> -->
 </section>
 
 <!-- ═══════════════════════════════════════════════
@@ -484,42 +581,42 @@
 
     <div class="cat-grid">
       <a href="products.html#fasteners" class="cat-card reveal">
-        <div class="cat-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+        <div class="cat-card-img"><img src="images/Fasteners.jpg" alt="Fasteners — Anchor, MS, SS, high-tensile fastener range"></div>
         <div class="cat-name">Fasteners</div>
         <p class="cat-desc">Anchor, MS, stainless steel, bullet, high-tensile, corrugated, GI threaded rod, metal &amp; belt fasteners.</p>
         <span class="cat-arrow">View Range <i class="fa-solid fa-arrow-right"></i></span>
       </a>
 
       <a href="products.html#plugs" class="cat-card reveal" style="transition-delay:.05s">
-        <div class="cat-icon"><i class="fa-solid fa-plug"></i></div>
+        <div class="cat-card-img"><img src="images/Sealing_Plugs.png" alt="Fasteners — Anchor, MS, SS, high-tensile fastener range"></div>
         <div class="cat-name">Sealing Plugs</div>
         <p class="cat-desc">Sealing plugs (M14, M16, AM10), threaded plugs, taper threaded plugs — DIN &amp; TS standards.</p>
         <span class="cat-arrow">View Range <i class="fa-solid fa-arrow-right"></i></span>
       </a>
 
       <a href="products.html#studs" class="cat-card reveal" style="transition-delay:.1s">
-        <div class="cat-icon"><i class="fa-solid fa-bolt"></i></div>
+        <div class="cat-card-img"><img src="images/Studs.jfif" alt="Fasteners — Anchor, MS, SS, high-tensile fastener range"></div>
         <div class="cat-name">Studs</div>
         <p class="cat-desc">Timing belt, flywheel housing, intake manifold, BM12, M12 — OEM-grade automotive studs.</p>
         <span class="cat-arrow">View Range <i class="fa-solid fa-arrow-right"></i></span>
       </a>
 
       <a href="products.html#pins" class="cat-card reveal" style="transition-delay:.15s">
-        <div class="cat-icon"><i class="fa-solid fa-location-pin"></i></div>
+        <div class="cat-card-img"><img src="images/Pins & Bolts.jfif" alt="Fasteners — Anchor, MS, SS, high-tensile fastener range"></div>
         <div class="cat-name">Pins &amp; Bolts</div>
         <p class="cat-desc">Hinge pins, ball pins, clevis pins, hinge bolts, pipe union bolts (Allen &amp; hex type).</p>
         <span class="cat-arrow">View Range <i class="fa-solid fa-arrow-right"></i></span>
       </a>
 
       <a href="products.html#misc" class="cat-card reveal" style="transition-delay:.2s">
-        <div class="cat-icon"><i class="fa-solid fa-circle-notch"></i></div>
+        <div class="cat-card-img"><img src="images/Washers & Spacers" alt="Fasteners — Anchor, MS, SS, high-tensile fastener range"></div>
         <div class="cat-name">Washers &amp; Spacers</div>
         <p class="cat-desc">Flat, spring, lock, star washers — plus brass, MS &amp; nylon spacers in custom sizes.</p>
         <span class="cat-arrow">View Range <i class="fa-solid fa-arrow-right"></i></span>
       </a>
 
       <a href="products.html#nuts" class="cat-card reveal" style="transition-delay:.25s">
-        <div class="cat-icon"><i class="fa-regular fa-circle-dot"></i></div>
+        <div class="cat-card-img"><img src="images/nuts" alt="Fasteners — Anchor, MS, SS, high-tensile fastener range"></div>
         <div class="cat-name">Nuts — All Types</div>
         <p class="cat-desc">Hex, flange, dome, square, coupling nuts &amp; more — in MS, SS and high-tensile grades.</p>
         <span class="cat-arrow">View Range <i class="fa-solid fa-arrow-right"></i></span>
@@ -715,12 +812,4 @@
       <div class="certifications">
         <span>ISO 9001:2015</span>
         <span>IATF 16949</span>
-        <span>TÜV SÜD</span>
-      </div>
-    </div>
-  </div>
-</footer>
-
-<script src="scripts.js"></script>
-</body>
-</html>
+        <span>TÜ

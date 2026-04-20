@@ -3,7 +3,7 @@
    ====================================================== */
 
 :root {
-  /* Core blues — matched from brochure */
+  /* Core blues — trust, engineering */
   --blue: #0E5FAD;
   --blue-dark: #09407A;
   --blue-deep: #062C54;
@@ -11,10 +11,29 @@
   --blue-light: #E8F2FB;
   --blue-pale: #F4F8FC;
 
-  /* Accents */
-  --accent: #F0A500;
-  --accent-hover: #D9940A;
+  /* Orange — energy, industry, CTAs */
+  --orange: #F97316;
+  --orange-deep: #EA580C;
+  --orange-light: #FED7AA;
+  --orange-pale: #FFF7ED;
+
+  /* Yellow — attention, highlights, safety */
+  --yellow: #FBBF24;
+  --yellow-deep: #F59E0B;
+  --yellow-light: #FEF3C7;
+  --yellow-pale: #FFFBEB;
+
+  /* Accent aliases — orange/yellow replace old gold */
+  --accent: #F97316;
+  --accent-hover: #EA580C;
+  --accent-2: #FBBF24;
   --steel: #2C3E55;
+
+  /* Gradients */
+  --g-primary: linear-gradient(135deg, #0E5FAD 0%, #09407A 100%);
+  --g-warm: linear-gradient(135deg, #F97316 0%, #FBBF24 100%);
+  --g-cool-warm: linear-gradient(135deg, #0E5FAD 0%, #F97316 100%);
+  --g-spectrum: linear-gradient(135deg, #0E5FAD 0%, #F97316 60%, #FBBF24 100%);
 
   /* Neutrals */
   --text: #1A2636;
@@ -31,6 +50,8 @@
   --shadow-md: 0 4px 12px rgba(9,64,122,0.08), 0 2px 4px rgba(9,64,122,0.04);
   --shadow-lg: 0 12px 32px rgba(9,64,122,0.12), 0 4px 8px rgba(9,64,122,0.06);
   --shadow-xl: 0 24px 48px rgba(9,64,122,0.16);
+  --shadow-warm: 0 12px 32px rgba(249,115,22,0.22), 0 4px 8px rgba(249,115,22,0.10);
+  --shadow-glow-y: 0 0 32px rgba(251,191,36,0.35);
 
   /* Typography */
   --font-head: 'Barlow Condensed', sans-serif;
@@ -103,7 +124,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   color: var(--blue-deep);
   font-family: var(--font-head);
   font-weight: 800; font-size: 18px;
-  box-shadow: 0 4px 12px rgba(240,165,0,0.3);
+  box-shadow: 0 4px 12px rgba(249,115,22,0.3);
 }
 .logo-text { display: flex; flex-direction: column; }
 .logo-name {
@@ -183,7 +204,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   content: ''; position: absolute;
   right: -200px; top: -100px;
   width: 500px; height: 500px; border-radius: 50%;
-  background: radial-gradient(circle, rgba(240,165,0,0.08) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(249,115,22,0.08) 0%, transparent 70%);
   pointer-events: none;
 }
 .page-hero-inner {
@@ -285,14 +306,15 @@ section.section-gray {
   transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .btn-primary {
-  background: var(--accent);
+  background: linear-gradient(135deg, var(--orange) 0%, var(--yellow) 100%);
   color: var(--blue-deep);
-  box-shadow: 0 4px 14px rgba(240,165,0,0.35);
+  box-shadow: 0 6px 18px rgba(249,115,22,0.38), inset 0 1px 0 rgba(255,255,255,0.3);
+  position: relative;
 }
 .btn-primary:hover {
-  background: var(--accent-hover);
+  background: linear-gradient(135deg, var(--orange-deep) 0%, var(--yellow-deep) 100%);
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(240,165,0,0.45);
+  box-shadow: 0 10px 24px rgba(249,115,22,0.5), inset 0 1px 0 rgba(255,255,255,0.3);
 }
 .btn-ghost {
   background: transparent;
@@ -428,14 +450,22 @@ footer {
 
 /* ======================================================
    REVEAL ANIMATIONS
+   (opacity:1 by default so content is always visible
+    even without JS. The .js-ready class is added by
+    scripts.js on DOMContentLoaded — only then do
+    elements start hidden and fade in on scroll)
    ====================================================== */
 .reveal {
-  opacity: 0;
-  transform: translateY(24px);
+  opacity: 1;
+  transform: none;
   transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
               transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.reveal.visible {
+html.js-ready .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+}
+html.js-ready .reveal.visible {
   opacity: 1;
   transform: translateY(0);
 }

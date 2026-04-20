@@ -2,6 +2,10 @@
    APEKS SOLTEK — SHARED JAVASCRIPT
    ====================================================== */
 
+// Mark JS as ready so reveal animations can hide-then-fade-in.
+// Without this class, all .reveal elements stay visible by default.
+document.documentElement.classList.add('js-ready');
+
 // Mobile menu toggle
 document.addEventListener('DOMContentLoaded', () => {
   const hamburger = document.querySelector('.hamburger');
