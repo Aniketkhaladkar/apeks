@@ -103,7 +103,7 @@
     background: var(--white);
     border: 1px solid var(--border-soft);
     border-radius: 18px;
-    padding: 48px;
+    padding: 24px;
     position: relative;
     overflow: hidden;
     transition: all 0.3s;
@@ -120,15 +120,23 @@
     border-radius: 50%;
     background: radial-gradient(circle, rgba(249,115,22,0.12), transparent 70%);
   }
-  .cert-icon {
-    width: 80px; height: 80px;
-    background: linear-gradient(135deg, var(--blue), var(--blue-dark));
-    border-radius: 20px;
-    display: flex; align-items: center; justify-content: center;
-    color: var(--white);
-    font-size: 36px;
-    margin-bottom: 28px;
-    box-shadow: 0 12px 24px rgba(14,95,173,0.25);
+  .cert-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--white);
+    transition: transform 0.3s;
+  }
+  .cert-image:hover {
+    transform: translateY(-2px);
+  }
+  .cert-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: var(--white);
   }
   .cert-name {
     font-family: var(--font-head);
@@ -392,55 +400,11 @@
 
     <div class="cert-grid">
       <div class="cert-card reveal">
-        <div class="cert-badge"><i class="fa-solid fa-circle-check"></i> Certified</div>
-        <div class="cert-icon"><i class="fa-solid fa-certificate"></i></div>
-        <div class="cert-name">ISO 9001:2015</div>
-        <div class="cert-sub">Quality Management Systems — International Standard</div>
-        <p class="cert-body">The foundational quality management certification — demonstrating that our processes, documentation, continuous improvement mechanisms and customer focus meet the requirements of the world's most widely adopted quality standard.</p>
-        <div class="cert-details">
-          <div class="cert-detail-row">
-            <div class="cert-detail-label">Certification Body</div>
-            <div class="cert-detail-value">TÜV SÜD South Asia</div>
-          </div>
-          <div class="cert-detail-row">
-            <div class="cert-detail-label">Certificate No.</div>
-            <div class="cert-detail-value accent">99 100 21434</div>
-          </div>
-          <div class="cert-detail-row">
-            <div class="cert-detail-label">Valid From</div>
-            <div class="cert-detail-value">21 January 2021</div>
-          </div>
-          <div class="cert-detail-row">
-            <div class="cert-detail-label">Valid To</div>
-            <div class="cert-detail-value">20 January 2024</div>
-          </div>
-        </div>
+        <div class="cert-image"><img src="images/ISO_certificate.jpeg" alt="ISO 9001:2015 certificate issued by TÜV SÜD"></div>
       </div>
 
       <div class="cert-card reveal" style="transition-delay:.1s">
-        <div class="cert-badge"><i class="fa-solid fa-circle-check"></i> Certified</div>
-        <div class="cert-icon"><i class="fa-solid fa-shield-halved"></i></div>
-        <div class="cert-name">IATF 16949</div>
-        <div class="cert-sub">Automotive Quality Management — First Edition 2016-10-01</div>
-        <p class="cert-body">The global automotive industry quality standard — the definitive certification required by virtually every automotive OEM. Demonstrates our ability to consistently deliver components that meet the rigorous demands of automotive supply chains.</p>
-        <div class="cert-details">
-          <div class="cert-detail-row">
-            <div class="cert-detail-label">Certification Body</div>
-            <div class="cert-detail-value">TÜV SÜD South Asia</div>
-          </div>
-          <div class="cert-detail-row">
-            <div class="cert-detail-label">Certificate No.</div>
-            <div class="cert-detail-value accent">0302626</div>
-          </div>
-          <div class="cert-detail-row">
-            <div class="cert-detail-label">Issue Date</div>
-            <div class="cert-detail-value">20 January 2021</div>
-          </div>
-          <div class="cert-detail-row">
-            <div class="cert-detail-label">Expiry Date</div>
-            <div class="cert-detail-value">20 January 2024</div>
-          </div>
-        </div>
+        <div class="cert-image"><img src="images/IATF_certificate.jpeg" alt="IATF 16949 certificate issued by TÜV SÜD"></div>
       </div>
     </div>
 
